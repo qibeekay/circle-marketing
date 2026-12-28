@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { CAMPAIGN_PLAYBOOKS, SERVICES } from '@/data/siteConfig';
-import type { ServiceSlug } from '@/types/site';
-import { CircleLink, useRouter } from '@/context/RouterContext';
-import { MotionImage } from '@/components/ui/MotionImage';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { ServicePreviewWidget } from '@/components/sections/ServicePreviewWidget';
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { CAMPAIGN_PLAYBOOKS, SERVICES } from "@/data/siteConfig";
+import type { ServiceSlug } from "@/types/site";
+import { CircleLink, useRouter } from "@/context/RouterContext";
+import { MotionImage } from "@/components/ui/MotionImage";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ServicePreviewWidget } from "@/components/sections/ServicePreviewWidget";
 
 interface ServiceDetailPageProps {
   slug: ServiceSlug;
@@ -18,13 +18,13 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
   const nextService = SERVICES[(idx + 1) % SERVICES.length];
 
   const relatedPlaybooks = CAMPAIGN_PLAYBOOKS.filter((pb) =>
-    pb.serviceSlugs.includes(service.slug)
+    pb.serviceSlugs.includes(service.slug),
   );
 
   return (
     <div className="pt-28 md:pt-36 bg-canvas text-primary">
       {/* Breadcrumb & Monumental Hero */}
-      <section className="max-w-[1520px] mx-auto px-6 md:px-12 pb-16">
+      <section className="max-w-380 mx-auto px-6 md:px-12 pb-16">
         <CircleLink
           to="/services"
           className="inline-flex items-center gap-2 text-xs font-mono-data text-muted hover:text-primary transition-colors mb-8"
@@ -50,7 +50,7 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <MagneticButton
-                onClick={() => navigate('/contact', { service: service.slug })}
+                onClick={() => navigate("/contact", { service: service.slug })}
                 className="px-7 h-12 rounded-full bg-[#FF0000] text-white text-sm font-medium hover:bg-[#cc0000] transition-colors gap-2"
               >
                 <span>Brief us on {service.shortTitle}</span>
@@ -79,7 +79,9 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
       <section className="bg-surface border-y border-hairline py-16 md:py-24">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-mono-data text-xs text-brand-red-safe">What is included</p>
+            <p className="font-mono-data text-xs text-brand-red-safe">
+              What is included
+            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
               Tangible outputs shipped every cycle.
             </h2>
@@ -99,7 +101,9 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           </div>
 
           <div className="lg:col-span-6 lg:pl-6 space-y-6">
-            <p className="font-mono-data text-xs text-muted">Interactive preview</p>
+            <p className="font-mono-data text-xs text-muted">
+              Interactive preview
+            </p>
             <ServicePreviewWidget service={service} />
           </div>
         </div>
@@ -107,7 +111,9 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
       {/* 4-Step Process */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-24">
-        <p className="font-mono-data text-xs text-brand-red-safe mb-4">How we run it</p>
+        <p className="font-mono-data text-xs text-brand-red-safe mb-4">
+          How we run it
+        </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] mb-12">
           Four crisp phases from kickoff to compounding results.
         </h2>
@@ -124,7 +130,9 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">
                 {phase.title}
               </h3>
-              <p className="text-sm text-secondary leading-relaxed">{phase.detail}</p>
+              <p className="text-sm text-secondary leading-relaxed">
+                {phase.detail}
+              </p>
             </div>
           ))}
         </div>
@@ -174,7 +182,9 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                       <h3 className="font-display text-xl font-semibold mt-1 group-hover:text-brand-red-safe transition-colors">
                         {pb.title}
                       </h3>
-                      <p className="text-xs text-secondary mt-1">{pb.deliverableHighlight}</p>
+                      <p className="text-xs text-secondary mt-1">
+                        {pb.deliverableHighlight}
+                      </p>
                     </div>
                   </div>
                 </CircleLink>

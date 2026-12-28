@@ -1,20 +1,20 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   BRAND_INFO,
   MEDIA_ASSETS,
   OFFICES,
   STUDIO_PRINCIPLES,
   STUDIO_ROLES,
-} from '@/data/siteConfig';
-import { CircleLink } from '@/context/RouterContext';
-import { MotionImage } from '@/components/ui/MotionImage';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { AboutWireframeSculpture } from '@/components/visuals/AboutWireframeSculpture';
-import { HorizontalActsBand } from '@/components/sections/HorizontalActsBand';
-import { smoothScrollTo } from '@/utils/smoothScroll';
+} from "@/data/siteConfig";
+import { CircleLink } from "@/context/RouterContext";
+import { MotionImage } from "@/components/ui/MotionImage";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { AboutWireframeSculpture } from "@/components/visuals/AboutWireframeSculpture";
+import { HorizontalActsBand } from "@/components/sections/HorizontalActsBand";
+import { smoothScrollTo } from "@/utils/smoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,64 +23,66 @@ export function AboutPage() {
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      tl.from('.about-hero-meta', {
+      tl.from(".about-hero-meta", {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          '.about-hero-word',
+          ".about-hero-word",
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          '-=0.45'
+          "-=0.45",
         )
         .from(
-          '.about-hero-wireframe',
+          ".about-hero-wireframe",
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: 'power3.out',
+            ease: "power3.out",
           },
-          '-=0.85'
+          "-=0.85",
         )
         .from(
-          '.about-hero-bottom',
+          ".about-hero-bottom",
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          '-=0.65'
+          "-=0.65",
         );
 
       // Subtle scroll parallax scrub on the peeking studio plate
       gsap.fromTo(
-        '.about-plate-img',
+        ".about-plate-img",
         { scale: 1.07, yPercent: -3 },
         {
           scale: 1,
           yPercent: 4,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
-            trigger: '#about-studio-plate',
-            start: 'top bottom',
-            end: 'bottom top',
+            trigger: "#about-studio-plate",
+            start: "top bottom",
+            end: "bottom top",
             scrub: 0.6,
           },
-        }
+        },
       );
 
       ScrollTrigger.refresh();
@@ -90,7 +92,7 @@ export function AboutPage() {
   }, []);
 
   const handleScrollDown = () => {
-    smoothScrollTo('#about-studio-plate', { offset: -96 });
+    smoothScrollTo("#about-studio-plate", { offset: -96 });
   };
 
   return (
@@ -111,7 +113,7 @@ export function AboutPage() {
         </span>
 
         {/* Top flanking micro-labels: (ABOUT) / (SCROLL) */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex items-center justify-between">
+        <div className="relative z-10 max-w-380 w-full mx-auto flex items-center justify-between">
           <span className="about-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted">
             ( About )
           </span>
@@ -125,7 +127,7 @@ export function AboutPage() {
         </div>
 
         {/* Center Monumental Two-Line Offset Geist Headline */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto py-12 md:py-16">
+        <div className="relative z-10 max-w-380 w-full mx-auto py-12 md:py-16">
           <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.85rem,9.2vw,8.6rem)] text-primary select-none">
             <span className="block overflow-hidden">
               <span className="about-hero-word block">A studio built on</span>
@@ -139,10 +141,13 @@ export function AboutPage() {
         </div>
 
         {/* Bottom Split Row: Concise Intro + Single Primary CTA + Peeking Media Frame */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto space-y-10 md:space-y-12">
+        <div className="relative z-10 max-w-380 w-full mx-auto space-y-10 md:space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
             <p className="about-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[40ch] font-normal">
-              {BRAND_INFO.shortName} started in Lagos after watching too many good brands lose their edge between separate agencies. Now we keep strategy, content, film, audio, ads, and live events under one roof.
+              {BRAND_INFO.shortName} started in Lagos after watching too many
+              good brands lose their edge between separate agencies. Now we keep
+              strategy, content, film, audio, ads, and live events under one
+              roof.
             </p>
 
             <div className="about-hero-bottom shrink-0 self-start sm:self-end">
@@ -161,7 +166,7 @@ export function AboutPage() {
           {/* Dark Full-Width Peeking Studio Plate right below the fold */}
           <div
             id="about-studio-plate"
-            className="about-hero-bottom relative w-full h-[220px] sm:h-[340px] md:h-[440px] lg:h-[520px] rounded-t-md overflow-hidden bg-[#080808] scroll-mt-24"
+            className="about-hero-bottom relative w-full h-55 sm:h-85 md:h-110 lg:h-130 rounded-t-md overflow-hidden bg-[#080808] scroll-mt-24"
           >
             <MotionImage
               src={MEDIA_ASSETS.agencyTeam}
@@ -171,7 +176,7 @@ export function AboutPage() {
               className="about-plate-img w-full h-full object-cover object-top will-change-transform"
               loading="eager"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white">
               <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/80">
                 {BRAND_INFO.legalName}
@@ -187,7 +192,7 @@ export function AboutPage() {
       {/* Mission & Vision Statements */}
       <section
         aria-label="Mission and Vision"
-        className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
+        className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Mission Statement */}
@@ -196,10 +201,13 @@ export function AboutPage() {
               01 · Mission statement
             </p>
             <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.65rem] text-primary text-balance">
-              To bring strategy, content, film, audio, ads, and live events under one roof<span className="text-[#FF0000]">.</span>
+              To bring strategy, content, film, audio, ads, and live events
+              under one roof<span className="text-[#FF0000]">.</span>
             </h2>
             <p className="text-base text-secondary leading-relaxed max-w-[54ch]">
-              We exist so growing brands get sharp, connected work without chasing separate agencies, repeating their story four times, or watching good ideas lose their edge along the way.
+              We exist so growing brands get sharp, connected work without
+              chasing separate agencies, repeating their story four times, or
+              watching good ideas lose their edge along the way.
             </p>
           </article>
 
@@ -209,17 +217,21 @@ export function AboutPage() {
               02 · Vision statement
             </p>
             <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.65rem] text-primary text-balance">
-              To be the partner ambitious brands in Lagos and beyond trust to be seen, heard, and remembered<span className="text-[#FF0000]">.</span>
+              To be the partner ambitious brands in Lagos and beyond trust to be
+              seen, heard, and remembered
+              <span className="text-[#FF0000]">.</span>
             </h2>
             <p className="text-base text-secondary leading-relaxed max-w-[54ch]">
-              We are building a studio known for honesty, direct teamwork, and creative work that lasts long after the campaign ends—one real brand partnership at a time.
+              We are building a studio known for honesty, direct teamwork, and
+              creative work that lasts long after the campaign ends—one real
+              brand partnership at a time.
             </p>
           </article>
         </div>
       </section>
 
       {/* 4 Studio Principles */}
-      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline">
+      <section className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <p className="font-mono-data text-xs text-brand-red-safe mb-3">
@@ -232,7 +244,10 @@ export function AboutPage() {
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
             {STUDIO_PRINCIPLES.map((p) => (
-              <div key={p.index} className="space-y-3 border-t border-hairline pt-5">
+              <div
+                key={p.index}
+                className="space-y-3 border-t border-hairline pt-5"
+              >
                 <span className="font-mono-data text-xs text-brand-red-safe">
                   {p.index}
                 </span>
@@ -253,7 +268,7 @@ export function AboutPage() {
 
       {/* Core Studio Units (Honest — zero fake team names) */}
       <section className="bg-surface border-y border-hairline py-20 md:py-28">
-        <div className="max-w-[1520px] mx-auto px-6 md:px-12">
+        <div className="max-w-380 mx-auto px-6 md:px-12">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-hairline">
             <div>
               <p className="font-mono-data text-xs text-brand-red-safe mb-3">
@@ -277,7 +292,7 @@ export function AboutPage() {
                 <span className="md:col-span-1 font-mono-data text-xs text-brand-red-safe pt-1">
                   {item.index}
                 </span>
-                <h3 className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
+                <h3 className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-tight">
                   {item.unit}
                 </h3>
                 <p className="md:col-span-4 text-sm sm:text-base text-primary font-medium leading-relaxed">
@@ -293,7 +308,7 @@ export function AboutPage() {
       </section>
 
       {/* Studio Office & Founding Partner CTA */}
-      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28">
+      <section className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono-data text-xs text-brand-red-safe">
@@ -302,11 +317,15 @@ export function AboutPage() {
             <div className="divide-y divide-hairline border-y border-hairline">
               {OFFICES.map((office) => (
                 <div key={office.city} className="py-6 space-y-1.5">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
                     {office.city}
                   </h3>
-                  <p className="text-sm sm:text-base text-secondary">{office.address}</p>
-                  <p className="font-mono-data text-xs text-muted">{office.note}</p>
+                  <p className="text-sm sm:text-base text-secondary">
+                    {office.address}
+                  </p>
+                  <p className="font-mono-data text-xs text-muted">
+                    {office.note}
+                  </p>
                 </div>
               ))}
             </div>
@@ -317,10 +336,13 @@ export function AboutPage() {
               Now booking · Founding partners
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02]">
-              Ready to make your brand seen, heard and remembered<span className="text-[#FF0000]">?</span>
+              Ready to make your brand seen, heard and remembered
+              <span className="text-[#FF0000]">?</span>
             </h2>
             <p className="text-base text-secondary leading-relaxed max-w-lg">
-              We are just starting out and keeping our partner list small on purpose. Every founding brand gets direct access to our whole team from day one.
+              We are just starting out and keeping our partner list small on
+              purpose. Every founding brand gets direct access to our whole team
+              from day one.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <CircleLink

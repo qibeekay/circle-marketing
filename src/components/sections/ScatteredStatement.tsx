@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface ScatterWord {
   text: string;
-  highlight?: 'red' | 'dot';
+  highlight?: "red" | "dot";
   /** Desktop scatter offset in vw / vh */
   dx: number;
   dy: number;
@@ -16,31 +16,31 @@ interface ScatterWord {
 
 const STATEMENT_LINES: ScatterWord[][] = [
   [
-    { text: 'CircleHq', highlight: 'red', dx: -24, dy: 34, rot: -6 },
-    { text: 'brings', dx: 14, dy: 42, rot: 4 },
-    { text: 'bold', dx: -32, dy: 18, rot: -5 },
-    { text: 'ideas', dx: 22, dy: 26, rot: 6 },
-    { text: 'and', dx: 30, dy: 46, rot: -4 },
+    { text: "CircleHq", highlight: "red", dx: -24, dy: 34, rot: -6 },
+    { text: "brings", dx: 14, dy: 42, rot: 4 },
+    { text: "bold", dx: -32, dy: 18, rot: -5 },
+    { text: "ideas", dx: 22, dy: 26, rot: 6 },
+    { text: "and", dx: 30, dy: 46, rot: -4 },
   ],
   [
-    { text: 'real', dx: -16, dy: 52, rot: 5 },
-    { text: 'craft', dx: 6, dy: 30, rot: -7 },
-    { text: 'together', dx: 24, dy: 14, rot: 4 },
-    { text: '—', dx: -20, dy: 40, rot: 12 },
-    { text: 'so', dx: 32, dy: 34, rot: -5 },
-    { text: 'people', dx: -28, dy: 24, rot: 6 },
+    { text: "real", dx: -16, dy: 52, rot: 5 },
+    { text: "craft", dx: 6, dy: 30, rot: -7 },
+    { text: "together", dx: 24, dy: 14, rot: 4 },
+    { text: "—", dx: -20, dy: 40, rot: 12 },
+    { text: "so", dx: 32, dy: 34, rot: -5 },
+    { text: "people", dx: -28, dy: 24, rot: 6 },
   ],
   [
-    { text: 'see,', dx: -18, dy: 16, rot: -4 },
-    { text: 'trust,', dx: 10, dy: 48, rot: 5 },
-    { text: 'and', dx: -6, dy: 28, rot: -6 },
-    { text: 'remember', dx: 18, dy: 40, rot: 3 },
-    { text: 'you', highlight: 'dot', dx: -26, dy: 44, rot: -5 },
+    { text: "see,", dx: -18, dy: 16, rot: -4 },
+    { text: "trust,", dx: 10, dy: 48, rot: 5 },
+    { text: "and", dx: -6, dy: 28, rot: -6 },
+    { text: "remember", dx: 18, dy: 40, rot: 3 },
+    { text: "you", highlight: "dot", dx: -26, dy: 44, rot: -5 },
   ],
 ];
 
 const FULL_SENTENCE =
-  'CircleHq brings bold ideas and real craft together — so people see, trust, and remember you.';
+  "CircleHq brings bold ideas and real craft together — so people see, trust, and remember you.";
 
 export function ScatteredStatement() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -49,14 +49,16 @@ export function ScatteredStatement() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const words = gsap.utils.toArray<HTMLElement>('.scatter-word');
-      const copyBlock = section.querySelector<HTMLElement>('.scatter-copy');
-      const floatDot = section.querySelector<HTMLElement>('.scatter-dot');
-      const hintLabel = section.querySelector<HTMLElement>('.scatter-hint');
+      const words = gsap.utils.toArray<HTMLElement>(".scatter-word");
+      const copyBlock = section.querySelector<HTMLElement>(".scatter-copy");
+      const floatDot = section.querySelector<HTMLElement>(".scatter-dot");
+      const hintLabel = section.querySelector<HTMLElement>(".scatter-hint");
 
       const mm = gsap.matchMedia();
 
@@ -64,8 +66,8 @@ export function ScatteredStatement() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: 'top top',
-            end: '+=155%',
+            start: "top top",
+            end: "+=155%",
             pin: true,
             scrub: 0.55,
             anticipatePin: 1,
@@ -93,10 +95,10 @@ export function ScatteredStatement() {
               y: 0,
               rotation: 0,
               opacity: 1,
-              ease: 'power2.out',
+              ease: "power2.out",
               duration: 1,
             },
-            i * 0.015
+            i * 0.015,
           );
         });
 
@@ -113,10 +115,10 @@ export function ScatteredStatement() {
               x: 0,
               y: 0,
               scale: 1,
-              ease: 'power2.out',
+              ease: "power2.out",
               duration: 1.05,
             },
-            0
+            0,
           );
         }
 
@@ -125,8 +127,8 @@ export function ScatteredStatement() {
           tl.fromTo(
             hintLabel,
             { opacity: 0.75, y: 0 },
-            { opacity: 0, y: -12, duration: 0.35, ease: 'power1.out' },
-            0
+            { opacity: 0, y: -12, duration: 0.35, ease: "power1.out" },
+            0,
           );
         }
 
@@ -135,14 +137,14 @@ export function ScatteredStatement() {
           tl.fromTo(
             copyBlock,
             { opacity: 0, y: 34 },
-            { opacity: 1, y: 0, duration: 0.52, ease: 'power3.out' },
-            0.68
+            { opacity: 1, y: 0, duration: 0.52, ease: "power3.out" },
+            0.68,
           );
         }
       };
 
-      mm.add('(min-width: 768px)', () => buildTimeline(1));
-      mm.add('(max-width: 767px)', () => buildTimeline(0.45));
+      mm.add("(min-width: 768px)", () => buildTimeline(1));
+      mm.add("(max-width: 767px)", () => buildTimeline(0.45));
     }, section);
 
     return () => ctx.revert();
@@ -162,7 +164,7 @@ export function ScatteredStatement() {
         Scroll to bring it together ↓
       </p>
 
-      <div className="max-w-[1520px] w-full mx-auto">
+      <div className="max-w-380 w-full mx-auto">
         {/* Monumental Scattered-to-Assembled Headline */}
         <h2
           aria-label={FULL_SENTENCE}
@@ -173,7 +175,7 @@ export function ScatteredStatement() {
               key={lineIdx}
               aria-hidden="true"
               className={`block ${
-                lineIdx === 0 ? 'sm:pl-[14%] lg:pl-[17%]' : ''
+                lineIdx === 0 ? "sm:pl-[14%] lg:pl-[17%]" : ""
               }`}
             >
               {line.map((word, wordIdx) => (
@@ -183,11 +185,11 @@ export function ScatteredStatement() {
                   data-dy={word.dy}
                   data-rot={word.rot}
                   className={`scatter-word inline-block mr-[0.23em] last:mr-0 will-change-transform ${
-                    word.highlight === 'red' ? 'text-[#FF0000]' : ''
+                    word.highlight === "red" ? "text-[#FF0000]" : ""
                   }`}
                 >
                   {word.text}
-                  {word.highlight === 'dot' && (
+                  {word.highlight === "dot" && (
                     <span
                       aria-hidden="true"
                       className="inline-block w-[0.17em] h-[0.17em] rounded-full bg-[#FF0000] ml-[0.04em] align-baseline"
@@ -203,16 +205,17 @@ export function ScatteredStatement() {
         <div className="mt-12 md:mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="scatter-copy lg:col-start-3 lg:col-span-5 space-y-5 text-[15px] sm:text-base leading-[1.68] text-secondary">
             <p>
-              CircleHq is a Lagos marketing company built to help brands grow without
-              stress. Instead of splitting your work across many different teams, we
-              handle strategy, social media, film, audio, podcasts, paid ads, and live
-              events under one roof.
+              CircleHq is a Lagos marketing company built to help brands grow
+              without stress. Instead of splitting your work across many
+              different teams, we handle strategy, social media, film, audio,
+              podcasts, paid ads, and live events under one roof.
             </p>
             <p>
-              People move fast online and offline, so your message has to be clear and
-              real. We understand local culture and global standards—building campaigns
-              that connect with your audience and bring real results, while keeping you
-              involved from the first idea to the final day.
+              People move fast online and offline, so your message has to be
+              clear and real. We understand local culture and global
+              standards—building campaigns that connect with your audience and
+              bring real results, while keeping you involved from the first idea
+              to the final day.
             </p>
           </div>
 

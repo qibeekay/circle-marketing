@@ -1,71 +1,73 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { BRAND_INFO, SERVICES } from '@/data/siteConfig';
-import type { ServiceDefinition } from '@/types/site';
-import { CircleLink, useRouter } from '@/context/RouterContext';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { ServicesHumanWireframe } from '@/components/visuals/ServicesHumanWireframe';
-import { ServicesDepthShowcase } from '@/components/sections/ServicesDepthShowcase';
-import { ServicesProcessTimeline } from '@/components/sections/ServicesProcessTimeline';
-import { smoothScrollTo } from '@/utils/smoothScroll';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BRAND_INFO, SERVICES } from "@/data/siteConfig";
+import type { ServiceDefinition } from "@/types/site";
+import { CircleLink, useRouter } from "@/context/RouterContext";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ServicesHumanWireframe } from "@/components/visuals/ServicesHumanWireframe";
+import { ServicesDepthShowcase } from "@/components/sections/ServicesDepthShowcase";
+import { ServicesProcessTimeline } from "@/components/sections/ServicesProcessTimeline";
+import { smoothScrollTo } from "@/utils/smoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type ActFilter = 'All' | 'See' | 'Hear' | 'Remember';
+type ActFilter = "All" | "See" | "Hear" | "Remember";
 
 export function ServicesPage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [filter, setFilter] = useState<ActFilter>('All');
+  const [filter, setFilter] = useState<ActFilter>("All");
   const { navigate } = useRouter();
 
   const visibleServices: ServiceDefinition[] =
-    filter === 'All' ? SERVICES : SERVICES.filter((s) => s.act === filter);
+    filter === "All" ? SERVICES : SERVICES.filter((s) => s.act === filter);
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      tl.from('.srv-hero-meta', {
+      tl.from(".srv-hero-meta", {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          '.srv-hero-word',
+          ".srv-hero-word",
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          '-=0.45'
+          "-=0.45",
         )
         .from(
-          '.srv-hero-wireframe',
+          ".srv-hero-wireframe",
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: 'power3.out',
+            ease: "power3.out",
           },
-          '-=0.85'
+          "-=0.85",
         )
         .from(
-          '.srv-hero-bottom',
+          ".srv-hero-bottom",
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          '-=0.65'
+          "-=0.65",
         );
 
       ScrollTrigger.refresh();
@@ -75,7 +77,7 @@ export function ServicesPage() {
   }, []);
 
   const handleScrollDown = () => {
-    smoothScrollTo('#services-depth-stage');
+    smoothScrollTo("#services-depth-stage");
   };
 
   return (
@@ -96,7 +98,7 @@ export function ServicesPage() {
         </span>
 
         {/* Flanking Top Corner Labels: (Services) / (Scroll) */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex items-center justify-between">
+        <div className="relative z-10 max-w-380 w-full mx-auto flex items-center justify-between">
           <span className="srv-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted">
             ( Services · 01 — 07 )
           </span>
@@ -110,7 +112,7 @@ export function ServicesPage() {
         </div>
 
         {/* Center Monumental Two-Line Offset Geist Headline */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto py-12 md:py-16">
+        <div className="relative z-10 max-w-380 w-full mx-auto py-12 md:py-16">
           <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.85rem,9.2vw,8.6rem)] text-primary select-none">
             <span className="block overflow-hidden">
               <span className="srv-hero-word block">What we do</span>
@@ -124,9 +126,11 @@ export function ServicesPage() {
         </div>
 
         {/* Lower Split Row: Short intro + Primary Action */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+        <div className="relative z-10 max-w-380 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <p className="srv-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[42ch]">
-            Pick one sharp discipline for a focused sprint or connect all seven inside {BRAND_INFO.shortName} so strategy, film, audio, ads, and live events move as one team.
+            Pick one sharp discipline for a focused sprint or connect all seven
+            inside {BRAND_INFO.shortName} so strategy, film, audio, ads, and
+            live events move as one team.
           </p>
 
           <div className="srv-hero-bottom shrink-0 self-start sm:self-end">
@@ -156,19 +160,20 @@ export function ServicesPage() {
       {/* =================================================================
           4. CLEAN FILTERABLE SERVICES INDEX (All 7 disciplines at a glance)
       ================================================================== */}
-      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28">
+      <section className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-hairline">
           <div className="space-y-2">
             <p className="font-mono-data text-xs text-brand-red-safe">
               Full directory
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02]">
-              Every discipline, side by side<span className="text-[#FF0000]">.</span>
+              Every discipline, side by side
+              <span className="text-[#FF0000]">.</span>
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(['All', 'See', 'Hear', 'Remember'] as ActFilter[]).map((tab) => {
+            {(["All", "See", "Hear", "Remember"] as ActFilter[]).map((tab) => {
               const active = filter === tab;
               return (
                 <button
@@ -177,11 +182,11 @@ export function ServicesPage() {
                   onClick={() => setFilter(tab)}
                   className={`px-4 h-9 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#FF0000] text-white'
-                      : 'border border-hairline-strong text-secondary hover:text-primary'
+                      ? "bg-[#FF0000] text-white"
+                      : "border border-hairline-strong text-secondary hover:text-primary"
                   }`}
                 >
-                  {tab === 'All' ? 'All seven' : `Act · ${tab}`}
+                  {tab === "All" ? "All seven" : `Act · ${tab}`}
                 </button>
               );
             })}
@@ -217,7 +222,7 @@ export function ServicesPage() {
                   {srv.summary}
                 </p>
                 <p className="font-mono-data text-[11px] text-muted leading-relaxed">
-                  {srv.deliverables.slice(0, 3).join(' · ')}
+                  {srv.deliverables.slice(0, 3).join(" · ")}
                 </p>
               </div>
 
@@ -233,7 +238,7 @@ export function ServicesPage() {
 
                 <button
                   type="button"
-                  onClick={() => navigate('/contact', { service: srv.slug })}
+                  onClick={() => navigate("/contact", { service: srv.slug })}
                   className="text-xs text-secondary hover:text-primary transition-colors whitespace-nowrap"
                 >
                   + Add to brief

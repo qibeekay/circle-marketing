@@ -1,14 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { Check, ArrowRight, RotateCcw } from 'lucide-react';
-import { BRAND_INFO, OFFICES, SERVICES } from '@/data/siteConfig';
-import { useRouter } from '@/context/RouterContext';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { ContactTelephoneWireframe } from '@/components/visuals/ContactTelephoneWireframe';
-import { smoothScrollTo } from '@/utils/smoothScroll';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Check, ArrowRight, RotateCcw } from "lucide-react";
+import { BRAND_INFO, OFFICES, SERVICES } from "@/data/siteConfig";
+import { useRouter } from "@/context/RouterContext";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ContactTelephoneWireframe } from "@/components/visuals/ContactTelephoneWireframe";
+import { smoothScrollTo } from "@/utils/smoothScroll";
 
-const BUDGETS = ['Under £10k', '£10k – £25k', '£25k – £60k', '£60k+ / Retainer'];
-const TIMELINES = ['Under 4 weeks', '1 – 2 months', 'Quarter launch', 'Exploratory'];
+const BUDGETS = [
+  "Under £10k",
+  "£10k – £25k",
+  "£25k – £60k",
+  "£60k+ / Retainer",
+];
+const TIMELINES = [
+  "Under 4 weeks",
+  "1 – 2 months",
+  "Quarter launch",
+  "Exploratory",
+];
 
 interface FormErrors {
   name?: string;
@@ -21,21 +31,23 @@ export function ContactPage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const { preselectedService, clearPreselectedService } = useRouter();
   const [selectedServices, setSelectedServices] = useState<string[]>([
-    'branding-and-strategy',
+    "branding-and-strategy",
   ]);
-  const [name, setName] = useState('');
-  const [company, setCompany] = useState('');
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
   const [budget, setBudget] = useState(BUDGETS[1]);
   const [timeline, setTimeline] = useState(TIMELINES[1]);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (preselectedService) {
       setSelectedServices((prev) =>
-        prev.includes(preselectedService) ? prev : [...prev, preselectedService]
+        prev.includes(preselectedService)
+          ? prev
+          : [...prev, preselectedService],
       );
       clearPreselectedService();
     }
@@ -43,7 +55,7 @@ export function ContactPage() {
 
   const toggleService = (slug: string) => {
     setSelectedServices((prev) =>
-      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug],
     );
     setErrors((e) => ({ ...e, services: undefined }));
   };
@@ -51,15 +63,15 @@ export function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: FormErrors = {};
-    if (!name.trim()) nextErrors.name = 'Please enter your name.';
+    if (!name.trim()) nextErrors.name = "Please enter your name.";
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = 'Please enter a valid work email.';
+      nextErrors.email = "Please enter a valid work email.";
     }
     if (selectedServices.length === 0) {
-      nextErrors.services = 'Select at least one service.';
+      nextErrors.services = "Select at least one service.";
     }
     if (message.trim().length < 15) {
-      nextErrors.message = 'Share a brief overview (15+ characters).';
+      nextErrors.message = "Share a brief overview (15+ characters).";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -74,61 +86,63 @@ export function ContactPage() {
 
   const resetForm = () => {
     setSubmitted(false);
-    setName('');
-    setCompany('');
-    setEmail('');
-    setMessage('');
+    setName("");
+    setCompany("");
+    setEmail("");
+    setMessage("");
     setSelectedServices([]);
     setErrors({});
   };
 
-  const pickedLabels = SERVICES.filter((s) => selectedServices.includes(s.slug)).map(
-    (s) => s.title
-  );
+  const pickedLabels = SERVICES.filter((s) =>
+    selectedServices.includes(s.slug),
+  ).map((s) => s.title);
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      tl.from('.contact-hero-meta', {
+      tl.from(".contact-hero-meta", {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          '.contact-hero-word',
+          ".contact-hero-word",
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          '-=0.45'
+          "-=0.45",
         )
         .from(
-          '.contact-hero-wireframe',
+          ".contact-hero-wireframe",
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: 'power3.out',
+            ease: "power3.out",
           },
-          '-=0.85'
+          "-=0.85",
         )
         .from(
-          '.contact-hero-bottom',
+          ".contact-hero-bottom",
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          '-=0.65'
+          "-=0.65",
         );
     }, rootRef);
 
@@ -136,11 +150,14 @@ export function ContactPage() {
   }, []);
 
   const handleScrollToBrief = () => {
-    smoothScrollTo('#project-brief-section', { offset: -96 });
+    smoothScrollTo("#project-brief-section", { offset: -96 });
   };
 
   return (
-    <div ref={rootRef} className="bg-canvas text-primary min-h-screen overflow-x-clip">
+    <div
+      ref={rootRef}
+      className="bg-canvas text-primary min-h-screen overflow-x-clip"
+    >
       {/* CONTACT HERO — Editorial Geist Type + Interactive Classic Telephone Wireframe */}
       <section className="relative min-h-[90svh] flex flex-col justify-between pt-28 md:pt-32 pb-14 md:pb-20 px-6 md:px-12 overflow-hidden border-b border-hairline">
         <ContactTelephoneWireframe className="contact-hero-wireframe absolute inset-0 w-full h-full z-0" />
@@ -152,7 +169,7 @@ export function ContactPage() {
           06.4541° N · 03.3947° E — LAGOS
         </span>
 
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex items-center justify-between">
+        <div className="relative z-10 max-w-380 w-full mx-auto flex items-center justify-between">
           <span className="contact-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted">
             ( Contact · Project brief )
           </span>
@@ -165,7 +182,7 @@ export function ContactPage() {
           </button>
         </div>
 
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto py-12 md:py-16">
+        <div className="relative z-10 max-w-380 w-full mx-auto py-12 md:py-16">
           <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.85rem,9.2vw,8.6rem)] text-primary select-none">
             <span className="block overflow-hidden">
               <span className="contact-hero-word block">Start a</span>
@@ -178,9 +195,11 @@ export function ContactPage() {
           </h1>
         </div>
 
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+        <div className="relative z-10 max-w-380 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <p className="contact-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[42ch]">
-            Tell us what you are building, launching, or planning in Lagos or beyond. We reply directly within one business day with honest next steps.
+            Tell us what you are building, launching, or planning in Lagos or
+            beyond. We reply directly within one business day with honest next
+            steps.
           </p>
 
           <div className="contact-hero-bottom shrink-0 self-start sm:self-end">
@@ -200,24 +219,35 @@ export function ContactPage() {
 
       <section
         id="project-brief-section"
-        className="max-w-[1520px] mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 scroll-mt-24"
+        className="max-w-380 mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 scroll-mt-24"
       >
         {/* Left Desks */}
         <aside className="lg:col-span-4 space-y-10 lg:sticky lg:top-28 lg:self-start">
           <p className="text-base text-secondary leading-relaxed">
-            Select every discipline your launch needs. We reply within one business day with honest scope options and next steps.
+            Select every discipline your launch needs. We reply within one
+            business day with honest scope options and next steps.
           </p>
 
           <div className="space-y-6 pt-6 border-t border-hairline">
             <div>
-              <p className="font-mono-data text-[11px] text-muted mb-1">Direct</p>
-              <p className="text-base font-medium text-primary">{BRAND_INFO.email}</p>
-              <p className="font-mono-data text-xs text-secondary mt-1">{BRAND_INFO.phone}</p>
+              <p className="font-mono-data text-[11px] text-muted mb-1">
+                Direct
+              </p>
+              <p className="text-base font-medium text-primary">
+                {BRAND_INFO.email}
+              </p>
+              <p className="font-mono-data text-xs text-secondary mt-1">
+                {BRAND_INFO.phone}
+              </p>
             </div>
             {OFFICES.map((o) => (
               <div key={o.city}>
-                <p className="font-mono-data text-[11px] text-muted mb-1">{o.city}</p>
-                <p className="text-sm text-secondary leading-relaxed">{o.address}</p>
+                <p className="font-mono-data text-[11px] text-muted mb-1">
+                  {o.city}
+                </p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  {o.address}
+                </p>
               </div>
             ))}
           </div>
@@ -235,20 +265,26 @@ export function ContactPage() {
                   Brief received · Demo preview
                 </p>
                 <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em]">
-                  Thank you, {name.split(' ')[0]}.
+                  Thank you, {name.split(" ")[0]}.
                 </h2>
                 <p className="text-base text-secondary max-w-xl leading-relaxed">
-                  On a live deployment this routes straight to the {BRAND_INFO.legalName} producers with confirmation sent to{' '}
+                  On a live deployment this routes straight to the{" "}
+                  {BRAND_INFO.legalName} producers with confirmation sent to{" "}
                   <strong className="text-primary font-medium">{email}</strong>.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-hairline text-sm">
                 <div>
-                  <p className="font-mono-data text-[11px] text-muted mb-2">Selected services</p>
+                  <p className="font-mono-data text-[11px] text-muted mb-2">
+                    Selected services
+                  </p>
                   <ul className="space-y-1.5">
                     {pickedLabels.map((title) => (
-                      <li key={title} className="flex items-center gap-2 text-primary">
+                      <li
+                        key={title}
+                        className="flex items-center gap-2 text-primary"
+                      >
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF0000]" />
                         <span>{title}</span>
                       </li>
@@ -257,11 +293,15 @@ export function ContactPage() {
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <p className="font-mono-data text-[11px] text-muted">Budget</p>
+                    <p className="font-mono-data text-[11px] text-muted">
+                      Budget
+                    </p>
                     <p className="text-primary mt-0.5">{budget}</p>
                   </div>
                   <div>
-                    <p className="font-mono-data text-[11px] text-muted">Timeline</p>
+                    <p className="font-mono-data text-[11px] text-muted">
+                      Timeline
+                    </p>
                     <p className="text-primary mt-0.5">{timeline}</p>
                   </div>
                 </div>
@@ -302,7 +342,9 @@ export function ContactPage() {
                         <div className="flex items-baseline gap-4 min-w-0">
                           <span
                             className={`font-mono-data text-xs shrink-0 ${
-                              active ? 'text-brand-red-safe font-medium' : 'text-muted'
+                              active
+                                ? "text-brand-red-safe font-medium"
+                                : "text-muted"
                             }`}
                           >
                             {srv.index}
@@ -310,8 +352,8 @@ export function ContactPage() {
                           <span
                             className={`text-base sm:text-lg font-medium transition-transform ${
                               active
-                                ? 'text-brand-red-safe translate-x-1'
-                                : 'text-primary group-hover:translate-x-1'
+                                ? "text-brand-red-safe translate-x-1"
+                                : "text-primary group-hover:translate-x-1"
                             }`}
                           >
                             {srv.title}
@@ -320,8 +362,8 @@ export function ContactPage() {
                         <span
                           className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                             active
-                              ? 'bg-[#FF0000] border-[#FF0000] text-white'
-                              : 'border-hairline-strong group-hover:border-[#FF0000]'
+                              ? "bg-[#FF0000] border-[#FF0000] text-white"
+                              : "border-hairline-strong group-hover:border-[#FF0000]"
                           }`}
                         >
                           {active && <Check size={13} strokeWidth={2.75} />}
@@ -331,7 +373,10 @@ export function ContactPage() {
                   })}
                 </div>
                 {errors.services && (
-                  <p role="alert" className="text-xs font-medium text-brand-red-safe">
+                  <p
+                    role="alert"
+                    className="text-xs font-medium text-brand-red-safe"
+                  >
                     {errors.services}
                   </p>
                 )}
@@ -352,8 +397,8 @@ export function ContactPage() {
                         onClick={() => setBudget(b)}
                         className={`px-4 h-9 rounded-full text-xs font-medium border transition-colors ${
                           budget === b
-                            ? 'bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent'
-                            : 'border-hairline-strong text-secondary hover:text-primary'
+                            ? "bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent"
+                            : "border-hairline-strong text-secondary hover:text-primary"
                         }`}
                       >
                         {b}
@@ -375,8 +420,8 @@ export function ContactPage() {
                         onClick={() => setTimeline(t)}
                         className={`px-4 h-9 rounded-full text-xs font-medium border transition-colors ${
                           timeline === t
-                            ? 'bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent'
-                            : 'border-hairline-strong text-secondary hover:text-primary'
+                            ? "bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent"
+                            : "border-hairline-strong text-secondary hover:text-primary"
                         }`}
                       >
                         {t}
@@ -394,7 +439,10 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <label htmlFor="brief-name" className="block font-mono-data text-[11px] text-muted">
+                    <label
+                      htmlFor="brief-name"
+                      className="block font-mono-data text-[11px] text-muted"
+                    >
                       Your name *
                     </label>
                     <input
@@ -409,14 +457,20 @@ export function ContactPage() {
                       className="editorial-input"
                     />
                     {errors.name && (
-                      <p role="alert" className="text-xs text-brand-red-safe mt-1.5">
+                      <p
+                        role="alert"
+                        className="text-xs text-brand-red-safe mt-1.5"
+                      >
                         {errors.name}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="brief-company" className="block font-mono-data text-[11px] text-muted">
+                    <label
+                      htmlFor="brief-company"
+                      className="block font-mono-data text-[11px] text-muted"
+                    >
                       Brand or company
                     </label>
                     <input
@@ -431,7 +485,10 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="brief-email" className="block font-mono-data text-[11px] text-muted">
+                  <label
+                    htmlFor="brief-email"
+                    className="block font-mono-data text-[11px] text-muted"
+                  >
                     Work email *
                   </label>
                   <input
@@ -446,14 +503,20 @@ export function ContactPage() {
                     className="editorial-input"
                   />
                   {errors.email && (
-                    <p role="alert" className="text-xs text-brand-red-safe mt-1.5">
+                    <p
+                      role="alert"
+                      className="text-xs text-brand-red-safe mt-1.5"
+                    >
                       {errors.email}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="brief-message" className="block font-mono-data text-[11px] text-muted">
+                  <label
+                    htmlFor="brief-message"
+                    className="block font-mono-data text-[11px] text-muted"
+                  >
                     Project goals &amp; context *
                   </label>
                   <textarea
@@ -468,7 +531,10 @@ export function ContactPage() {
                     className="editorial-input resize-y"
                   />
                   {errors.message && (
-                    <p role="alert" className="text-xs text-brand-red-safe mt-1.5">
+                    <p
+                      role="alert"
+                      className="text-xs text-brand-red-safe mt-1.5"
+                    >
                       {errors.message}
                     </p>
                   )}

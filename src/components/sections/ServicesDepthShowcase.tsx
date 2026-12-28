@@ -15,10 +15,9 @@ interface ServicesDepthShowcaseProps {
 
 /**
  * Full-screen dark pinned 3D Z-tunnel depth showcase for Services.
- * Cards sit far apart along the Z-axis inside a true perspective stage:
- * upcoming services appear small and softly blurred deep in the background,
- * glide dramatically forward into crisp alternating left/right focus, then
- * rush past the viewer with depth blur—reversing smoothly when scrolling up.
+ * Continuous C1-smooth depth trajectory (zero dead-zone stalls, zero CSS filter
+ * layer breaks, and zero double-lag over Lenis) so every card glides seamlessly
+ * from the deep horizon through crisp focus and past the camera as you scroll.
  */
 export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -53,102 +52,78 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
             const el = cardRefs.current[i];
             if (!el) continue;
 
-            // d < 0: far behind in Z-depth; d = 0: crisp hero focus; d > 0: rushing past camera
+            // Continuous relative depth distance:
+            // d < 0 -> approaching from deep background
+            // d = 0 -> exact focal plane (z = 0, scale = 1, x = +/-15vw)
+            // d > 0 -> sweeping forward past the viewer
             const d = virtualIdx - i;
-            const sideDir = i % 2 === 0 ? -1 : 1; // 01 left, 02 right, 03 left...
+            const sideDir = i % 2 === 0 ? -1 : 1;
 
-            let scale = 1;
-            let zPx = 0;
-            let opacity = 0;
-            let xVw = 0;
-            let yVh = 0;
-            let blurPx = 0;
-            let brightness = 1;
-            let pointerEvents: 'auto' | 'none' = 'none';
-            let zIndex = 1;
-
-            if (d < -2.2) {
-              // Beyond the far vanishing horizon
-              scale = 0.2;
-              zPx = -1200;
-              opacity = 0;
-              xVw = sideDir * 4;
-              yVh = -3;
-              blurPx = 8;
-              brightness = 0.35;
-              zIndex = 1;
-            } else if (d < -0.14) {
-              // Approaching from deep distance -> crisp focal plane
-              // t goes 0 (far away) -> 1 (arriving at focus)
-              const rawT = (d + 2.2) / 2.06;
-              const t = Math.max(0, Math.min(1, rawT));
-              // Exponential easing keeps distant cards feeling far away longer, then accelerating close!
-              const depthCurve = Math.pow(t, 2.35);
-
-              scale = 0.26 + depthCurve * 0.74;
-              zPx = -960 * (1 - depthCurve);
-              // Stay dimly visible far away for true tunnel depth without bleeding text loudly
-              opacity = Math.min(1, Math.max(0, 0.14 + Math.pow(t, 1.8) * 0.86));
-              // Distant cards sit tucked toward the opposite horizon so foreground never covers them completely
-              xVw = -sideDir * 11 * (1 - depthCurve) + sideDir * 15 * depthCurve;
-              yVh = -4.5 * (1 - depthCurve);
-              blurPx = Math.max(0, (1 - depthCurve) * 5.5);
-              brightness = 0.42 + depthCurve * 0.58;
-              zIndex = Math.round(10 + depthCurve * 35);
-              pointerEvents = d > -0.35 ? 'auto' : 'none';
-            } else if (d <= 0.14) {
-              // Crisp focal sweet spot — solid, opaque, zero blur!
-              scale = 1;
-              zPx = 0;
-              opacity = 1;
-              xVw = sideDir * 15;
-              yVh = 0;
-              blurPx = 0;
-              brightness = 1;
-              zIndex = 50;
-              pointerEvents = 'auto';
-            } else if (d <= 1.05) {
-              // Passing right past the camera — zooms huge, sweeps wide, blurs & fades rapidly
-              const t = Math.min(1, (d - 0.14) / 0.91);
-              const rush = Math.pow(t, 1.75);
-
-              scale = 1 + rush * 1.45;
-              zPx = rush * 620;
-              opacity = Math.max(0, 1 - Math.pow(t, 1.25));
-              xVw = sideDir * 15 + sideDir * 14 * rush;
-              yVh = -4 * rush;
-              blurPx = rush * 9;
-              brightness = 1 - rush * 0.25;
-              zIndex = 60 + Math.round((1 - t) * 10);
-              pointerEvents = t < 0.22 ? 'auto' : 'none';
-            } else {
-              scale = 2.5;
-              zPx = 650;
-              opacity = 0;
-              blurPx = 10;
-              zIndex = 0;
+            // Cull cards completely outside visible Z-range [-2.5, +1.05]
+            if (d < -2.5 || d > 1.05) {
+              if (el.dataset.culled !== '1') {
+                el.dataset.culled = '1';
+                el.style.visibility = 'hidden';
+                el.style.opacity = '0';
+                el.style.pointerEvents = 'none';
+              }
+              continue;
             }
+
+            if (el.dataset.culled === '1') {
+              el.dataset.culled = '0';
+              el.style.visibility = 'visible';
+            }
+
+            let zPx: number;
+            let scale: number;
+            let opacity: number;
+            let xVw: number;
+            let yVh: number;
+            let dimAlpha: number;
+            let zIndex: number;
+
+            if (d <= 0) {
+              // Approaching continuously from d = -2.5 -> 0 (no dead-zone pause!)
+              // u goes 0 (horizon) -> 1 (focal plane) with smooth non-zero velocity at u = 1
+              const u = Math.max(0, Math.min(1, (d + 2.5) / 2.5));
+              const approach = Math.pow(u, 1.45);
+
+              // Pure 3D perspective + gentle scale lift keeps motion fluid all the way through d = 0
+              zPx = -1050 * (1 - approach);
+              scale = 0.62 + 0.38 * approach;
+              opacity = u < 0.14 ? (u / 0.14) * 0.22 : 0.22 + Math.pow((u - 0.14) / 0.86, 1.25) * 0.78;
+              xVw = -sideDir * 9 * (1 - approach) + sideDir * 15 * approach;
+              yVh = -3.8 * (1 - approach);
+              dimAlpha = (1 - approach) * 0.62;
+              zIndex = Math.round(10 + approach * 40);
+            } else {
+              // Passing continuously past camera from d = 0 -> 1.05 with matching velocity at d = 0
+              const v = Math.min(1, d / 1.05);
+              const rush = Math.pow(v, 1.2);
+
+              zPx = rush * 640;
+              scale = 1 + rush * 0.65;
+              // Holds crisp briefly while moving forward, then dissolves cleanly as it sweeps past
+              const fadeT = Math.max(0, (v - 0.08) / 0.92);
+              opacity = Math.max(0, 1 - Math.pow(fadeT, 1.15));
+              xVw = sideDir * (15 + 14 * rush);
+              yVh = -3.2 * rush;
+              dimAlpha = rush * 0.18;
+              zIndex = 55 + Math.round((1 - v) * 15);
+            }
+
+            const pointerEvents: 'auto' | 'none' = d > -0.45 && d < 0.35 ? 'auto' : 'none';
 
             el.style.transform = `translate3d(calc(-50% + ${xVw.toFixed(2)}vw), calc(-50% + ${yVh.toFixed(2)}vh), ${zPx.toFixed(1)}px) scale(${scale.toFixed(4)})`;
             el.style.opacity = opacity.toFixed(3);
-            if (opacity <= 0.005) {
-              el.style.visibility = 'hidden';
-            } else {
-              el.style.visibility = 'visible';
-              // Quantize blur slightly & use GPU opacity scrim for brightness so compositor avoids unnecessary filter reallocations
-              const qBlur = blurPx > 0.35 ? Math.round(blurPx * 2.5) / 2.5 : 0;
-              const nextFilter = qBlur > 0 ? `blur(${qBlur.toFixed(1)}px)` : 'none';
-              if (el.dataset.lastFilter !== nextFilter) {
-                el.dataset.lastFilter = nextFilter;
-                el.style.filter = nextFilter;
-              }
-              const dimOverlay = dimOverlayRefs.current[i];
-              if (dimOverlay) {
-                dimOverlay.style.opacity = Math.max(0, 1 - brightness).toFixed(3);
-              }
-            }
             el.style.zIndex = `${zIndex}`;
             el.style.pointerEvents = pointerEvents;
+
+            const dimOverlay = dimOverlayRefs.current[i];
+            if (dimOverlay) {
+              dimOverlay.style.opacity = dimAlpha.toFixed(3);
+            }
           }
         };
 
@@ -157,12 +132,13 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
         scrollTriggerRef.current = ScrollTrigger.create({
           trigger: section,
           pin: true,
-          scrub: 0.55,
+          // Lenis already provides silky scroll inertia; scrub: true tracks Lenis 1:1 with zero lag
+          scrub: true,
           anticipatePin: 1,
           fastScrollEnd: true,
           invalidateOnRefresh: true,
           start: 'top top',
-          end: () => `+=${Math.max(window.innerHeight * (count - 0.35) * 1.15, 3400)}`,
+          end: () => `+=${Math.max(window.innerHeight * (count - 1) * 0.78, 2200)}`,
           onUpdate: (self) => applyFrame(self.progress),
         });
       });
@@ -247,7 +223,7 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
             ref={(el) => {
               cardRefs.current[idx] = el;
             }}
-            className="absolute top-[55%] left-1/2 w-[48vw] max-w-[680px] will-change-transform origin-center"
+            className="absolute top-[55%] left-1/2 w-[48vw] max-w-[680px] will-change-[transform,opacity] origin-center"
           >
             <CircleLink
               to={`/services/${srv.slug}`}
@@ -255,25 +231,26 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
               className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0000] rounded-sm"
             >
               {/* Solid Opaque Visual Frame */}
-              <div className="relative aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-[#141412] border border-white/15 shadow-[0_40px_100px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-[#141412] border border-white/15 shadow-[0_28px_70px_rgba(0,0,0,0.72)]">
                 <MotionImage
                   src={srv.image}
                   alt={srv.imageAlt}
+                  loading="eager"
                   fallbackTitle={srv.title}
                   wrapperClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                 />
-                  {/* Top & bottom readability scrim so corner numbers & title stay sharp on light images */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75 pointer-events-none" />
-                  {/* GPU opacity depth-dimming scrim (replaces expensive CSS brightness filter) */}
-                  <div
-                    ref={(el) => {
-                      dimOverlayRefs.current[idx] = el;
-                    }}
-                    aria-hidden="true"
-                    style={{ opacity: 0 }}
-                    className="absolute inset-0 bg-[#0B0B0A] pointer-events-none will-change-[opacity]"
-                  />
+                {/* Top & bottom readability scrim so corner numbers & title stay sharp on light images */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75 pointer-events-none" />
+                {/* GPU opacity depth-dimming scrim */}
+                <div
+                  ref={(el) => {
+                    dimOverlayRefs.current[idx] = el;
+                  }}
+                  aria-hidden="true"
+                  style={{ opacity: 0 }}
+                  className="absolute inset-0 bg-[#0B0B0A] pointer-events-none will-change-[opacity]"
+                />
 
                 <span className="absolute top-4 left-4 font-mono-data text-[11px] tracking-[0.1em] text-white/90">
                   {srv.index} / {totalLabel}

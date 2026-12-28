@@ -216,7 +216,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
         ref={canvasRef}
         aria-hidden="true"
         style={{ display: "none" }}
-        className="fixed inset-0 z-[150] w-full h-full pointer-events-none will-change-transform"
+        className="fixed inset-0 z-150 w-full h-full pointer-events-none will-change-transform"
       />
     </RouterContext.Provider>
   );

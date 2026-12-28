@@ -1,73 +1,77 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   BRAND_INFO,
   CAMPAIGN_PLAYBOOKS,
   MEDIA_ASSETS,
   SERVICES,
   STUDIO_PRINCIPLES,
-} from '@/data/siteConfig';
-import { STUDIO_NOTES } from '@/data/studioNotes';
-import type { StudioNote } from '@/types/site';
-import { KineticRingCanvas } from '@/components/visuals/KineticRingCanvas';
-import { FilmstripCarousel, type FilmstripItem } from '@/components/sections/FilmstripCarousel';
-import { CircleLink, useRouter } from '@/context/RouterContext';
-import { MotionImage } from '@/components/ui/MotionImage';
-import { StudioNoteModal } from '@/components/sections/StudioNoteModal';
-import { ScatteredStatement } from '@/components/sections/ScatteredStatement';
-import { LiveLagosClock } from '@/components/ui/LiveLagosClock';
-import { FluidHeroWordmark } from '@/components/visuals/FluidHeroWordmark';
-import { ProcessRollerSection } from '@/components/sections/ProcessRollerSection';
-import { smoothScrollTo } from '@/utils/smoothScroll';
+} from "@/data/siteConfig";
+import { STUDIO_NOTES } from "@/data/studioNotes";
+import type { StudioNote } from "@/types/site";
+import { KineticRingCanvas } from "@/components/visuals/KineticRingCanvas";
+import {
+  FilmstripCarousel,
+  type FilmstripItem,
+} from "@/components/sections/FilmstripCarousel";
+import { CircleLink, useRouter } from "@/context/RouterContext";
+import { MotionImage } from "@/components/ui/MotionImage";
+import { StudioNoteModal } from "@/components/sections/StudioNoteModal";
+import { ScatteredStatement } from "@/components/sections/ScatteredStatement";
+import { LiveLagosClock } from "@/components/ui/LiveLagosClock";
+import { FluidHeroWordmark } from "@/components/visuals/FluidHeroWordmark";
+import { ProcessRollerSection } from "@/components/sections/ProcessRollerSection";
+import { smoothScrollTo } from "@/utils/smoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_DECK = [
   {
     src: MEDIA_ASSETS.brandCampaign,
-    alt: 'High-contrast crimson campaign portrait',
-    label: 'Brand & Identity',
-    serviceSlug: 'branding-and-strategy',
-    index: '01',
-    caption: 'Clear positioning, strong messaging and bold visual identity.',
+    alt: "High-contrast crimson campaign portrait",
+    label: "Brand & Identity",
+    serviceSlug: "branding-and-strategy",
+    index: "01",
+    caption: "Clear positioning, strong messaging and bold visual identity.",
     rotate: -2.5,
   },
   {
     src: MEDIA_ASSETS.liveEvent,
-    alt: 'Packed launch gallery beneath glowing red circular ring',
-    label: 'Live Events',
-    serviceSlug: 'event-marketing',
-    index: '02',
-    caption: 'Launch campaigns, RSVPs and full live room coverage.',
+    alt: "Packed launch gallery beneath glowing red circular ring",
+    label: "Live Events",
+    serviceSlug: "event-marketing",
+    index: "02",
+    caption: "Launch campaigns, RSVPs and full live room coverage.",
     rotate: 6.5,
   },
   {
     src: MEDIA_ASSETS.socialCreative,
-    alt: 'Minimalist studio plinth art direction',
-    label: 'Social Creative',
-    serviceSlug: 'social-media-management',
-    index: '03',
-    caption: 'Daily posts and stories built to catch and hold attention.',
+    alt: "Minimalist studio plinth art direction",
+    label: "Social Creative",
+    serviceSlug: "social-media-management",
+    index: "03",
+    caption: "Daily posts and stories built to catch and hold attention.",
     rotate: -7.5,
   },
   {
     src: MEDIA_ASSETS.podcastStudio,
-    alt: 'Warm walnut podcast recording room',
-    label: 'Audio & Podcasts',
-    serviceSlug: 'podcast-production',
-    index: '04',
-    caption: 'Video podcasts, voice-overs, jingles and clips that grow listeners.',
+    alt: "Warm walnut podcast recording room",
+    label: "Audio & Podcasts",
+    serviceSlug: "podcast-production",
+    index: "04",
+    caption:
+      "Video podcasts, voice-overs, jingles and clips that grow listeners.",
     rotate: 4.0,
   },
   {
     src: MEDIA_ASSETS.agencyTeam,
-    alt: 'CircleHq creative studio team on dark staircase',
-    label: 'Event Coverage',
-    serviceSlug: 'event-coverage',
-    index: '05',
-    caption: 'On-site photo, video and same-night highlight reels.',
+    alt: "CircleHq creative studio team on dark staircase",
+    label: "Event Coverage",
+    serviceSlug: "event-coverage",
+    index: "05",
+    caption: "On-site photo, video and same-night highlight reels.",
     rotate: -4.0,
   },
 ];
@@ -97,96 +101,118 @@ export function HomePage() {
   useEffect(() => {
     const preview = floatPreviewRef.current;
     if (!preview) return;
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
     if (!fine) return;
 
-    const xTo = gsap.quickTo(preview, 'x', { duration: 0.36, ease: 'power3.out' });
-    const yTo = gsap.quickTo(preview, 'y', { duration: 0.36, ease: 'power3.out' });
+    const xTo = gsap.quickTo(preview, "x", {
+      duration: 0.36,
+      ease: "power3.out",
+    });
+    const yTo = gsap.quickTo(preview, "y", {
+      duration: 0.36,
+      ease: "power3.out",
+    });
 
     const onMove = (e: MouseEvent) => {
       xTo(e.clientX + 24);
       yTo(e.clientY - 140);
     };
 
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
   // Main GSAP hero reveal + ScrollTrigger choreography
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) {
       cardsLandedRef.current = true;
       setCardsLanded(true);
-      gsap.set('.hero-curtain', { scaleY: 0, display: 'none' });
+      gsap.set(".hero-curtain", { scaleY: 0, display: "none" });
       return;
     }
 
     const ctx = gsap.context(() => {
       // Hero page-reveal transition choreography
-      const revealTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const revealTl = gsap.timeline({ defaults: { ease: "power4.out" } });
       revealTl
         .fromTo(
-          '.hero-curtain',
+          ".hero-curtain",
           { scaleY: 1 },
           {
             scaleY: 0,
             duration: 0.85,
-            ease: 'power4.inOut',
-            transformOrigin: 'top center',
+            ease: "power4.inOut",
+            transformOrigin: "top center",
             onComplete: () => {
-              gsap.set('.hero-curtain', { display: 'none' });
+              gsap.set(".hero-curtain", { display: "none" });
             },
-          }
+          },
         )
         .fromTo(
-          '.hero-word-reveal',
+          ".hero-word-reveal",
           { yPercent: 112, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.95 },
-          '-=0.45'
+          "-=0.45",
         )
         .fromTo(
-          '.hero-ring-reveal',
+          ".hero-ring-reveal",
           { scale: 0.72, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1.05, ease: 'power3.out' },
-          '-=0.72'
+          { scale: 1, opacity: 1, duration: 1.05, ease: "power3.out" },
+          "-=0.72",
         )
         .fromTo(
-          '.hero-meta-reveal',
+          ".hero-meta-reveal",
           { y: 20, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 },
-          '-=0.72'
+          "-=0.72",
         );
 
       // Unified scroll/click morph: the exact 5 cards fly directly from the hero stack into #card-strip
       const stage = heroStageRef.current;
       const anchor = heroAnchorRef.current;
       const stripSection = stripSectionRef.current;
-      const stripTrack = rootRef.current?.querySelector<HTMLElement>('.horiz-strip-track');
-      const stripProgress = rootRef.current?.querySelector<HTMLElement>('.horiz-strip-progress');
+      const stripTrack =
+        rootRef.current?.querySelector<HTMLElement>(".horiz-strip-track");
+      const stripProgress = rootRef.current?.querySelector<HTMLElement>(
+        ".horiz-strip-progress",
+      );
       const cardFrames = rootRef.current
-        ? Array.from(rootRef.current.querySelectorAll<HTMLElement>('.morph-card-frame'))
+        ? Array.from(
+            rootRef.current.querySelectorAll<HTMLElement>(".morph-card-frame"),
+          )
         : [];
       const cardMetas = rootRef.current
-        ? Array.from(rootRef.current.querySelectorAll<HTMLElement>('.strip-card-meta'))
+        ? Array.from(
+            rootRef.current.querySelectorAll<HTMLElement>(".strip-card-meta"),
+          )
         : [];
-      const stripHeader = rootRef.current?.querySelector<HTMLElement>('.strip-section-header');
-      const heroCue = rootRef.current?.querySelector<HTMLElement>('.hero-deck-cue');
+      const stripHeader = rootRef.current?.querySelector<HTMLElement>(
+        ".strip-section-header",
+      );
+      const heroCue =
+        rootRef.current?.querySelector<HTMLElement>(".hero-deck-cue");
 
       if (stage && anchor && stripSection && cardFrames.length > 0) {
         // Measure each card's resting slot relative to the hero anchor box (independent of active transforms)
         let cachedDeltas = cardFrames.map(() => ({ x: 0, y: 0, scale: 1 }));
         const computeDeltas = () => {
-          const prevTrackTransform = stripTrack ? stripTrack.style.transform : '';
-          if (stripTrack) stripTrack.style.transform = 'none';
+          const prevTrackTransform = stripTrack
+            ? stripTrack.style.transform
+            : "";
+          if (stripTrack) stripTrack.style.transform = "none";
           const prevScrollLeft = stripTrack ? stripTrack.scrollLeft : 0;
           if (stripTrack) stripTrack.scrollLeft = 0;
 
           const anchorRect = anchor.getBoundingClientRect();
           const prevTransforms = cardFrames.map((el) => el.style.transform);
           cardFrames.forEach((el) => {
-            el.style.transform = 'none';
+            el.style.transform = "none";
           });
 
           cachedDeltas = cardFrames.map((el, i) => {
@@ -194,9 +220,20 @@ export function HomePage() {
             const shiftX = (i - 2) * 12;
             const shiftY = Math.abs(i - 2) * 6;
             return {
-              x: anchorRect.left + anchorRect.width / 2 - (rect.left + rect.width / 2) + shiftX,
-              y: anchorRect.top + anchorRect.height / 2 - (rect.top + rect.height / 2) + shiftY,
-              scale: rect.width > 0 ? (anchorRect.width / rect.width) * (1 - i * 0.032) : 1,
+              x:
+                anchorRect.left +
+                anchorRect.width / 2 -
+                (rect.left + rect.width / 2) +
+                shiftX,
+              y:
+                anchorRect.top +
+                anchorRect.height / 2 -
+                (rect.top + rect.height / 2) +
+                shiftY,
+              scale:
+                rect.width > 0
+                  ? (anchorRect.width / rect.width) * (1 - i * 0.032)
+                  : 1,
             };
           });
 
@@ -218,9 +255,9 @@ export function HomePage() {
         const fallTl = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
-            start: 'top top',
+            start: "top top",
             endTrigger: stripSection,
-            end: 'top top',
+            end: "top top",
             scrub: 0.45,
             fastScrollEnd: true,
             invalidateOnRefresh: true,
@@ -229,7 +266,8 @@ export function HomePage() {
             },
             onUpdate: (self) => {
               const landed = self.progress > 0.78;
-              anchor.style.pointerEvents = self.progress < 0.35 ? 'auto' : 'none';
+              anchor.style.pointerEvents =
+                self.progress < 0.35 ? "auto" : "none";
               if (landed !== cardsLandedRef.current) {
                 cardsLandedRef.current = landed;
                 setCardsLanded(landed);
@@ -253,39 +291,54 @@ export function HomePage() {
               y: 0,
               scale: 1,
               rotation: 0,
-              ease: 'power2.inOut',
+              ease: "power2.inOut",
               duration: 0.85,
             },
-            i * 0.032
+            i * 0.032,
           );
         });
 
         if (heroCue) {
-          fallTl.to(heroCue, { opacity: 0, y: -12, duration: 0.22, ease: 'power1.out' }, 0);
+          fallTl.to(
+            heroCue,
+            { opacity: 0, y: -12, duration: 0.22, ease: "power1.out" },
+            0,
+          );
         }
         if (stripHeader) {
-          fallTl.to(stripHeader, { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }, 0.55);
+          fallTl.to(
+            stripHeader,
+            { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" },
+            0.55,
+          );
         }
         if (cardMetas.length > 0) {
           fallTl.to(
             cardMetas,
-            { opacity: 1, y: 0, duration: 0.36, stagger: 0.03, ease: 'power2.out' },
-            0.58
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.36,
+              stagger: 0.03,
+              ease: "power2.out",
+            },
+            0.58,
           );
         }
       }
 
       // Pinned horizontal scroll strip after cards have landed (desktop)
       const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
+      mm.add("(min-width: 1024px)", () => {
         if (stripSection && stripTrack) {
-          const getShift = () => Math.min(0, -(stripTrack.scrollWidth - window.innerWidth + 96));
+          const getShift = () =>
+            Math.min(0, -(stripTrack.scrollWidth - window.innerWidth + 96));
           gsap.to(stripTrack, {
             x: getShift,
-            ease: 'none',
+            ease: "none",
             scrollTrigger: {
               trigger: stripSection,
-              start: 'top top',
+              start: "top top",
               end: () => `+=${Math.max(1000, stripTrack.scrollWidth * 0.8)}`,
               pin: true,
               scrub: 0.52,
@@ -303,18 +356,20 @@ export function HomePage() {
       });
 
       // Scroll-driven dark obsidian expanding circle wipe pairing centered text with atmospheric imagery
-      const wipeWrap = rootRef.current?.querySelector('.red-wipe-wrap');
-      const wipeDot = rootRef.current?.querySelector('.red-wipe-dot');
-      const wipeText = rootRef.current?.querySelector('.red-wipe-text');
+      const wipeWrap = rootRef.current?.querySelector(".red-wipe-wrap");
+      const wipeDot = rootRef.current?.querySelector(".red-wipe-dot");
+      const wipeText = rootRef.current?.querySelector(".red-wipe-text");
       const wipeMedia = rootRef.current
-        ? Array.from(rootRef.current.querySelectorAll<HTMLElement>('.dark-wipe-media'))
+        ? Array.from(
+            rootRef.current.querySelectorAll<HTMLElement>(".dark-wipe-media"),
+          )
         : [];
       if (wipeWrap && wipeDot && wipeText) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: wipeWrap,
-            start: 'top top',
-            end: '+=115%',
+            start: "top top",
+            end: "+=115%",
             pin: true,
             scrub: 0.48,
             anticipatePin: 1,
@@ -324,44 +379,53 @@ export function HomePage() {
         tl.fromTo(
           wipeDot,
           { scale: 0.04 },
-          { scale: 2.35, ease: 'power2.inOut', duration: 1 }
+          { scale: 2.35, ease: "power2.inOut", duration: 1 },
         );
         if (wipeMedia.length > 0) {
           tl.fromTo(
             wipeMedia,
             { scale: 1.18, opacity: 0, y: 36 },
-            { scale: 1, opacity: 1, y: 0, stagger: 0.08, ease: 'power3.out', duration: 0.6 },
-            '-=0.58'
+            {
+              scale: 1,
+              opacity: 1,
+              y: 0,
+              stagger: 0.08,
+              ease: "power3.out",
+              duration: 0.6,
+            },
+            "-=0.58",
           );
         }
         tl.fromTo(
           wipeText,
           { opacity: 0, y: 28 },
-          { opacity: 1, y: 0, ease: 'power3.out', duration: 0.45 },
-          '-=0.42'
+          { opacity: 1, y: 0, ease: "power3.out", duration: 0.45 },
+          "-=0.42",
         );
       }
 
       // Update active sticky discipline image on scroll
-      gsap.utils.toArray<HTMLElement>('.discipline-step').forEach((step, idx) => {
-        ScrollTrigger.create({
-          trigger: step,
-          start: 'top 52%',
-          end: 'bottom 48%',
-          onEnter: () => setActiveServiceIdx(idx),
-          onEnterBack: () => setActiveServiceIdx(idx),
+      gsap.utils
+        .toArray<HTMLElement>(".discipline-step")
+        .forEach((step, idx) => {
+          ScrollTrigger.create({
+            trigger: step,
+            start: "top 52%",
+            end: "bottom 48%",
+            onEnter: () => setActiveServiceIdx(idx),
+            onEnterBack: () => setActiveServiceIdx(idx),
+          });
         });
-      });
 
-      gsap.utils.toArray<HTMLElement>('.mono-reveal').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>(".mono-reveal").forEach((el) => {
         gsap.from(el, {
           y: 28,
           opacity: 0,
           duration: 0.78,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: "top 86%",
             once: true,
           },
         });
@@ -387,7 +451,7 @@ export function HomePage() {
     image: pb.coverImage,
     imageAlt: pb.coverAlt,
     href: `/services/${pb.primaryService}`,
-    ctaLabel: 'Explore this service',
+    ctaLabel: "Explore this service",
   }));
 
   return (
@@ -399,29 +463,32 @@ export function HomePage() {
       ================================================================== */}
       <div ref={heroStageRef} className="relative">
         {/* 1. HERO */}
-        <section className="relative min-h-[100svh] flex flex-col justify-between pt-24 md:pt-28 pb-6 md:pb-10 px-5 md:px-10 lg:px-12 overflow-visible">
+        <section className="relative min-h-svh flex flex-col justify-between pt-24 md:pt-28 pb-6 md:pb-10 px-5 md:px-10 lg:px-12 overflow-visible">
           {/* Page-reveal curtain */}
           <div
             aria-hidden="true"
-            className="hero-curtain fixed inset-0 z-[140] bg-[#111110] pointer-events-none origin-top motion-reduce:hidden"
+            className="hero-curtain fixed inset-0 z-140 bg-[#111110] pointer-events-none origin-top motion-reduce:hidden"
           />
 
           {/* Top-Left Intro Statement */}
           <div className="hero-meta-reveal relative z-30 max-w-[1600px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <p className="md:col-span-5 lg:col-span-4 text-sm sm:text-[15px] leading-[1.45] text-primary">
-              <strong className="font-bold">{BRAND_INFO.shortName}</strong> — a Lagos marketing company helping brands get seen, heard and remembered from strategy through production, promotion and live events.
+              <strong className="font-bold">{BRAND_INFO.shortName}</strong> — a
+              Lagos marketing company helping brands get seen, heard and
+              remembered from strategy through production, promotion and live
+              events.
             </p>
           </div>
 
           {/* Center Interactive Hero Deck Anchor (cards sit visually here at scroll 0 and fall seamlessly into #card-strip) */}
-          <div className="relative z-40 flex-1 flex flex-col items-center justify-center py-6 md:py-2 min-h-[250px] sm:min-h-[300px]">
+          <div className="relative z-40 flex-1 flex flex-col items-center justify-center py-6 md:py-2 min-h-62.5 sm:min-h-75">
             <button
               ref={heroAnchorRef}
               type="button"
               onClick={handleDropToStrip}
               aria-label="Scroll or click to drop the cards down into the horizontal strip"
               data-cursor="Drop ↓"
-              className="relative w-[210px] sm:w-[255px] lg:w-[285px] aspect-[4/5] rounded-[3px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0000] cursor-pointer"
+              className="relative w-52.5 sm:w-63.75 lg:w-71.25 aspect-4/5 rounded-[3px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0000] cursor-pointer"
             />
             <span
               aria-hidden="true"
@@ -445,9 +512,9 @@ export function HomePage() {
           {/* Enlarged Kinetic Ring Canvas WITH Concentric Ripples — SITS BEHIND CIRCLEHQ */}
           <div
             aria-hidden="true"
-            className="hero-ring-reveal absolute inset-0 z-[15] flex items-center justify-center pointer-events-none overflow-hidden"
+            className="hero-ring-reveal absolute inset-0 z-15 flex items-center justify-center pointer-events-none overflow-hidden"
           >
-            <div className="w-[500px] h-[500px] sm:w-[680px] sm:h-[680px] lg:w-[880px] lg:h-[880px] translate-y-10 sm:translate-y-14">
+            <div className="w-125 h-125 sm:w-170 sm:h-170 lg:w-220 lg:h-220 translate-y-10 sm:translate-y-14">
               <KineticRingCanvas />
             </div>
           </div>
@@ -486,18 +553,25 @@ export function HomePage() {
           <div
             className={`horiz-strip-track flex flex-row lg:w-max gap-6 md:gap-8 px-6 md:px-12 pb-14 lg:pb-6 no-scrollbar ${
               cardsLanded
-                ? 'overflow-x-auto lg:overflow-visible snap-x snap-mandatory'
-                : 'overflow-visible'
+                ? "overflow-x-auto lg:overflow-visible snap-x snap-mandatory"
+                : "overflow-visible"
             }`}
           >
             {HERO_DECK.map((card, i) => (
               <a
                 key={card.label}
                 href={`#/services/${card.serviceSlug}`}
-                data-cursor={cardsLanded ? 'Open' : 'Drop ↓'}
+                data-cursor={cardsLanded ? "Open" : "Drop ↓"}
                 style={{ zIndex: HERO_DECK.length - i }}
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  if (
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  )
+                    return;
                   e.preventDefault();
                   if (!cardsLandedRef.current) {
                     handleDropToStrip();
@@ -546,15 +620,19 @@ export function HomePage() {
 
       {/* 4 Clear Principles & quick links */}
       <section className="bg-canvas pb-20 md:pb-24 px-6 md:px-12">
-        <div className="max-w-[1520px] mx-auto space-y-10">
+        <div className="max-w-380 mx-auto space-y-10">
           <div className="mono-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-hairline">
             {STUDIO_PRINCIPLES.map((p) => (
               <div key={p.index} className="space-y-2.5">
-                <span className="font-mono-data text-[11px] text-muted">{p.index}</span>
+                <span className="font-mono-data text-[11px] text-muted">
+                  {p.index}
+                </span>
                 <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-primary">
                   {p.title}
                 </h3>
-                <p className="text-sm text-secondary leading-relaxed">{p.copy}</p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  {p.copy}
+                </p>
               </div>
             ))}
           </div>
@@ -589,11 +667,16 @@ export function HomePage() {
               key={`${srv.slug}-${idx}`}
               className="flex items-center gap-4 whitespace-nowrap shrink-0"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF0000]" aria-hidden="true" />
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[#FF0000]"
+                aria-hidden="true"
+              />
               <span className="font-display text-base font-bold tracking-[-0.02em] text-primary">
                 {srv.shortTitle}
               </span>
-              <span className="text-[11px] font-mono-data text-muted">{srv.accentLabel}</span>
+              <span className="text-[11px] font-mono-data text-muted">
+                {srv.accentLabel}
+              </span>
             </div>
           ))}
         </div>
@@ -610,7 +693,9 @@ export function HomePage() {
       <section className="red-wipe-wrap relative h-[100svh] w-full overflow-hidden bg-canvas">
         {/* Initial light-canvas centered intro */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
-          <p className="font-mono-data text-xs text-muted mb-3">01 · Full-circle execution</p>
+          <p className="font-mono-data text-xs text-muted mb-3">
+            01 · Full-circle execution
+          </p>
           <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-primary max-w-3xl">
             Work tested in real life and on real feeds.
           </h2>
@@ -625,7 +710,7 @@ export function HomePage() {
         {/* Paired atmospheric image triptych floating inside dark stage */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[5] max-w-[1520px] mx-auto px-6 md:px-12 grid grid-cols-3 gap-4 md:gap-8 items-center pointer-events-none"
+          className="absolute inset-0 z-[5] max-w-380 mx-auto px-6 md:px-12 grid grid-cols-3 gap-4 md:gap-8 items-center pointer-events-none"
         >
           <div className="dark-wipe-media aspect-[3/4] rounded-md overflow-hidden opacity-0 -translate-y-8 shadow-2xl">
             <img
@@ -662,7 +747,8 @@ export function HomePage() {
             Full-circle execution
           </p>
           <h2 className="font-display font-black uppercase tracking-[-0.045em] leading-[0.88] text-[clamp(2.8rem,8.5vw,7.4rem)] max-w-5xl">
-            Work people <span className="text-[#FF0000]">talk</span> about<span className="text-[#FF0000]">.</span>
+            Work people <span className="text-[#FF0000]">talk</span> about
+            <span className="text-[#FF0000]">.</span>
           </h2>
         </div>
       </section>
@@ -676,7 +762,7 @@ export function HomePage() {
           ref={floatPreviewRef}
           aria-hidden="true"
           className={`hidden lg:block fixed top-0 left-0 z-40 w-[320px] aspect-[4/5] overflow-hidden rounded-sm pointer-events-none shadow-2xl will-change-transform transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            hoveredPlaybook ? 'opacity-100' : 'opacity-0'
+            hoveredPlaybook ? "opacity-100" : "opacity-0"
           }`}
         >
           {CAMPAIGN_PLAYBOOKS.map((pb, idx) => (
@@ -686,13 +772,13 @@ export function HomePage() {
               alt=""
               decoding="async"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                hoveredWorkIdx === idx ? 'opacity-100' : 'opacity-0'
+                hoveredWorkIdx === idx ? "opacity-100" : "opacity-0"
               }`}
             />
           ))}
         </div>
 
-        <div className="max-w-[1520px] mx-auto">
+        <div className="max-w-380 mx-auto">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-12 border-b border-white/15">
             <div className="max-w-2xl">
               <p className="font-mono-data text-xs text-[#FF4D4D] mb-2">
@@ -704,7 +790,9 @@ export function HomePage() {
             </div>
 
             <p className="text-sm text-white/60 max-w-sm leading-relaxed">
-              We are a new Lagos studio—no fake stats or borrowed trophies. Here is the exact kind of work we are built to execute for our first partners.
+              We are a new Lagos studio—no fake stats or borrowed trophies. Here
+              is the exact kind of work we are built to execute for our first
+              partners.
             </p>
           </div>
 
@@ -732,7 +820,7 @@ export function HomePage() {
                       {pb.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-white/55">
-                      {pb.serviceLabels.join(' / ')}
+                      {pb.serviceLabels.join(" / ")}
                     </p>
                   </div>
 
@@ -789,7 +877,7 @@ export function HomePage() {
           7. STICKY SPLIT — ALL SEVEN DISCIPLINES (Editorial vertical cadence)
       ================================================================== */}
       <section className="bg-canvas py-24 md:py-32 px-6 md:px-12 border-b border-hairline">
-        <div className="max-w-[1520px] mx-auto">
+        <div className="max-w-380 mx-auto">
           <div className="mono-reveal flex flex-wrap items-end justify-between gap-6 pb-16 border-b border-hairline">
             <div className="max-w-2xl">
               <p className="font-mono-data text-xs text-brand-red-safe mb-3">
@@ -816,7 +904,9 @@ export function HomePage() {
                     key={srv.slug}
                     aria-hidden={activeServiceIdx !== idx}
                     className={`absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity] ${
-                      activeServiceIdx === idx ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                      activeServiceIdx === idx
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0"
                     }`}
                   >
                     <MotionImage
@@ -825,7 +915,7 @@ export function HomePage() {
                       fallbackTitle={srv.title}
                       wrapperClassName="w-full h-full"
                       className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        activeServiceIdx === idx ? 'scale-100' : 'scale-[1.03]'
+                        activeServiceIdx === idx ? "scale-100" : "scale-[1.03]"
                       }`}
                     />
                   </div>
@@ -834,7 +924,9 @@ export function HomePage() {
               <div className="flex items-baseline justify-between gap-4 pt-1">
                 <span className="font-display text-4xl font-extrabold tracking-[-0.04em] text-brand-red-safe">
                   {currentService.index}
-                  <span className="text-muted text-lg font-mono-data ml-1">/ 07</span>
+                  <span className="text-muted text-lg font-mono-data ml-1">
+                    / 07
+                  </span>
                 </span>
                 <span className="font-mono-data text-xs text-muted">
                   {currentService.accentLabel}
@@ -872,7 +964,7 @@ export function HomePage() {
                   </p>
 
                   <p className="text-xs font-mono-data text-muted pt-1">
-                    {srv.deliverables.slice(0, 3).join(' · ')}
+                    {srv.deliverables.slice(0, 3).join(" · ")}
                   </p>
 
                   <div className="pt-2">
@@ -895,16 +987,19 @@ export function HomePage() {
           8. FOUNDING PARTNERS INVITATION (Honest startup band)
       ================================================================== */}
       <section className="bg-surface py-24 md:py-28 px-6 md:px-12 border-b border-hairline">
-        <div className="max-w-[1520px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div className="max-w-380 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8 space-y-6">
             <p className="font-mono-data text-xs text-brand-red-safe">
               Now booking · Founding partners
             </p>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] leading-[1.02] text-primary text-balance">
-              We are just starting out. That means your brand gets our full focus.
+              We are just starting out. That means your brand gets our full
+              focus.
             </h2>
             <p className="text-base sm:text-lg text-secondary max-w-2xl leading-relaxed">
-              No big-agency queue, no junior hand-offs, and no made-up awards. If you want a hungry Lagos team ready to treat your launch like our own reputation depends on it, let’s talk.
+              No big-agency queue, no junior hand-offs, and no made-up awards.
+              If you want a hungry Lagos team ready to treat your launch like
+              our own reputation depends on it, let’s talk.
             </p>
           </div>
 
@@ -926,7 +1021,7 @@ export function HomePage() {
       ================================================================== */}
       {STUDIO_NOTES.length > 0 && (
         <section className="bg-canvas py-24 md:py-28 px-6 md:px-12">
-          <div className="max-w-[1520px] mx-auto">
+          <div className="max-w-380 mx-auto">
             <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-hairline">
               <div>
                 <p className="font-mono-data text-xs text-brand-red-safe mb-2">
