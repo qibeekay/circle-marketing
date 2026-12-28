@@ -1,20 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ImageSource, OptimizedImageSource } from '@/types/site';
+import { useEffect, useRef, useState } from "react";
+import type { ImageSource, OptimizedImageSource } from "@/types/site";
 
 interface MotionImageProps {
   src: ImageSource;
   alt: string;
   className?: string;
   wrapperClassName?: string;
-  loading?: 'lazy' | 'eager';
-  decoding?: 'async' | 'sync' | 'auto';
-  fetchPriority?: 'high' | 'low' | 'auto';
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
+  fetchPriority?: "high" | "low" | "auto";
   sizes?: string;
   fallbackTitle?: string;
 }
 
-function isOptimizedSource(source: ImageSource): source is OptimizedImageSource {
-  return typeof source === 'object' && source !== null && 'src' in source;
+function isOptimizedSource(
+  source: ImageSource,
+): source is OptimizedImageSource {
+  return typeof source === "object" && source !== null && "src" in source;
 }
 
 /**
@@ -28,12 +30,12 @@ function isOptimizedSource(source: ImageSource): source is OptimizedImageSource 
 export function MotionImage({
   src,
   alt,
-  className = 'w-full h-full object-cover',
-  wrapperClassName = '',
-  loading = 'lazy',
-  decoding = 'async',
+  className = "w-full h-full object-cover",
+  wrapperClassName = "",
+  loading = "lazy",
+  decoding = "async",
   fetchPriority,
-  sizes = '(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 38vw',
+  sizes = "(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 38vw",
   fallbackTitle,
 }: MotionImageProps) {
   const optimized = isOptimizedSource(src) ? src : null;
@@ -59,7 +61,7 @@ export function MotionImage({
       <div
         role="img"
         aria-label={alt}
-        className={`relative overflow-hidden bg-gradient-to-br from-[#1C1C1C] via-[#3A0C0C] to-[#0D0D0D] flex items-end p-6 ${wrapperClassName}`}
+        className={`relative overflow-hidden bg-linear-to-br from-[#1C1C1C] via-[#3A0C0C] to-[#0D0D0D] flex items-end p-6 ${wrapperClassName}`}
       >
         <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#FF0000]/90" />
         <span className="text-white/90 text-sm font-medium">
@@ -75,8 +77,8 @@ export function MotionImage({
         optimized
           ? {
               backgroundImage: `url("${optimized.placeholder}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
+              backgroundSize: "cover",
+              backgroundPosition: "center",
             }
           : undefined
       }
@@ -85,8 +87,16 @@ export function MotionImage({
       <picture className="block w-full h-full">
         {optimized && (
           <>
-            <source type="image/avif" srcSet={optimized.avifSrcSet} sizes={sizes} />
-            <source type="image/webp" srcSet={optimized.webpSrcSet} sizes={sizes} />
+            <source
+              type="image/avif"
+              srcSet={optimized.avifSrcSet}
+              sizes={sizes}
+            />
+            <source
+              type="image/webp"
+              srcSet={optimized.webpSrcSet}
+              sizes={sizes}
+            />
           </>
         )}
         <img
@@ -102,7 +112,7 @@ export function MotionImage({
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           className={`${className} will-change-[transform,opacity] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            loaded ? 'opacity-100' : 'opacity-0'
+            loaded ? "opacity-100" : "opacity-0"
           }`}
         />
       </picture>
