@@ -39,16 +39,18 @@ export function HorizontalActsBand() {
           scrollTrigger: {
             trigger: section,
             pin: true,
-            scrub: 0.75,
+            scrub: 0.58,
             anticipatePin: 1,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
             end: () => `+=${Math.max(window.innerWidth * (panelCount - 0.7), 1800)}`,
             onUpdate: (self) => {
               if (progressFillRef.current) {
-                progressFillRef.current.style.transform = `scaleX(${self.progress})`;
+                progressFillRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
               }
               if (progressDotRef.current) {
-                progressDotRef.current.style.left = `${self.progress * 100}%`;
+                progressDotRef.current.style.transform = `translate3d(0, -50%, 0)`;
+                progressDotRef.current.style.left = `${(self.progress * 100).toFixed(2)}%`;
               }
             },
           },

@@ -100,13 +100,13 @@ export function ServicesProcessTimeline() {
             ch.style.opacity = charAlpha.toFixed(3);
           });
 
-          // Right-side description clears gently from muted/soft blur to crisp readable white
+          // Right-side description clears smoothly via GPU-composited opacity + subtle translate3d
           const copyEl = copyRefs.current[i];
           if (copyEl) {
             const copyAlpha = 0.2 + local * 0.8;
-            const blur = Math.max(0, (1 - local) * 3.5);
+            const shiftY = (1 - local) * 8;
             copyEl.style.opacity = copyAlpha.toFixed(3);
-            copyEl.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : 'none';
+            copyEl.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0)`;
           }
 
           // Vertical connecting rail drawn between current numeral and next numeral
@@ -178,7 +178,7 @@ export function ServicesProcessTimeline() {
                           }
                           titleCharRefs.current[idx][ci] = el;
                         }}
-                        className="inline-block transition-opacity duration-150"
+                        className="inline-block will-change-[opacity]"
                         style={{ opacity: idx === 0 ? 1 : 0.24 }}
                       >
                         {char === ' ' ? '\u00A0' : char}
@@ -221,7 +221,7 @@ export function ServicesProcessTimeline() {
                     ref={(el) => {
                       copyRefs.current[idx] = el;
                     }}
-                    className="text-base sm:text-lg text-white/90 leading-[1.58] max-w-[52ch] transition-opacity duration-150"
+                    className="text-base sm:text-lg text-white/90 leading-[1.58] max-w-[52ch] will-change-[opacity,transform]"
                     style={{ opacity: idx === 0 ? 1 : 0.22 }}
                   >
                     {step.copy}

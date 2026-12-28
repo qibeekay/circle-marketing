@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { X, ArrowRight } from 'lucide-react';
 import type { StudioNote } from '@/types/site';
 import { useRouter } from '@/context/RouterContext';
+import { setScrollLock } from '@/utils/smoothScroll';
 
 interface StudioNoteModalProps {
   note: StudioNote | null;
@@ -13,13 +14,13 @@ export function StudioNoteModal({ note, onClose }: StudioNoteModalProps) {
 
   useEffect(() => {
     if (!note) return;
-    document.body.style.overflow = 'hidden';
+    setScrollLock('studio-note-modal', true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
+      setScrollLock('studio-note-modal', false);
       window.removeEventListener('keydown', onKey);
     };
   }, [note, onClose]);
@@ -35,6 +36,7 @@ export function StudioNoteModal({ note, onClose }: StudioNoteModalProps) {
       onClick={onClose}
     >
       <article
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-2xl h-full bg-surface text-primary border-l border-hairline overflow-y-auto px-6 sm:px-12 py-8 sm:py-10 flex flex-col justify-between"
       >

@@ -76,12 +76,13 @@ export function FilmstripCarousel({
             start: 'top top',
             end: () => `+=${Math.max(1100, getDistance() * 1.15)}`,
             pin: true,
-            scrub: 0.65,
+            scrub: 0.55,
             anticipatePin: 1,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (progressRef.current) {
-                gsap.set(progressRef.current, { scaleX: self.progress });
+                progressRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
               }
             },
           },

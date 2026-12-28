@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { startObservedCanvasLoop } from '@/utils/canvasLoop';
 
 interface Point3D {
   x: number;
@@ -252,7 +253,6 @@ export function FooterWireframeWordmark() {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = 0;
     let width = 0;
     let height = 0;
     let time = 0;
@@ -260,7 +260,7 @@ export function FooterWireframeWordmark() {
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
@@ -362,12 +362,6 @@ export function FooterWireframeWordmark() {
       }
     };
 
-    const tick = () => {
-      time += 0.012;
-      drawFrame(time);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
     const handleMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -386,14 +380,18 @@ export function FooterWireframeWordmark() {
     ro.observe(canvas);
     resize();
 
+    let stopLoop = () => {};
     if (!prefersReduced) {
       canvas.addEventListener('pointermove', handleMove, { passive: true });
       canvas.addEventListener('pointerleave', handleLeave);
-      rafId = window.requestAnimationFrame(tick);
+      stopLoop = startObservedCanvasLoop(canvas, (dtFactor) => {
+        time += 0.012 * dtFactor;
+        drawFrame(time);
+      });
     }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
       canvas.removeEventListener('pointermove', handleMove);
       canvas.removeEventListener('pointerleave', handleLeave);

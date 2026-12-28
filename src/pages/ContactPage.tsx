@@ -5,6 +5,7 @@ import { BRAND_INFO, OFFICES, SERVICES } from '@/data/siteConfig';
 import { useRouter } from '@/context/RouterContext';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ContactTelephoneWireframe } from '@/components/visuals/ContactTelephoneWireframe';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 const BUDGETS = ['Under £10k', '£10k – £25k', '£25k – £60k', '£60k+ / Retainer'];
 const TIMELINES = ['Under 4 weeks', '1 – 2 months', 'Quarter launch', 'Exploratory'];
@@ -68,7 +69,7 @@ export function ContactPage() {
 
     setErrors({});
     setSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0);
   };
 
   const resetForm = () => {
@@ -135,8 +136,7 @@ export function ContactPage() {
   }, []);
 
   const handleScrollToBrief = () => {
-    const el = document.getElementById('project-brief-section');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    smoothScrollTo('#project-brief-section', { offset: -96 });
   };
 
   return (

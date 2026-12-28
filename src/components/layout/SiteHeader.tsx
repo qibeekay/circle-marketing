@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { BRAND_INFO } from '@/data/siteConfig';
 import { CircleLogo } from '@/components/ui/CircleLogo';
@@ -28,10 +28,25 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
   const { path } = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 72);
-    onScroll();
+    let ticking = false;
+    const syncScroll = () => {
+      ticking = false;
+      const next = window.scrollY > 72;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncScroll);
+      }
+    };
+    syncScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

@@ -27,8 +27,10 @@ export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
 
   const modeRef = useRef<'default' | 'link' | 'media' | 'hidden'>('default');
+  const labelRef = useRef('');
   const pressedRef = useRef(false);
   modeRef.current = mode;
+  labelRef.current = label;
   pressedRef.current = pressed;
 
   useEffect(() => {
@@ -78,6 +80,22 @@ export function CustomCursor() {
     const xTag = gsap.quickTo(tag, 'x', { duration: 0.2, ease: 'power3.out' });
     const yTag = gsap.quickTo(tag, 'y', { duration: 0.2, ease: 'power3.out' });
 
+    let lastTarget: EventTarget | null = null;
+
+    const updateModeAndLabel = (
+      nextMode: 'default' | 'link' | 'media' | 'hidden',
+      nextLabel: string
+    ) => {
+      if (modeRef.current !== nextMode) {
+        modeRef.current = nextMode;
+        setMode(nextMode);
+      }
+      if (labelRef.current !== nextLabel) {
+        labelRef.current = nextLabel;
+        setLabel(nextLabel);
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
       xCore(e.clientX);
       yCore(e.clientY);
@@ -88,32 +106,31 @@ export function CustomCursor() {
       xTag(e.clientX + 26);
       yTag(e.clientY + 22);
 
+      if (e.target === lastTarget) return;
+      lastTarget = e.target;
+
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
       const inputEl = target.closest('input, textarea, select, [contenteditable="true"]');
       if (inputEl) {
-        setLabel('');
-        setMode('hidden');
+        updateModeAndLabel('hidden', '');
         return;
       }
 
       const cursorEl = target.closest<HTMLElement>('[data-cursor]');
       if (cursorEl) {
-        setLabel(cursorEl.getAttribute('data-cursor') || '');
-        setMode('media');
+        updateModeAndLabel('media', cursorEl.getAttribute('data-cursor') || '');
         return;
       }
 
       const linkEl = target.closest('a, button, [role="button"]');
       if (linkEl) {
-        setLabel('');
-        setMode('link');
+        updateModeAndLabel('link', '');
         return;
       }
 
-      setLabel('');
-      setMode('default');
+      updateModeAndLabel('default', '');
     };
 
     const onDown = () => setPressed(true);
@@ -156,6 +173,8 @@ export function CustomCursor() {
     accCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     let rafId = 0;
+    let running = !document.hidden;
+    let lastNow = 0;
     let t = 0;
     let morphLink = 0;
     let morphMedia = 0;
@@ -241,7 +260,11 @@ export function CustomCursor() {
       ctx.stroke();
     };
 
-    const render = () => {
+    const render = (now: number) => {
+      if (!running) return;
+      const dtFactor = lastNow > 0 ? Math.min(48, Math.max(4, now - lastNow)) / 16.6667 : 1;
+      lastNow = now;
+
       const m = modeRef.current;
       const isPressed = pressedRef.current;
 
@@ -249,12 +272,14 @@ export function CustomCursor() {
       const targetMedia = m === 'media' ? 1 : 0;
       const targetScale = isPressed ? 0.76 : 1;
 
-      morphLink += (targetLink - morphLink) * 0.14;
-      morphMedia += (targetMedia - morphMedia) * 0.14;
-      pressScale += (targetScale - pressScale) * 0.22;
-      if (isPressed) spinBoost += 0.04;
-      spinBoost *= 0.94;
-      t += 0.016 + (m === 'link' ? 0.008 : 0);
+      const morphLerp = 1 - Math.pow(1 - 0.14, dtFactor);
+      const pressLerp = 1 - Math.pow(1 - 0.22, dtFactor);
+      morphLink += (targetLink - morphLink) * morphLerp;
+      morphMedia += (targetMedia - morphMedia) * morphLerp;
+      pressScale += (targetScale - pressScale) * pressLerp;
+      if (isPressed) spinBoost += 0.04 * dtFactor;
+      spinBoost *= Math.pow(0.94, dtFactor);
+      t += (0.016 + (m === 'link' ? 0.008 : 0)) * dtFactor;
 
       baseCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       accCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
@@ -280,8 +305,26 @@ export function CustomCursor() {
       rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
-    return () => window.cancelAnimationFrame(rafId);
+    const onVisibility = () => {
+      if (document.hidden) {
+        running = false;
+        window.cancelAnimationFrame(rafId);
+      } else if (!running) {
+        running = true;
+        lastNow = 0;
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    if (running) {
+      rafId = window.requestAnimationFrame(render);
+    }
+    return () => {
+      running = false;
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [enabled]);
 
   if (!enabled) return null;

@@ -14,6 +14,7 @@ import { MotionImage } from '@/components/ui/MotionImage';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { AboutWireframeSculpture } from '@/components/visuals/AboutWireframeSculpture';
 import { HorizontalActsBand } from '@/components/sections/HorizontalActsBand';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,8 +90,7 @@ export function AboutPage() {
   }, []);
 
   const handleScrollDown = () => {
-    const el = document.getElementById('about-studio-plate');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    smoothScrollTo('#about-studio-plate', { offset: -96 });
   };
 
   return (

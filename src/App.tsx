@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ContinuousLineLoader } from '@/components/layout/ContinuousLineLoader';
 import { CustomCursor } from '@/components/layout/CustomCursor';
 import { HalftoneMenu } from '@/components/layout/HalftoneMenu';
@@ -13,10 +13,15 @@ import { HomePage } from '@/pages/HomePage';
 import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { WorkPage } from '@/pages/WorkPage';
+import { initSmoothScroll } from '@/utils/smoothScroll';
 
 function AppShell() {
   const { path } = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    return initSmoothScroll();
+  }, []);
 
   const renderPage = () => {
     if (path === '/' || path === '') {

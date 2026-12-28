@@ -67,6 +67,7 @@ const GRID_COLUMNS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'
 const WORLD_W = 1100;
 const WORLD_H = 304;
 const BALL_R = 14.5;
+const MAX_RIPPLE_POOL = 4;
 
 interface SimFrame {
   x: number;
@@ -202,9 +203,11 @@ export function ProcessRollerSection() {
   const shadowRef = useRef<SVGEllipseElement | null>(null);
   const slabRefs = useRef<(SVGGElement | null)[]>([]);
   const fillRefs = useRef<(SVGRectElement | null)[]>([]);
-  const rippleGroupRef = useRef<SVGGElement | null>(null);
+  const ripplePoolRefs = useRef<(SVGEllipseElement | null)[]>([]);
 
   const [activePhase, setActivePhase] = useState(0);
+  const activePhaseRef = useRef(0);
+  const lastFrameIdxRef = useRef(-1);
   const simFrames = useMemo(() => simulateFlowPhysics(), []);
 
   useEffect(() => {
@@ -212,7 +215,11 @@ export function ProcessRollerSection() {
     if (!section) return;
 
     const applyFrame = (frameIdx: number) => {
-      const frame = simFrames[Math.max(0, Math.min(simFrames.length - 1, frameIdx))];
+      const clampedIdx = Math.max(0, Math.min(simFrames.length - 1, frameIdx));
+      if (clampedIdx === lastFrameIdxRef.current) return;
+      lastFrameIdxRef.current = clampedIdx;
+
+      const frame = simFrames[clampedIdx];
       if (!frame) return;
 
       if (ballRef.current) {
@@ -245,25 +252,28 @@ export function ProcessRollerSection() {
         }
       });
 
-      if (rippleGroupRef.current) {
-        const rg = rippleGroupRef.current;
-        while (rg.firstChild) rg.removeChild(rg.firstChild);
-        frame.impacts.forEach((im) => {
-          const norm = im.age / 0.52;
-          const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-          el.setAttribute('cx', im.x.toFixed(1));
-          el.setAttribute('cy', (im.y + 1).toFixed(1));
-          el.setAttribute('rx', (10 + norm * 48 * (0.6 + im.strength)).toFixed(1));
-          el.setAttribute('ry', (2.2 + norm * 8 * (0.6 + im.strength)).toFixed(1));
-          el.setAttribute('fill', 'none');
-          el.setAttribute('stroke', '#FF0000');
-          el.setAttribute('stroke-width', (2.1 * (1 - norm)).toFixed(2));
-          el.setAttribute('opacity', ((1 - norm) * 0.85).toFixed(3));
-          rg.appendChild(el);
-        });
+      // Update pre-allocated ripple pool in-place (zero DOM node creation/removal per scroll frame)
+      for (let r = 0; r < MAX_RIPPLE_POOL; r++) {
+        const el = ripplePoolRefs.current[r];
+        if (!el) continue;
+        const im = frame.impacts[r];
+        if (!im) {
+          el.setAttribute('opacity', '0');
+          continue;
+        }
+        const norm = im.age / 0.52;
+        el.setAttribute('cx', im.x.toFixed(1));
+        el.setAttribute('cy', (im.y + 1).toFixed(1));
+        el.setAttribute('rx', (10 + norm * 48 * (0.6 + im.strength)).toFixed(1));
+        el.setAttribute('ry', (2.2 + norm * 8 * (0.6 + im.strength)).toFixed(1));
+        el.setAttribute('stroke-width', (2.1 * (1 - norm)).toFixed(2));
+        el.setAttribute('opacity', ((1 - norm) * 0.85).toFixed(3));
       }
 
-      setActivePhase(frame.activeSlab);
+      if (frame.activeSlab !== activePhaseRef.current) {
+        activePhaseRef.current = frame.activeSlab;
+        setActivePhase(frame.activeSlab);
+      }
     };
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -280,14 +290,16 @@ export function ProcessRollerSection() {
         start: 'top top',
         end: '+=185%',
         pin: true,
-        scrub: 0.35,
+        scrub: 0.45,
         anticipatePin: 1,
+        fastScrollEnd: true,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const idx = Math.round(self.progress * (simFrames.length - 1));
           applyFrame(idx);
         },
         onRefresh: (self) => {
+          lastFrameIdxRef.current = -1;
           const idx = Math.round(self.progress * (simFrames.length - 1));
           applyFrame(idx);
         },
@@ -417,8 +429,24 @@ export function ProcessRollerSection() {
               opacity={0.28}
             />
 
-            {/* Hard-surface bounce impact ripples */}
-            <g ref={rippleGroupRef} aria-hidden="true" />
+            {/* Hard-surface bounce impact ripples (pre-allocated pool) */}
+            <g aria-hidden="true">
+              {Array.from({ length: MAX_RIPPLE_POOL }).map((_, rIdx) => (
+                <ellipse
+                  key={rIdx}
+                  ref={(el) => {
+                    ripplePoolRefs.current[rIdx] = el;
+                  }}
+                  cx={0}
+                  cy={0}
+                  rx={0}
+                  ry={0}
+                  fill="none"
+                  stroke="#FF0000"
+                  opacity={0}
+                />
+              ))}
+            </g>
 
             {/* Physically Rolling & Bouncing CircleHq Sphere */}
             <g ref={ballRef} aria-hidden="true">

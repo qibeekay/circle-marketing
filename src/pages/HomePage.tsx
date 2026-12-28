@@ -20,6 +20,7 @@ import { ScatteredStatement } from '@/components/sections/ScatteredStatement';
 import { LiveLagosClock } from '@/components/ui/LiveLagosClock';
 import { FluidHeroWordmark } from '@/components/visuals/FluidHeroWordmark';
 import { ProcessRollerSection } from '@/components/sections/ProcessRollerSection';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,8 +90,7 @@ export function HomePage() {
   const handleDropToStrip = () => {
     const strip = stripSectionRef.current;
     if (!strip) return;
-    const targetTop = strip.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    smoothScrollTo(strip);
   };
 
   // GSAP cursor-following preview inside the dark Selected Work stage
@@ -221,7 +221,8 @@ export function HomePage() {
             start: 'top top',
             endTrigger: stripSection,
             end: 'top top',
-            scrub: 0.55,
+            scrub: 0.45,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
             onRefreshInit: () => {
               computeDeltas();
@@ -287,12 +288,13 @@ export function HomePage() {
               start: 'top top',
               end: () => `+=${Math.max(1000, stripTrack.scrollWidth * 0.8)}`,
               pin: true,
-              scrub: 0.65,
+              scrub: 0.52,
               invalidateOnRefresh: true,
               anticipatePin: 1,
+              fastScrollEnd: true,
               onUpdate: (self) => {
                 if (stripProgress) {
-                  gsap.set(stripProgress, { scaleX: self.progress });
+                  stripProgress.style.transform = `scaleX(${self.progress.toFixed(4)})`;
                 }
               },
             },
@@ -314,8 +316,9 @@ export function HomePage() {
             start: 'top top',
             end: '+=115%',
             pin: true,
-            scrub: 0.6,
+            scrub: 0.48,
             anticipatePin: 1,
+            fastScrollEnd: true,
           },
         });
         tl.fromTo(
@@ -469,7 +472,7 @@ export function HomePage() {
             <div className="flex items-center gap-5">
               <button
                 type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={() => smoothScrollTo(0)}
                 className="text-xs font-mono-data text-secondary hover:text-brand-red-safe transition-colors"
               >
                 Back to top ↑
@@ -510,6 +513,7 @@ export function HomePage() {
                   <MotionImage
                     src={card.src}
                     alt={card.alt}
+                    loading="eager"
                     fallbackTitle={card.label}
                     wrapperClassName="w-full h-full"
                     className="w-full h-full object-cover group-hover:scale-105"
@@ -667,21 +671,25 @@ export function HomePage() {
           5. OBSIDIAN PLAYBOOK INDEX — Honest startup capability showcase
       ================================================================== */}
       <section className="relative bg-[#080808] text-[#F2F0EC] py-20 md:py-28 px-6 md:px-12">
-        {/* Desktop Cursor-Following Preview Card */}
+        {/* Desktop Cursor-Following Preview Card (pre-mounted images crossfade via opacity for zero load stutter) */}
         <div
           ref={floatPreviewRef}
           aria-hidden="true"
-          className={`hidden lg:block fixed top-0 left-0 z-40 w-[320px] aspect-[4/5] overflow-hidden rounded-sm pointer-events-none shadow-2xl transition-opacity duration-200 ${
+          className={`hidden lg:block fixed top-0 left-0 z-40 w-[320px] aspect-[4/5] overflow-hidden rounded-sm pointer-events-none shadow-2xl will-change-transform transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             hoveredPlaybook ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {hoveredPlaybook && (
+          {CAMPAIGN_PLAYBOOKS.map((pb, idx) => (
             <img
-              src={hoveredPlaybook.coverImage}
+              key={pb.slug}
+              src={pb.coverImage}
               alt=""
-              className="w-full h-full object-cover"
+              decoding="async"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                hoveredWorkIdx === idx ? 'opacity-100' : 'opacity-0'
+              }`}
             />
-          )}
+          ))}
         </div>
 
         <div className="max-w-[1520px] mx-auto">
@@ -800,16 +808,29 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-start">
-            {/* Left Sticky Live Media Column */}
+            {/* Left Sticky Live Media Column (stacked crossfade avoids DOM remount flash during scroll) */}
             <div className="hidden lg:block lg:col-span-5 sticky top-28 space-y-5">
-              <MotionImage
-                key={currentService.slug}
-                src={currentService.image}
-                alt={currentService.imageAlt}
-                fallbackTitle={currentService.title}
-                wrapperClassName="w-full aspect-[4/5] rounded-sm"
-                className="w-full h-full object-cover"
-              />
+              <div className="relative w-full aspect-[4/5] rounded-sm overflow-hidden bg-elevated">
+                {SERVICES.map((srv, idx) => (
+                  <div
+                    key={srv.slug}
+                    aria-hidden={activeServiceIdx !== idx}
+                    className={`absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity] ${
+                      activeServiceIdx === idx ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                    }`}
+                  >
+                    <MotionImage
+                      src={srv.image}
+                      alt={srv.imageAlt}
+                      fallbackTitle={srv.title}
+                      wrapperClassName="w-full h-full"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        activeServiceIdx === idx ? 'scale-100' : 'scale-[1.03]'
+                      }`}
+                    />
+                  </div>
+                ))}
+              </div>
               <div className="flex items-baseline justify-between gap-4 pt-1">
                 <span className="font-display text-4xl font-extrabold tracking-[-0.04em] text-brand-red-safe">
                   {currentService.index}

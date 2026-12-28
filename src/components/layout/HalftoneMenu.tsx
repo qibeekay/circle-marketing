@@ -6,6 +6,7 @@ import { CircleLink } from '@/context/RouterContext';
 import { useTheme } from '@/context/ThemeContext';
 import { CircleLogo } from '@/components/ui/CircleLogo';
 import { drawHalftoneWave } from '@/utils/halftoneWave';
+import { setScrollLock } from '@/utils/smoothScroll';
 
 interface HalftoneMenuProps {
   open: boolean;
@@ -48,13 +49,13 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
     const progress = { value: open ? 0 : 1 };
     let w = window.innerWidth;
     let h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
@@ -70,8 +71,10 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    gsap.killTweensOf([progress, contentRef.current]);
+
     if (open) {
-      document.body.style.overflow = 'hidden';
+      setScrollLock('halftone-menu', true);
       gsap.set(containerRef.current, { display: 'block', pointerEvents: 'all' });
       if (prefersReduced) {
         drawHalftone(1);
@@ -80,33 +83,33 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
         gsap.set(contentRef.current, { opacity: 0, y: 18 });
         gsap.to(progress, {
           value: 1,
-          duration: 0.7,
+          duration: 0.64,
           ease: 'power3.inOut',
           onUpdate: () => drawHalftone(progress.value),
         });
         gsap.to(contentRef.current, {
           opacity: 1,
           y: 0,
-          duration: 0.45,
-          delay: 0.32,
+          duration: 0.42,
+          delay: 0.28,
           ease: 'power3.out',
         });
       }
     } else {
-      document.body.style.overflow = '';
+      setScrollLock('halftone-menu', false);
       if (prefersReduced) {
         gsap.set(containerRef.current, { display: 'none', pointerEvents: 'none' });
       } else {
         gsap.to(contentRef.current, {
           opacity: 0,
           y: -12,
-          duration: 0.2,
+          duration: 0.18,
           ease: 'power2.in',
         });
         gsap.to(progress, {
           value: 0,
-          duration: 0.48,
-          delay: 0.08,
+          duration: 0.46,
+          delay: 0.06,
           ease: 'power3.inOut',
           onUpdate: () => drawHalftone(progress.value),
           onComplete: () => {
@@ -118,12 +121,12 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
       }
     }
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
     return () => {
       window.removeEventListener('resize', resize);
-      document.body.style.overflow = '';
+      setScrollLock('halftone-menu', false);
     };
-  }, [open, theme]);
+  }, [open]);
 
   return (
     <div
@@ -138,7 +141,8 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
       <div
         ref={contentRef}
-        className="relative z-10 h-full w-full flex flex-col justify-between px-6 md:px-12 lg:px-16 py-6 md:py-8 text-[#F5F4F2] overflow-y-auto"
+        data-lenis-prevent
+        className="relative z-10 h-full w-full flex flex-col justify-between px-6 md:px-12 lg:px-16 py-6 md:py-8 text-[#F5F4F2] overflow-y-auto will-change-transform"
       >
         {/* Overlay Header */}
         <div className="flex items-center justify-between gap-4">

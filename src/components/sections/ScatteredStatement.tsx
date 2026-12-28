@@ -67,8 +67,9 @@ export function ScatteredStatement() {
             start: 'top top',
             end: '+=155%',
             pin: true,
-            scrub: 0.7,
+            scrub: 0.55,
             anticipatePin: 1,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
           },
         });

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { setScrollLock } from '@/utils/smoothScroll';
 
 const STRAND_COUNT = 34;
 const PTS_PER_STRAND = 64;
@@ -367,7 +368,11 @@ export function ContinuousLineLoader() {
   themeRef.current = theme;
 
   useEffect(() => {
-    if (done) return;
+    if (done) {
+      setScrollLock('intro-loader', false);
+      return;
+    }
+    setScrollLock('intro-loader', true);
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -566,6 +571,7 @@ export function ContinuousLineLoader() {
     rafId = window.requestAnimationFrame(render);
 
     return () => {
+      setScrollLock('intro-loader', false);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };

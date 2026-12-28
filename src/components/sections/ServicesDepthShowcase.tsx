@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import type { ServiceDefinition } from '@/types/site';
 import { CircleLink } from '@/context/RouterContext';
 import { MotionImage } from '@/components/ui/MotionImage';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,7 @@ interface ServicesDepthShowcaseProps {
 export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const dimOverlayRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeIdxRef = useRef(0);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
@@ -127,11 +129,24 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
               zIndex = 0;
             }
 
-            el.style.transform = `translate3d(calc(-50% + ${xVw}vw), calc(-50% + ${yVh}vh), ${zPx}px) scale(${scale})`;
-            el.style.opacity = `${opacity}`;
-            el.style.filter = blurPx > 0.15 || brightness < 0.99
-              ? `blur(${blurPx.toFixed(1)}px) brightness(${brightness.toFixed(2)})`
-              : 'none';
+            el.style.transform = `translate3d(calc(-50% + ${xVw.toFixed(2)}vw), calc(-50% + ${yVh.toFixed(2)}vh), ${zPx.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+            el.style.opacity = opacity.toFixed(3);
+            if (opacity <= 0.005) {
+              el.style.visibility = 'hidden';
+            } else {
+              el.style.visibility = 'visible';
+              // Quantize blur slightly & use GPU opacity scrim for brightness so compositor avoids unnecessary filter reallocations
+              const qBlur = blurPx > 0.35 ? Math.round(blurPx * 2.5) / 2.5 : 0;
+              const nextFilter = qBlur > 0 ? `blur(${qBlur.toFixed(1)}px)` : 'none';
+              if (el.dataset.lastFilter !== nextFilter) {
+                el.dataset.lastFilter = nextFilter;
+                el.style.filter = nextFilter;
+              }
+              const dimOverlay = dimOverlayRefs.current[i];
+              if (dimOverlay) {
+                dimOverlay.style.opacity = Math.max(0, 1 - brightness).toFixed(3);
+              }
+            }
             el.style.zIndex = `${zIndex}`;
             el.style.pointerEvents = pointerEvents;
           }
@@ -142,8 +157,9 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
         scrollTriggerRef.current = ScrollTrigger.create({
           trigger: section,
           pin: true,
-          scrub: 0.7,
+          scrub: 0.55,
           anticipatePin: 1,
+          fastScrollEnd: true,
           invalidateOnRefresh: true,
           start: 'top top',
           end: () => `+=${Math.max(window.innerHeight * (count - 0.35) * 1.15, 3400)}`,
@@ -163,7 +179,7 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
     if (!st || services.length <= 1) return;
     const progress = idx / (services.length - 1);
     const targetY = st.start + (st.end - st.start) * progress;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    smoothScrollTo(targetY);
   };
 
   const totalLabel = services.length < 10 ? `0${services.length}` : `${services.length}`;
@@ -247,8 +263,17 @@ export function ServicesDepthShowcase({ services }: ServicesDepthShowcaseProps) 
                   wrapperClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                 />
-                {/* Top & bottom readability scrim so corner numbers & title stay sharp on light images */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75 pointer-events-none" />
+                  {/* Top & bottom readability scrim so corner numbers & title stay sharp on light images */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75 pointer-events-none" />
+                  {/* GPU opacity depth-dimming scrim (replaces expensive CSS brightness filter) */}
+                  <div
+                    ref={(el) => {
+                      dimOverlayRefs.current[idx] = el;
+                    }}
+                    aria-hidden="true"
+                    style={{ opacity: 0 }}
+                    className="absolute inset-0 bg-[#0B0B0A] pointer-events-none will-change-[opacity]"
+                  />
 
                 <span className="absolute top-4 left-4 font-mono-data text-[11px] tracking-[0.1em] text-white/90">
                   {srv.index} / {totalLabel}

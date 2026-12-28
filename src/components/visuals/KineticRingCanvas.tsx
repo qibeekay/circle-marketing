@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { startObservedCanvasLoop } from '@/utils/canvasLoop';
 
 interface KineticRingCanvasProps {
   className?: string;
@@ -33,10 +34,10 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let rafId = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     let angle = 0;
-    let frameCount = 0;
+    let rippleAccum = 0;
+    let rippleIndex = 0;
     let pointerX = 0;
     let pointerY = 0;
     let targetPointerX = 0;
@@ -45,14 +46,38 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
     let lastScrollY = window.scrollY;
     const ripples: Ripple[] = [];
 
+    interface Segment {
+      x1: number;
+      y1: number;
+      x2: number;
+      y2: number;
+      z: number;
+      redMix: number;
+      shade: number;
+    }
+
+    const BLADE_COUNT = 168;
+    const segments: Segment[] = Array.from({ length: BLADE_COUNT }, () => ({
+      x1: 0,
+      y1: 0,
+      x2: 0,
+      y2: 0,
+      z: 0,
+      redMix: 0,
+      shade: 0,
+    }));
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (prefersReduced) {
+        drawFrame(0);
+      }
     };
 
     resize();
@@ -96,27 +121,24 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const BLADE_COUNT = 168;
-
-    const draw = () => {
-      if (!width || !height) {
-        rafId = requestAnimationFrame(draw);
-        return;
-      }
+    const drawFrame = (dtFactor: number) => {
+      if (!width || !height) return;
 
       ctx.clearRect(0, 0, width, height);
 
       const isDark = themeRef.current === 'dark';
-      pointerX += (targetPointerX - pointerX) * 0.06;
-      pointerY += (targetPointerY - pointerY) * 0.06;
-      scrollBoost *= 0.92;
+      const lerpAmt = 1 - Math.pow(1 - 0.06, dtFactor || 1);
+      pointerX += (targetPointerX - pointerX) * lerpAmt;
+      pointerY += (targetPointerY - pointerY) * lerpAmt;
+      scrollBoost *= Math.pow(0.92, dtFactor || 1);
 
-      if (!prefersReduced) {
-        angle += 0.0052 + scrollBoost;
-        frameCount += 1;
-        // Ambient concentric ripples emanating continuously
-        if (frameCount % 68 === 0) {
-          spawnRipple(frameCount % 136 === 0, 1);
+      if (!prefersReduced && dtFactor > 0) {
+        angle += (0.0052 + scrollBoost) * dtFactor;
+        rippleAccum += dtFactor;
+        if (rippleAccum >= 68) {
+          rippleAccum -= 68;
+          rippleIndex += 1;
+          spawnRipple(rippleIndex % 2 === 0, 1);
         }
       }
 
@@ -128,7 +150,7 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
       // 1. Expanding concentric ripple rings
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
-        rp.r += rp.speed;
+        rp.r += rp.speed * (dtFactor || 1);
         const progress = rp.r / rp.maxR;
         const fade = Math.max(0, (1 - progress) * rp.alpha);
         if (progress >= 1 || fade <= 0.005) {
@@ -153,21 +175,13 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // 2. Sculpted 3D ribbon blades
+      // 2. Sculpted 3D ribbon blades (reusing pre-allocated Segment objects — zero GC churn)
       const tiltX = pointerY * 0.24;
       const tiltY = pointerX * 0.24;
-
-      interface Segment {
-        x1: number;
-        y1: number;
-        x2: number;
-        y2: number;
-        z: number;
-        redMix: number;
-        shade: number;
-      }
-
-      const segments: Segment[] = [];
+      const cosTX = Math.cos(tiltX);
+      const sinTX = Math.sin(tiltX);
+      const cosTY = Math.cos(tiltY);
+      const sinTY = Math.sin(tiltY);
 
       for (let i = 0; i < BLADE_COUNT; i++) {
         const u = (i / BLADE_COUNT) * Math.PI * 2;
@@ -182,28 +196,39 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
         const dx = Math.cos(twist) * halfLen;
         const dz = Math.sin(twist) * halfLen;
 
-        const p1 = { x: (r + dx) * cU, y: (r + dx) * sU, z: dz };
-        const p2 = { x: (r - dx) * cU, y: (r - dx) * sU, z: -dz };
+        const p1x = (r + dx) * cU;
+        const p1y = (r + dx) * sU;
+        const p1z = dz;
+        const p2x = (r - dx) * cU;
+        const p2y = (r - dx) * sU;
+        const p2z = -dz;
 
-        const rotPoint = (p: { x: number; y: number; z: number }) => {
-          const y1 = p.y * Math.cos(tiltX) - p.z * Math.sin(tiltX);
-          const z1 = p.y * Math.sin(tiltX) + p.z * Math.cos(tiltX);
-          const x2 = p.x * Math.cos(tiltY) + z1 * Math.sin(tiltY);
-          const z2 = -p.x * Math.sin(tiltY) + z1 * Math.cos(tiltY);
-          const persp = 820 / (820 - z2);
-          return { x: cx + x2 * persp, y: cy + y1 * persp, z: z2 };
-        };
+        const ay1 = p1y * cosTX - p1z * sinTX;
+        const az1 = p1y * sinTX + p1z * cosTX;
+        const ax2 = p1x * cosTY + az1 * sinTY;
+        const az2 = -p1x * sinTY + az1 * cosTY;
+        const ap = 820 / (820 - az2);
 
-        const a = rotPoint(p1);
-        const b = rotPoint(p2);
-        const avgZ = (a.z + b.z) * 0.5;
+        const by1 = p2y * cosTX - p2z * sinTX;
+        const bz1 = p2y * sinTX + p2z * cosTX;
+        const bx2 = p2x * cosTY + bz1 * sinTY;
+        const bz2 = -p2x * sinTY + bz1 * cosTY;
+        const bp = 820 / (820 - bz2);
 
+        const avgZ = (az2 + bz2) * 0.5;
         const phase = (u - angle * 0.85 + Math.PI * 6) % (Math.PI * 2);
         const redWave = Math.max(0, Math.cos((phase - 0.85) * 1.3));
         const redMix = Math.pow(redWave, 1.75);
         const shade = Math.max(0.22, Math.min(1, 0.56 + (avgZ / (bandWidth + 1)) * 0.44));
 
-        segments.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, z: avgZ, redMix, shade });
+        const seg = segments[i];
+        seg.x1 = cx + ax2 * ap;
+        seg.y1 = cy + ay1 * ap;
+        seg.x2 = cx + bx2 * bp;
+        seg.y2 = cy + by1 * bp;
+        seg.z = avgZ;
+        seg.redMix = redMix;
+        seg.shade = shade;
       }
 
       segments.sort((a, b) => a.z - b.z);
@@ -244,20 +269,22 @@ export function KineticRingCanvas({ className = '' }: KineticRingCanvasProps) {
       ctx.beginPath();
       ctx.arc(cx + pointerX * 26, cy + pointerY * 26, dotR, 0, Math.PI * 2);
       ctx.fill();
-
-      if (!prefersReduced) {
-        rafId = requestAnimationFrame(draw);
-      }
     };
 
     // Seed initial concentric ripples so ripples are visible immediately on load
     spawnRipple(true, 1.0);
-    setTimeout(() => spawnRipple(false, 0.95), 420);
+    const seedTimer = window.setTimeout(() => spawnRipple(false, 0.95), 420);
 
-    draw();
+    let stopLoop = () => {};
+    if (prefersReduced) {
+      drawFrame(0);
+    } else {
+      stopLoop = startObservedCanvasLoop(canvas, drawFrame);
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      window.clearTimeout(seedTimer);
+      stopLoop();
       ro.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);

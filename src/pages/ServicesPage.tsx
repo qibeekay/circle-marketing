@@ -9,6 +9,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ServicesHumanWireframe } from '@/components/visuals/ServicesHumanWireframe';
 import { ServicesDepthShowcase } from '@/components/sections/ServicesDepthShowcase';
 import { ServicesProcessTimeline } from '@/components/sections/ServicesProcessTimeline';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,8 +75,7 @@ export function ServicesPage() {
   }, []);
 
   const handleScrollDown = () => {
-    const el = document.getElementById('services-depth-stage');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    smoothScrollTo('#services-depth-stage');
   };
 
   return (

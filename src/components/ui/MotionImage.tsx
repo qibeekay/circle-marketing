@@ -6,12 +6,13 @@ interface MotionImageProps {
   className?: string;
   wrapperClassName?: string;
   loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
   fallbackTitle?: string;
 }
 
 /**
- * Lazy-loaded image wrapper with referrerPolicy protection and a styled
- * architectural fallback if an asset ever fails to load.
+ * Lazy-loaded image wrapper with async decoding, referrerPolicy protection,
+ * and a styled architectural fallback if an asset ever fails to load.
  */
 export function MotionImage({
   src,
@@ -19,6 +20,7 @@ export function MotionImage({
   className = 'w-full h-full object-cover',
   wrapperClassName = '',
   loading = 'lazy',
+  decoding = 'async',
   fallbackTitle,
 }: MotionImageProps) {
   const [failed, setFailed] = useState(false);
@@ -44,9 +46,10 @@ export function MotionImage({
         src={src}
         alt={alt}
         loading={loading}
+        decoding={decoding}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${className} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]`}
+        className={`${className} will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]`}
       />
     </div>
   );

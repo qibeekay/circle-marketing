@@ -7,6 +7,7 @@ import { CircleLink } from '@/context/RouterContext';
 import { MotionImage } from '@/components/ui/MotionImage';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { WorkContainerWireframe } from '@/components/visuals/WorkContainerWireframe';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 export function WorkPage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -68,8 +69,7 @@ export function WorkPage() {
   }, []);
 
   const handleScrollDown = () => {
-    const el = document.getElementById('work-playbooks');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    smoothScrollTo('#work-playbooks', { offset: -96 });
   };
 
   return (

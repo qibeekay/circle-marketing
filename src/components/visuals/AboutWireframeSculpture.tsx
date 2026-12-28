@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { startObservedCanvasLoop } from '@/utils/canvasLoop';
 
 interface Point3D {
   x: number;
@@ -246,17 +247,20 @@ export function AboutWireframeSculpture({ className = '' }: AboutWireframeSculpt
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = 0;
     let width = 0;
     let height = 0;
+    let left = 0;
+    let top = 0;
     let time = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       width = rect.width;
       height = rect.height;
+      left = rect.left + window.scrollX;
+      top = rect.top + window.scrollY;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -359,17 +363,10 @@ export function AboutWireframeSculpture({ className = '' }: AboutWireframeSculpt
       }
     };
 
-    const tick = () => {
-      time += 0.012;
-      drawFrame(time);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
     const handleMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointerRef.current.tx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointerRef.current.ty = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      if (!width || !height) return;
+      pointerRef.current.tx = ((e.pageX - left) / width) * 2 - 1;
+      pointerRef.current.ty = ((e.pageY - top) / height) * 2 - 1;
       pointerRef.current.active = true;
     };
 
@@ -383,14 +380,18 @@ export function AboutWireframeSculpture({ className = '' }: AboutWireframeSculpt
     ro.observe(canvas);
     resize();
 
+    let stopLoop = () => {};
     if (!prefersReduced) {
       window.addEventListener('pointermove', handleMove, { passive: true });
       document.addEventListener('pointerleave', handleLeave);
-      rafId = window.requestAnimationFrame(tick);
+      stopLoop = startObservedCanvasLoop(canvas, (dtFactor) => {
+        time += 0.012 * dtFactor;
+        drawFrame(time);
+      });
     }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
       window.removeEventListener('pointermove', handleMove);
       document.removeEventListener('pointerleave', handleLeave);
