@@ -457,11 +457,11 @@ export function HomePage() {
         <section
           id="card-strip"
           ref={stripSectionRef}
-          className="horiz-strip-section relative z-[35] bg-surface border-y border-hairline overflow-visible"
+          className="horiz-strip-section relative z-[35] lg:h-[100svh] lg:flex lg:flex-col lg:justify-center bg-surface border-y border-hairline overflow-visible"
         >
-          <div className="strip-section-header max-w-[1600px] mx-auto px-6 md:px-12 pt-14 md:pt-16 pb-8 flex flex-wrap items-end justify-between gap-6 motion-reduce:opacity-100">
+          <div className="strip-section-header max-w-[1600px] w-full mx-auto px-6 md:px-12 pt-14 md:pt-16 lg:pt-16 pb-6 lg:pb-6 flex flex-wrap items-end justify-between gap-6 shrink-0 motion-reduce:opacity-100">
             <div>
-              <p className="font-mono-data text-xs text-brand-red-safe mb-2">
+              <p className="font-mono-data text-xs text-brand-red-safe mb-1.5">
                 Inside the Circle · Scroll horizontally
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-primary leading-[0.98]">
@@ -484,7 +484,7 @@ export function HomePage() {
           </div>
 
           <div
-            className={`horiz-strip-track flex flex-row lg:w-max gap-6 md:gap-8 px-6 md:px-12 pb-16 md:pb-20 no-scrollbar ${
+            className={`horiz-strip-track flex flex-row lg:w-max gap-6 md:gap-8 px-6 md:px-12 pb-14 lg:pb-6 no-scrollbar ${
               cardsLanded
                 ? 'overflow-x-auto lg:overflow-visible snap-x snap-mandatory'
                 : 'overflow-visible'
@@ -507,7 +507,7 @@ export function HomePage() {
                     });
                   }
                 }}
-                className="horiz-strip-card group relative flex-shrink-0 w-[78vw] sm:w-[46vw] lg:w-[34vw] xl:w-[29vw] snap-start block"
+                className="horiz-strip-card group relative flex-shrink-0 w-[78vw] sm:w-[46vw] lg:w-[min(29vw,42vh)] xl:w-[min(26vw,44vh)] snap-start block"
               >
                 <div className="morph-card-frame relative w-full aspect-[4/5] rounded-[4px] overflow-hidden bg-[#111110] shadow-2xl border border-white/15 will-change-transform origin-center">
                   <MotionImage
@@ -519,9 +519,9 @@ export function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-105"
                   />
                 </div>
-                <div className="strip-card-meta pt-4 flex items-start justify-between gap-4 border-t border-hairline mt-4 motion-reduce:opacity-100">
+                <div className="strip-card-meta pt-3.5 flex items-start justify-between gap-4 border-t border-hairline mt-3.5 motion-reduce:opacity-100">
                   <div className="space-y-1">
-                    <p className="font-mono-data text-[11px] text-brand-red-safe">
+                    <p className="font-mono-data text-[11px] font-medium text-brand-red-safe">
                       {card.index} · {card.label}
                     </p>
                     <p className="text-sm text-secondary leading-snug max-w-xs">
