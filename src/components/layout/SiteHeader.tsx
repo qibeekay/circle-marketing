@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
-import { BRAND_INFO } from '@/data/siteConfig';
-import { CircleLogo } from '@/components/ui/CircleLogo';
-import { CircleLink, useRouter } from '@/context/RouterContext';
-import { useTheme } from '@/context/ThemeContext';
+import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { BRAND_INFO } from "@/data/siteConfig";
+import { CircleLogo } from "@/components/ui/CircleLogo";
+import { CircleLink, useRouter } from "@/context/RouterContext";
+import { useTheme } from "@/context/ThemeContext";
 
 interface SiteHeaderProps {
   menuOpen: boolean;
@@ -11,10 +11,10 @@ interface SiteHeaderProps {
 }
 
 const LINKS = [
-  { label: 'SERVICES', to: '/services' },
-  { label: 'WORK', to: '/work' },
-  { label: 'ABOUT', to: '/about' },
-  { label: 'CONTACT', to: '/contact' },
+  { label: "SERVICES", to: "/services" },
+  { label: "WORK", to: "/work" },
+  { label: "ABOUT", to: "/about" },
+  { label: "CONTACT", to: "/contact" },
 ];
 
 /**
@@ -47,11 +47,11 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
       }
     };
     syncScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const barPadding = scrolled ? 'py-4' : 'py-5 md:py-7';
+  const barPadding = scrolled ? "py-4" : "py-5 md:py-7";
 
   return (
     <>
@@ -82,8 +82,8 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
               aria-hidden={scrolled}
               className={`hidden md:flex items-center gap-8 lg:gap-11 mr-4 md:mr-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 scrolled
-                  ? 'opacity-0 -translate-y-3 pointer-events-none select-none'
-                  : 'opacity-100 translate-y-0 pointer-events-auto'
+                  ? "opacity-0 -translate-y-3 pointer-events-none select-none"
+                  : "opacity-100 translate-y-0 pointer-events-auto"
               }`}
             >
               {LINKS.map((link) => {
@@ -94,14 +94,16 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
                     to={link.to}
                     tabIndex={scrolled ? -1 : 0}
                     className={`relative text-[11px] font-bold tracking-[0.09em] whitespace-nowrap shrink-0 py-1 transition-colors ${
-                      active ? 'text-[#FF0000]' : 'text-primary hover:text-[#FF0000]'
+                      active
+                        ? "text-[#FF0000]"
+                        : "text-primary hover:text-[#FF0000]"
                     }`}
                   >
                     {link.label}
                     <span
                       aria-hidden="true"
                       className={`absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-1 h-1 rounded-full bg-[#FF0000] transition-opacity duration-200 ${
-                        active ? 'opacity-100' : 'opacity-0'
+                        active ? "opacity-100" : "opacity-0"
                       }`}
                     />
                   </CircleLink>
@@ -114,7 +116,9 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
             <div
               aria-hidden="true"
               className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shrink-0 ${
-                scrolled || menuOpen ? 'w-11 h-11 ml-4 md:ml-6' : 'w-11 h-11 ml-4 md:w-0 md:h-0 md:ml-0'
+                scrolled || menuOpen
+                  ? "w-11 h-11 ml-4 md:ml-6"
+                  : "w-11 h-11 ml-4 md:w-0 md:h-0 md:ml-0"
               }`}
             />
           </div>
@@ -145,33 +149,35 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
               className="pointer-events-auto w-9 h-9 rounded-full border border-white/35 hover:border-white hover:bg-white hover:text-black flex items-center justify-center transition-all duration-300 shrink-0"
             >
-              {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+              {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
             </button>
 
             {/* Animated Blended Hamburger Menu Button */}
             <button
               type="button"
               onClick={onToggleMenu}
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                menuOpen ? "Close navigation menu" : "Open navigation menu"
+              }
               aria-expanded={menuOpen}
-              className={`pointer-events-auto relative rounded-full border border-white/40 bg-white text-black hover:bg-transparent hover:text-white flex flex-col items-center justify-center gap-[5px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shrink-0 ${
+              className={`pointer-events-auto relative rounded-full border border-white/40 bg-white text-black hover:bg-transparent hover:text-white flex flex-col items-center justify-center gap-1.25 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shrink-0 ${
                 scrolled || menuOpen
-                  ? 'w-11 h-11 ml-4 md:ml-6 opacity-100 scale-100'
-                  : 'w-11 h-11 ml-4 opacity-100 scale-100 md:opacity-0 md:scale-75 md:pointer-events-none md:w-0 md:h-0 md:ml-0 md:border-0 md:overflow-hidden'
+                  ? "w-11 h-11 ml-4 md:ml-6 opacity-100 scale-100"
+                  : "w-11 h-11 ml-4 opacity-100 scale-100 md:opacity-0 md:scale-75 md:pointer-events-none md:w-0 md:h-0 md:ml-0 md:border-0 md:overflow-hidden"
               }`}
             >
               <span
                 className={`block w-4 h-[1.75px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  menuOpen ? 'translate-y-[3.4px] rotate-45' : ''
+                  menuOpen ? "translate-y-[3.4px] rotate-45" : ""
                 }`}
               />
               <span
                 className={`block w-4 h-[1.75px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  menuOpen ? '-translate-y-[3.4px] -rotate-45' : ''
+                  menuOpen ? "translate-y-[-3.4px] -rotate-45" : ""
                 }`}
               />
             </button>

@@ -24,6 +24,17 @@ export interface ServiceProcessStep {
   detail: string;
 }
 
+export interface OptimizedImageSource {
+  src: string;
+  avifSrcSet: string;
+  webpSrcSet: string;
+  placeholder: string;
+  width: number;
+  height: number;
+}
+
+export type ImageSource = OptimizedImageSource | string;
+
 export interface ServiceDefinition {
   id: string;
   index: string;
@@ -34,7 +45,7 @@ export interface ServiceDefinition {
   headline: string;
   summary: string;
   description: string;
-  image: string;
+  image: ImageSource;
   imageAlt: string;
   accentLabel: string;
   deliverables: string[];
@@ -50,7 +61,7 @@ export interface ActDefinition {
   subtitle: string;
   description: string;
   serviceSlugs: ServiceSlug[];
-  image: string;
+  image: ImageSource;
 }
 
 export interface StudioPrinciple {
@@ -75,7 +86,7 @@ export interface CampaignPlaybook {
   timeline: string;
   serviceSlugs: ServiceSlug[];
   serviceLabels: string[];
-  coverImage: string;
+  coverImage: ImageSource;
   coverAlt: string;
   primaryService: ServiceSlug;
 }

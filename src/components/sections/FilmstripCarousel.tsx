@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
-import { CircleLink } from '@/context/RouterContext';
-import { MotionImage } from '@/components/ui/MotionImage';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+import type { ImageSource } from "@/types/site";
+import { CircleLink } from "@/context/RouterContext";
+import { MotionImage } from "@/components/ui/MotionImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,7 +14,7 @@ export interface FilmstripItem {
   eyebrow: string;
   title: string;
   subtitle: string;
-  image: string;
+  image: ImageSource;
   imageAlt: string;
   href: string;
   ctaLabel: string;
@@ -26,19 +27,19 @@ interface FilmstripCarouselProps {
 
 // Stepped ascending heights aligned along a shared bottom baseline (mirrors reference cadence)
 const STEP_HEIGHTS = [
-  'h-[240px] sm:h-[260px] lg:h-[260px]',
-  'h-[280px] sm:h-[310px] lg:h-[325px]',
-  'h-[320px] sm:h-[365px] lg:h-[390px]',
-  'h-[350px] sm:h-[420px] lg:h-[455px]',
-  'h-[380px] sm:h-[465px] lg:h-[515px]',
+  "h-[240px] sm:h-[260px] lg:h-[260px]",
+  "h-[280px] sm:h-[310px] lg:h-[325px]",
+  "h-[320px] sm:h-[365px] lg:h-[390px]",
+  "h-[350px] sm:h-[420px] lg:h-[455px]",
+  "h-[380px] sm:h-[465px] lg:h-[515px]",
 ];
 
 const STEP_WIDTHS = [
-  'w-[74vw] sm:w-[40vw] lg:w-[23vw] xl:w-[20vw]',
-  'w-[76vw] sm:w-[42vw] lg:w-[25vw] xl:w-[22vw]',
-  'w-[78vw] sm:w-[44vw] lg:w-[27vw] xl:w-[24vw]',
-  'w-[80vw] sm:w-[46vw] lg:w-[29vw] xl:w-[26vw]',
-  'w-[82vw] sm:w-[48vw] lg:w-[31vw] xl:w-[28vw]',
+  "w-[74vw] sm:w-[40vw] lg:w-[23vw] xl:w-[20vw]",
+  "w-[76vw] sm:w-[42vw] lg:w-[25vw] xl:w-[22vw]",
+  "w-[78vw] sm:w-[44vw] lg:w-[27vw] xl:w-[24vw]",
+  "w-[80vw] sm:w-[46vw] lg:w-[29vw] xl:w-[26vw]",
+  "w-[82vw] sm:w-[48vw] lg:w-[31vw] xl:w-[28vw]",
 ];
 
 /**
@@ -48,7 +49,7 @@ const STEP_WIDTHS = [
  */
 export function FilmstripCarousel({
   items,
-  sectionLabel = 'Campaign playbooks showcase',
+  sectionLabel = "Campaign playbooks showcase",
 }: FilmstripCarouselProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -59,21 +60,24 @@ export function FilmstripCarousel({
     const track = trackRef.current;
     if (!section || !track || !items.length) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add('(min-width: 1024px)', () => {
-        const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 96);
+      mm.add("(min-width: 1024px)", () => {
+        const getDistance = () =>
+          Math.max(0, track.scrollWidth - window.innerWidth + 96);
 
         gsap.to(track, {
           x: () => -getDistance(),
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: section,
-            start: 'top top',
+            start: "top top",
             end: () => `+=${Math.max(1100, getDistance() * 1.15)}`,
             pin: true,
             scrub: 0.55,
@@ -99,8 +103,8 @@ export function FilmstripCarousel({
     <section
       ref={sectionRef}
       aria-label={sectionLabel}
-      style={{ backgroundColor: 'var(--band-crimson)' }}
-      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden pt-20 md:pt-24 pb-8 md:pb-10 text-white"
+      style={{ backgroundColor: "var(--band-crimson)" }}
+      className="relative min-h-svh flex flex-col justify-between overflow-hidden pt-20 md:pt-24 pb-8 md:pb-10 text-white"
     >
       {/* Top Split Header: Plain-language statement left + honest studio counts right */}
       <div className="max-w-[1600px] w-full mx-auto px-6 md:px-12 pb-8 md:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
@@ -109,7 +113,8 @@ export function FilmstripCarousel({
             Campaign Playbooks · Scroll to slide
           </p>
           <h2 className="font-display font-bold tracking-[-0.04em] leading-[1.03] text-[clamp(1.75rem,3.4vw,3.1rem)] text-white max-w-2xl text-balance">
-            Strategy, content, video, audio, ads, and live events—shaped into ready launch plans for day one.
+            Strategy, content, video, audio, ads, and live events—shaped into
+            ready launch plans for day one.
           </h2>
         </div>
 
@@ -120,7 +125,9 @@ export function FilmstripCarousel({
               07
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Services<br />under one roof
+              Services
+              <br />
+              under one roof
             </p>
           </div>
           <div className="space-y-1">
@@ -128,7 +135,9 @@ export function FilmstripCarousel({
               05
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Ready launch<br />playbooks
+              Ready launch
+              <br />
+              playbooks
             </p>
           </div>
           <div className="space-y-1">
@@ -136,7 +145,9 @@ export function FilmstripCarousel({
               01
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Lagos studio<br />one desk
+              Lagos studio
+              <br />
+              one desk
             </p>
           </div>
         </div>
@@ -157,18 +168,19 @@ export function FilmstripCarousel({
                 key={item.id}
                 to={item.href}
                 data-cursor="Open"
-                className={`group relative flex-shrink-0 ${widthClass} ${heightClass} rounded-xl overflow-hidden bg-[#140505] shadow-2xl border border-white/15 snap-start block`}
+                className={`group relative shrink-0 ${widthClass} ${heightClass} rounded-xl overflow-hidden bg-[#140505] shadow-2xl border border-white/15 snap-start block`}
               >
                 <MotionImage
                   src={item.image}
                   alt={item.imageAlt}
+                  sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, 28vw"
                   fallbackTitle={item.title}
                   wrapperClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
 
                 {/* Clean bottom readability scrim */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
                 {/* Minimal top index badge */}
                 <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between text-[11px] font-mono-data text-white/85">
@@ -180,7 +192,7 @@ export function FilmstripCarousel({
 
                 {/* Bottom title & timeline */}
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 space-y-1">
-                  <h3 className="font-display text-lg sm:text-2xl font-bold tracking-[-0.025em] leading-[1.08] text-white">
+                  <h3 className="font-display text-lg sm:text-2xl font-bold tracking-tight leading-[1.08] text-white">
                     {item.title}
                   </h3>
                   <p className="text-[11px] sm:text-xs font-mono-data text-white/75 line-clamp-1">
@@ -196,7 +208,7 @@ export function FilmstripCarousel({
         <div className="max-w-[1600px] w-full mx-auto px-6 md:px-12 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <span className="font-mono-data text-[11px] text-white/80">01</span>
-            <div className="hidden lg:block w-48 h-[2px] bg-white/25 overflow-hidden">
+            <div className="hidden lg:block w-48 h-0.5 bg-white/25 overflow-hidden">
               <div
                 ref={progressRef}
                 className="h-full w-full bg-white origin-left scale-x-0"
@@ -206,7 +218,7 @@ export function FilmstripCarousel({
               Swipe to explore →
             </span>
             <span className="font-mono-data text-[11px] text-white/60">
-              {String(items.length).padStart(2, '0')}
+              {String(items.length).padStart(2, "0")}
             </span>
           </div>
 

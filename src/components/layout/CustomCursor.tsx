@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 
 const CANVAS_SIZE = 96;
 const HALF = CANVAS_SIZE / 2;
@@ -21,36 +21,38 @@ export function CustomCursor() {
   const baseCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const accentCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const [label, setLabel] = useState<string>('');
-  const [mode, setMode] = useState<'default' | 'link' | 'media' | 'hidden'>('default');
+  const [label, setLabel] = useState<string>("");
+  const [mode, setMode] = useState<"default" | "link" | "media" | "hidden">(
+    "default",
+  );
   const [pressed, setPressed] = useState(false);
   const [enabled, setEnabled] = useState(false);
 
-  const modeRef = useRef<'default' | 'link' | 'media' | 'hidden'>('default');
-  const labelRef = useRef('');
+  const modeRef = useRef<"default" | "link" | "media" | "hidden">("default");
+  const labelRef = useRef("");
   const pressedRef = useRef(false);
   modeRef.current = mode;
   labelRef.current = label;
   pressedRef.current = pressed;
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const sync = () => {
       const active = finePointer.matches && !reduced.matches;
       setEnabled(active);
-      document.body.classList.toggle('has-custom-cursor', active);
+      document.body.classList.toggle("has-custom-cursor", active);
     };
 
     sync();
-    finePointer.addEventListener('change', sync);
-    reduced.addEventListener('change', sync);
+    finePointer.addEventListener("change", sync);
+    reduced.addEventListener("change", sync);
     return () => {
-      document.body.classList.remove('has-custom-cursor');
-      finePointer.removeEventListener('change', sync);
-      reduced.removeEventListener('change', sync);
+      document.body.classList.remove("has-custom-cursor");
+      finePointer.removeEventListener("change", sync);
+      reduced.removeEventListener("change", sync);
     };
   }, []);
 
@@ -71,20 +73,38 @@ export function CustomCursor() {
     const accentWrap = accentWrapRef.current;
     const tag = tagRef.current;
 
-    const xCore = gsap.quickTo(core, 'x', { duration: 0.05, ease: 'power2.out' });
-    const yCore = gsap.quickTo(core, 'y', { duration: 0.05, ease: 'power2.out' });
-    const xMesh = gsap.quickTo(meshWrap, 'x', { duration: 0.2, ease: 'power3.out' });
-    const yMesh = gsap.quickTo(meshWrap, 'y', { duration: 0.2, ease: 'power3.out' });
-    const xAcc = gsap.quickTo(accentWrap, 'x', { duration: 0.2, ease: 'power3.out' });
-    const yAcc = gsap.quickTo(accentWrap, 'y', { duration: 0.2, ease: 'power3.out' });
-    const xTag = gsap.quickTo(tag, 'x', { duration: 0.2, ease: 'power3.out' });
-    const yTag = gsap.quickTo(tag, 'y', { duration: 0.2, ease: 'power3.out' });
+    const xCore = gsap.quickTo(core, "x", {
+      duration: 0.05,
+      ease: "power2.out",
+    });
+    const yCore = gsap.quickTo(core, "y", {
+      duration: 0.05,
+      ease: "power2.out",
+    });
+    const xMesh = gsap.quickTo(meshWrap, "x", {
+      duration: 0.2,
+      ease: "power3.out",
+    });
+    const yMesh = gsap.quickTo(meshWrap, "y", {
+      duration: 0.2,
+      ease: "power3.out",
+    });
+    const xAcc = gsap.quickTo(accentWrap, "x", {
+      duration: 0.2,
+      ease: "power3.out",
+    });
+    const yAcc = gsap.quickTo(accentWrap, "y", {
+      duration: 0.2,
+      ease: "power3.out",
+    });
+    const xTag = gsap.quickTo(tag, "x", { duration: 0.2, ease: "power3.out" });
+    const yTag = gsap.quickTo(tag, "y", { duration: 0.2, ease: "power3.out" });
 
     let lastTarget: EventTarget | null = null;
 
     const updateModeAndLabel = (
-      nextMode: 'default' | 'link' | 'media' | 'hidden',
-      nextLabel: string
+      nextMode: "default" | "link" | "media" | "hidden",
+      nextLabel: string,
     ) => {
       if (modeRef.current !== nextMode) {
         modeRef.current = nextMode;
@@ -112,44 +132,46 @@ export function CustomCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const inputEl = target.closest('input, textarea, select, [contenteditable="true"]');
+      const inputEl = target.closest(
+        'input, textarea, select, [contenteditable="true"]',
+      );
       if (inputEl) {
-        updateModeAndLabel('hidden', '');
+        updateModeAndLabel("hidden", "");
         return;
       }
 
-      const cursorEl = target.closest<HTMLElement>('[data-cursor]');
+      const cursorEl = target.closest<HTMLElement>("[data-cursor]");
       if (cursorEl) {
-        updateModeAndLabel('media', cursorEl.getAttribute('data-cursor') || '');
+        updateModeAndLabel("media", cursorEl.getAttribute("data-cursor") || "");
         return;
       }
 
       const linkEl = target.closest('a, button, [role="button"]');
       if (linkEl) {
-        updateModeAndLabel('link', '');
+        updateModeAndLabel("link", "");
         return;
       }
 
-      updateModeAndLabel('default', '');
+      updateModeAndLabel("default", "");
     };
 
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
-    const onLeave = () => setMode('hidden');
-    const onEnter = () => setMode('default');
+    const onLeave = () => setMode("hidden");
+    const onEnter = () => setMode("default");
 
-    window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mousedown', onDown);
-    window.addEventListener('mouseup', onUp);
-    document.addEventListener('mouseleave', onLeave);
-    document.addEventListener('mouseenter', onEnter);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("mouseup", onUp);
+    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseenter", onEnter);
 
     return () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mousedown', onDown);
-      window.removeEventListener('mouseup', onUp);
-      document.removeEventListener('mouseleave', onLeave);
-      document.removeEventListener('mouseenter', onEnter);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mouseup", onUp);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseenter", onEnter);
     };
   }, [enabled]);
 
@@ -160,8 +182,8 @@ export function CustomCursor() {
     const accentCanvas = accentCanvasRef.current;
     if (!baseCanvas || !accentCanvas) return;
 
-    const baseCtx = baseCanvas.getContext('2d');
-    const accCtx = accentCanvas.getContext('2d');
+    const baseCtx = baseCanvas.getContext("2d");
+    const accCtx = accentCanvas.getContext("2d");
     if (!baseCtx || !accCtx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -189,7 +211,7 @@ export function CustomCursor() {
       time: number,
       mLink: number,
       mMedia: number,
-      scaleMul: number
+      scaleMul: number,
     ) => {
       const mBase = Math.max(0, 1 - mLink - mMedia);
       const phase = (strandIdx / 4) * Math.PI * 2;
@@ -206,14 +228,22 @@ export function CustomCursor() {
       const R = 22.5;
       const rTube = isAccent ? 3.8 : 3.2;
       const twist = isAccent ? 5 : 3;
-      const tX = (R + Math.cos(theta * twist + phase) * rTube) * Math.cos(theta);
-      const tY = (R + Math.cos(theta * twist + phase) * rTube) * Math.sin(theta);
+      const tX =
+        (R + Math.cos(theta * twist + phase) * rTube) * Math.cos(theta);
+      const tY =
+        (R + Math.cos(theta * twist + phase) * rTube) * Math.sin(theta);
       const tZ = Math.sin(theta * twist + phase) * rTube * 1.4;
 
       // Shape 3: Taut sculptural orbital trefoil knot (media plates)
       const kR = 12.5;
-      const kX = (Math.sin(theta + phase * 0.35) + 2 * Math.sin(2 * (theta + phase * 0.35))) * (kR * 0.56);
-      const kY = (Math.cos(theta + phase * 0.35) - 2 * Math.cos(2 * (theta + phase * 0.35))) * (kR * 0.56);
+      const kX =
+        (Math.sin(theta + phase * 0.35) +
+          2 * Math.sin(2 * (theta + phase * 0.35))) *
+        (kR * 0.56);
+      const kY =
+        (Math.cos(theta + phase * 0.35) -
+          2 * Math.cos(2 * (theta + phase * 0.35))) *
+        (kR * 0.56);
       const kZ = -Math.sin(3 * (theta + phase * 0.35)) * 7.2;
 
       const x0 = (sX * mBase + tX * mLink + kX * mMedia) * scaleMul;
@@ -248,11 +278,19 @@ export function CustomCursor() {
       time: number,
       mLink: number,
       mMedia: number,
-      scaleMul: number
+      scaleMul: number,
     ) => {
       ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
-        const pt = projectPoint(i / steps, strandIdx, isAccent, time, mLink, mMedia, scaleMul);
+        const pt = projectPoint(
+          i / steps,
+          strandIdx,
+          isAccent,
+          time,
+          mLink,
+          mMedia,
+          scaleMul,
+        );
         if (i === 0) ctx.moveTo(pt.x, pt.y);
         else ctx.lineTo(pt.x, pt.y);
       }
@@ -262,14 +300,15 @@ export function CustomCursor() {
 
     const render = (now: number) => {
       if (!running) return;
-      const dtFactor = lastNow > 0 ? Math.min(48, Math.max(4, now - lastNow)) / 16.6667 : 1;
+      const dtFactor =
+        lastNow > 0 ? Math.min(48, Math.max(4, now - lastNow)) / 16.6667 : 1;
       lastNow = now;
 
       const m = modeRef.current;
       const isPressed = pressedRef.current;
 
-      const targetLink = m === 'link' ? 1 : 0;
-      const targetMedia = m === 'media' ? 1 : 0;
+      const targetLink = m === "link" ? 1 : 0;
+      const targetMedia = m === "media" ? 1 : 0;
       const targetScale = isPressed ? 0.76 : 1;
 
       const morphLerp = 1 - Math.pow(1 - 0.14, dtFactor);
@@ -279,15 +318,15 @@ export function CustomCursor() {
       pressScale += (targetScale - pressScale) * pressLerp;
       if (isPressed) spinBoost += 0.04 * dtFactor;
       spinBoost *= Math.pow(0.94, dtFactor);
-      t += (0.016 + (m === 'link' ? 0.008 : 0)) * dtFactor;
+      t += (0.016 + (m === "link" ? 0.008 : 0)) * dtFactor;
 
       baseCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       accCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
-      baseCtx.lineCap = 'round';
-      baseCtx.lineJoin = 'round';
-      accCtx.lineCap = 'round';
-      accCtx.lineJoin = 'round';
+      baseCtx.lineCap = "round";
+      baseCtx.lineJoin = "round";
+      accCtx.lineCap = "round";
+      accCtx.lineJoin = "round";
 
       // 4 adaptive white continuous woven strands (blend-mode: difference keeps contrast on all themes)
       const baseAlpha = 0.56 + morphLink * 0.24 + morphMedia * 0.18;
@@ -300,7 +339,16 @@ export function CustomCursor() {
       // 1 delicate signature crimson helical thread weaving across the 3D mesh
       accCtx.strokeStyle = `rgba(255, 0, 0, ${0.42 + morphLink * 0.48 + morphMedia * 0.36})`;
       accCtx.lineWidth = 0.95 + morphLink * 0.25;
-      drawStrand(accCtx, 1.5, true, 48, t * 1.15, morphLink, morphMedia, pressScale * 1.04);
+      drawStrand(
+        accCtx,
+        1.5,
+        true,
+        48,
+        t * 1.15,
+        morphLink,
+        morphMedia,
+        pressScale * 1.04,
+      );
 
       rafId = window.requestAnimationFrame(render);
     };
@@ -316,32 +364,32 @@ export function CustomCursor() {
       }
     };
 
-    document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener("visibilitychange", onVisibility);
     if (running) {
       rafId = window.requestAnimationFrame(render);
     }
     return () => {
       running = false;
       window.cancelAnimationFrame(rafId);
-      document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [enabled]);
 
   if (!enabled) return null;
 
-  const isMedia = mode === 'media';
-  const isLink = mode === 'link';
-  const isHidden = mode === 'hidden';
+  const isMedia = mode === "media";
+  const isLink = mode === "link";
+  const isHidden = mode === "hidden";
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-[260] pointer-events-none">
+    <div aria-hidden="true" className="fixed inset-0 z-260 pointer-events-none">
       {/* 1. Continuous 3D Woven Mesh Lattice (difference-blended so always crisp over light & dark bands) */}
       <div
         ref={meshWrapRef}
         className="fixed top-0 left-0 will-change-transform mix-blend-difference"
         style={{
           opacity: isHidden ? 0 : 1,
-          transition: 'opacity 0.2s ease',
+          transition: "opacity 0.2s ease",
         }}
       >
         <canvas
@@ -349,7 +397,7 @@ export function CustomCursor() {
           style={{
             width: CANVAS_SIZE,
             height: CANVAS_SIZE,
-            transform: 'translate(-50%, -50%)',
+            transform: "translate(-50%, -50%)",
           }}
           className="block"
         />
@@ -361,7 +409,7 @@ export function CustomCursor() {
         className="fixed top-0 left-0 will-change-transform"
         style={{
           opacity: isHidden ? 0 : 1,
-          transition: 'opacity 0.2s ease',
+          transition: "opacity 0.2s ease",
         }}
       >
         <canvas
@@ -369,7 +417,7 @@ export function CustomCursor() {
           style={{
             width: CANVAS_SIZE,
             height: CANVAS_SIZE,
-            transform: 'translate(-50%, -50%)',
+            transform: "translate(-50%, -50%)",
           }}
           className="block"
         />
@@ -381,7 +429,7 @@ export function CustomCursor() {
         className="fixed top-0 left-0 will-change-transform mix-blend-difference"
         style={{
           opacity: isHidden ? 0 : 1,
-          transition: 'opacity 0.16s ease',
+          transition: "opacity 0.16s ease",
         }}
       >
         <div
@@ -389,8 +437,9 @@ export function CustomCursor() {
             width: isLink ? 4 : isMedia ? 5 : 5,
             height: isLink ? 4 : isMedia ? 5 : 5,
             transform: `translate(-50%, -50%) scale(${pressed ? 0.65 : 1})`,
-            backgroundColor: '#FFFFFF',
-            transition: 'width 0.18s ease, height 0.18s ease, transform 0.12s ease',
+            backgroundColor: "#FFFFFF",
+            transition:
+              "width 0.18s ease, height 0.18s ease, transform 0.12s ease",
           }}
           className="rounded-full"
         />
@@ -402,14 +451,14 @@ export function CustomCursor() {
         className="fixed top-0 left-0 will-change-transform"
         style={{
           opacity: isMedia && label && !isHidden ? 1 : 0,
-          transition: 'opacity 0.18s ease',
+          transition: "opacity 0.18s ease",
         }}
       >
         <div
           style={{
             transform: `scale(${isMedia ? (pressed ? 0.94 : 1) : 0.86})`,
-            transformOrigin: 'top left',
-            transition: 'transform 0.18s cubic-bezier(0.16,1,0.3,1)',
+            transformOrigin: "top left",
+            transition: "transform 0.18s cubic-bezier(0.16,1,0.3,1)",
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0B0A]/90 dark:bg-[#F2F0EC]/95 text-[#F2F0EC] dark:text-[#0B0B0A] border border-white/15 dark:border-black/15 shadow-lg backdrop-blur-md"
         >

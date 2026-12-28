@@ -1,34 +1,34 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PROCESS_STEPS = [
   {
-    index: '01',
-    title: 'Discover',
-    copy: 'Every strong campaign starts with listening. We learn your business, your audience, where you stand right now, and what needs to change first.',
+    index: "01",
+    title: "Discover",
+    copy: "Every strong campaign starts with listening. We learn your business, your audience, where you stand right now, and what needs to change first.",
   },
   {
-    index: '02',
-    title: 'Define',
-    copy: 'Next we make clear choices. We lock down your message, pick the channels that matter most, and write a simple plan everyone on your team understands.',
+    index: "02",
+    title: "Define",
+    copy: "Next we make clear choices. We lock down your message, pick the channels that matter most, and write a simple plan everyone on your team understands.",
   },
   {
-    index: '03',
-    title: 'Create',
-    copy: 'Ideas turn into real work. From visual identity and social formats to video shoots, podcasts, and voice-overs, everything is crafted around one table.',
+    index: "03",
+    title: "Create",
+    copy: "Ideas turn into real work. From visual identity and social formats to video shoots, podcasts, and voice-overs, everything is crafted around one table.",
   },
   {
-    index: '04',
-    title: 'Launch',
-    copy: 'We roll the work out cleanly across feeds, paid ads, and live rooms—watching how people respond in real time and tuning what works best.',
+    index: "04",
+    title: "Launch",
+    copy: "We roll the work out cleanly across feeds, paid ads, and live rooms—watching how people respond in real time and tuning what works best.",
   },
   {
-    index: '05',
-    title: 'Grow',
-    copy: 'Launch day is only the start. We share honest, plain-English reports, keep the strongest formats running, and build momentum month after month.',
+    index: "05",
+    title: "Grow",
+    copy: "Launch day is only the start. We share honest, plain-English reports, keep the strongest formats running, and build momentum month after month.",
   },
 ];
 
@@ -48,31 +48,35 @@ export function ServicesProcessTimeline() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) {
       // Show everything immediately crisp at full opacity under reduced motion
       railFillRefs.current.forEach((el) => {
-        if (el) el.style.transform = 'scaleY(1)';
+        if (el) el.style.transform = "scaleY(1)";
       });
       numRefs.current.forEach((el) => {
-        if (el) el.style.color = '#FF4D4D';
+        if (el) el.style.color = "#FF4D4D";
       });
       titleCharRefs.current.forEach((row) =>
         row?.forEach((ch) => {
-          if (ch) ch.style.opacity = '1';
-        })
+          if (ch) ch.style.opacity = "1";
+        }),
       );
       copyRefs.current.forEach((el) => {
         if (el) {
-          el.style.opacity = '1';
-          el.style.filter = 'none';
+          el.style.opacity = "1";
+          el.style.filter = "none";
         }
       });
       return;
     }
 
     const ctx = gsap.context(() => {
-      const stepsContainer = section.querySelector('.srv-process-list') as HTMLElement;
+      const stepsContainer = section.querySelector(
+        ".srv-process-list",
+      ) as HTMLElement;
       if (!stepsContainer) return;
 
       const total = PROCESS_STEPS.length;
@@ -88,7 +92,8 @@ export function ServicesProcessTimeline() {
           // Highlight numeral sharply as the spine reaches it
           const numEl = numRefs.current[i];
           if (numEl) {
-            numEl.style.color = local > 0.15 ? '#FF4D4D' : 'rgba(242,240,236,0.38)';
+            numEl.style.color =
+              local > 0.15 ? "#FF4D4D" : "rgba(242,240,236,0.38)";
           }
 
           // Progressive left-to-right letter illumination matching reference screenshot ("Dev|elop")
@@ -96,7 +101,10 @@ export function ServicesProcessTimeline() {
           const litCount = local * (chars.length + 1.4);
           chars.forEach((ch, ci) => {
             if (!ch) return;
-            const charAlpha = Math.max(0.24, Math.min(1, 0.24 + (litCount - ci) * 0.6));
+            const charAlpha = Math.max(
+              0.24,
+              Math.min(1, 0.24 + (litCount - ci) * 0.6),
+            );
             ch.style.opacity = charAlpha.toFixed(3);
           });
 
@@ -113,7 +121,10 @@ export function ServicesProcessTimeline() {
           const railEl = railFillRefs.current[i];
           if (railEl) {
             const railStart = stepStart + 0.35;
-            const railFill = Math.max(0, Math.min(1, (cursor - railStart) / 0.72));
+            const railFill = Math.max(
+              0,
+              Math.min(1, (cursor - railStart) / 0.72),
+            );
             railEl.style.transform = `scaleY(${railFill})`;
           }
         }
@@ -124,8 +135,8 @@ export function ServicesProcessTimeline() {
 
       ScrollTrigger.create({
         trigger: stepsContainer,
-        start: 'top 76%',
-        end: 'bottom 42%',
+        start: "top 76%",
+        end: "bottom 42%",
         scrub: 0.45,
         onUpdate: (self) => updateProgress(self.progress),
       });
@@ -140,11 +151,14 @@ export function ServicesProcessTimeline() {
       aria-label="How a project usually runs"
       className="relative bg-[#0E0E0D] text-[#F2F0EC] py-24 md:py-36 px-6 md:px-12 border-b border-white/10"
     >
-      <div className="max-w-[1440px] mx-auto space-y-16 md:space-y-24">
+      <div className="max-w-360 mx-auto space-y-16 md:space-y-24">
         {/* Clean Editorial Header */}
         <div className="space-y-5 max-w-3xl">
           <p className="inline-flex items-center gap-2 font-mono-data text-[11px] uppercase tracking-[0.14em] text-[#FF4D4D]">
-            <span className="inline-block w-1.5 h-1.5 bg-[#FF0000]" aria-hidden="true" />
+            <span
+              className="inline-block w-1.5 h-1.5 bg-[#FF0000]"
+              aria-hidden="true"
+            />
             <span>Our process</span>
           </p>
           <h2 className="font-display font-medium tracking-[-0.04em] leading-[1.02] text-[clamp(2.4rem,5.4vw,4.6rem)] text-white text-balance">
@@ -156,7 +170,7 @@ export function ServicesProcessTimeline() {
         <div className="srv-process-list">
           {PROCESS_STEPS.map((step, idx) => {
             const isLast = idx === PROCESS_STEPS.length - 1;
-            const chars = step.title.split('');
+            const chars = step.title.split("");
 
             return (
               <div
@@ -181,7 +195,7 @@ export function ServicesProcessTimeline() {
                         className="inline-block will-change-[opacity]"
                         style={{ opacity: idx === 0 ? 1 : 0.24 }}
                       >
-                        {char === ' ' ? '\u00A0' : char}
+                        {char === " " ? "\u00A0" : char}
                       </span>
                     ))}
                   </h3>
@@ -194,7 +208,9 @@ export function ServicesProcessTimeline() {
                       numRefs.current[idx] = el;
                     }}
                     className="font-mono-data text-xs font-medium tracking-[0.08em] py-1.5 transition-colors duration-200 shrink-0"
-                    style={{ color: idx === 0 ? '#FF4D4D' : 'rgba(242,240,236,0.38)' }}
+                    style={{
+                      color: idx === 0 ? "#FF4D4D" : "rgba(242,240,236,0.38)",
+                    }}
                   >
                     {step.index}
                   </span>
@@ -202,21 +218,21 @@ export function ServicesProcessTimeline() {
                   {!isLast && (
                     <div
                       aria-hidden="true"
-                      className="hidden md:block relative w-[1.5px] flex-1 min-h-[108px] my-3 bg-white/12 overflow-hidden"
+                      className="hidden md:block relative w-[1.5px] flex-1 min-h-27 my-3 bg-white/12 overflow-hidden"
                     >
                       <div
                         ref={(el) => {
                           railFillRefs.current[idx] = el;
                         }}
                         className="absolute inset-0 bg-[#FF0000] origin-top"
-                        style={{ transform: 'scaleY(0)' }}
+                        style={{ transform: "scaleY(0)" }}
                       />
                     </div>
                   )}
                 </div>
 
                 {/* Right Column: Clear Plain-English Step Explanation */}
-                <div className="md:col-span-6 pb-12 md:pb-20 pt-0 md:pt-1 border-b border-white/[0.08] md:border-b-0 mb-8 md:mb-0">
+                <div className="md:col-span-6 pb-12 md:pb-20 pt-0 md:pt-1 border-b border-white/8 md:border-b-0 mb-8 md:mb-0">
                   <p
                     ref={(el) => {
                       copyRefs.current[idx] = el;

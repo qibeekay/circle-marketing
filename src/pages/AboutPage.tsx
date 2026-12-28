@@ -175,6 +175,8 @@ export function AboutPage() {
               wrapperClassName="w-full h-full"
               className="about-plate-img w-full h-full object-cover object-top will-change-transform"
               loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1560px) 94vw, 1520px"
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white">

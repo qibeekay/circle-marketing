@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
-import { BRAND_INFO, OFFICES, SERVICES } from '@/data/siteConfig';
-import { CircleLogo } from '@/components/ui/CircleLogo';
-import { CircleLink } from '@/context/RouterContext';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { FooterWireframeWordmark } from '@/components/visuals/FooterWireframeWordmark';
+import { useState } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import { BRAND_INFO, OFFICES, SERVICES } from "@/data/siteConfig";
+import { CircleLogo } from "@/components/ui/CircleLogo";
+import { CircleLink } from "@/context/RouterContext";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { FooterWireframeWordmark } from "@/components/visuals/FooterWireframeWordmark";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'error' | 'subscribed'>('idle');
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "error" | "subscribed">("idle");
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus('error');
+      setStatus("error");
       return;
     }
-    setStatus('subscribed');
-    setEmail('');
+    setStatus("subscribed");
+    setEmail("");
   };
 
   return (
@@ -29,13 +29,13 @@ export function SiteFooter() {
           <div className="space-y-5 max-w-md">
             <div className="flex items-center gap-3">
               <CircleLogo size={30} />
-              <span className="font-display text-lg font-semibold tracking-[-0.025em] text-white">
+              <span className="font-display text-lg font-semibold tracking-tight text-white">
                 {BRAND_INFO.tagline}
               </span>
             </div>
 
             <form onSubmit={handleSubscribe} noValidate className="space-y-2">
-              {status === 'subscribed' ? (
+              {status === "subscribed" ? (
                 <div className="flex items-center gap-2 text-sm text-white py-2.5">
                   <span className="w-5 h-5 rounded-full bg-[#FF0000] flex items-center justify-center shrink-0">
                     <Check size={12} />
@@ -51,10 +51,10 @@ export function SiteFooter() {
                     aria-label="Email address for studio updates"
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      if (status === 'error') setStatus('idle');
+                      if (status === "error") setStatus("idle");
                     }}
                     placeholder="name@company.com"
-                    className="flex-1 h-11 px-4 rounded-lg bg-white/[0.04] border border-white/20 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF0000] transition-colors"
+                    className="flex-1 h-11 px-4 rounded-lg bg-white/4 border border-white/20 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF0000] transition-colors"
                   />
                   <button
                     type="submit"
@@ -65,7 +65,7 @@ export function SiteFooter() {
                   </button>
                 </div>
               )}
-              {status === 'error' && (
+              {status === "error" && (
                 <p role="alert" className="text-xs text-[#FF4D4D]">
                   Enter a valid email address.
                 </p>
@@ -115,11 +115,11 @@ export function SiteFooter() {
             </p>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Home', to: '/' },
-                { label: 'Services', to: '/services' },
-                { label: 'Work', to: '/work' },
-                { label: 'About', to: '/about' },
-                { label: 'Contact', to: '/contact' },
+                { label: "Home", to: "/" },
+                { label: "Services", to: "/services" },
+                { label: "Work", to: "/work" },
+                { label: "About", to: "/about" },
+                { label: "Contact", to: "/contact" },
               ].map((link) => (
                 <li key={link.to}>
                   <CircleLink
@@ -164,8 +164,12 @@ export function SiteFooter() {
               </p>
               {OFFICES.map((office) => (
                 <div key={office.city} className="space-y-1">
-                  <p className="text-sm font-medium text-white">{office.city}, Nigeria</p>
-                  <p className="text-xs text-white/60 leading-relaxed">{office.address}</p>
+                  <p className="text-sm font-medium text-white">
+                    {office.city}, Nigeria
+                  </p>
+                  <p className="text-xs text-white/60 leading-relaxed">
+                    {office.address}
+                  </p>
                 </div>
               ))}
               <p className="font-mono-data text-[10px] text-white/45 pt-1">
@@ -174,7 +178,9 @@ export function SiteFooter() {
             </div>
 
             <div className="pt-6 space-y-1 font-mono-data text-[10px] uppercase tracking-[0.08em] text-white/40">
-              <p>© {year} {BRAND_INFO.legalName}</p>
+              <p>
+                © {year} {BRAND_INFO.legalName}
+              </p>
               <p>Now booking founding partners</p>
             </div>
           </div>

@@ -70,6 +70,8 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               wrapperClassName="w-full aspect-[4/3] rounded-sm"
               className="w-full h-full object-cover"
               loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 92vw, 40vw"
             />
           </div>
         </div>

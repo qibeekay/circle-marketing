@@ -588,6 +588,8 @@ export function HomePage() {
                     src={card.src}
                     alt={card.alt}
                     loading="eager"
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    sizes="(max-width: 640px) 78vw, (max-width: 1024px) 46vw, 28vw"
                     fallbackTitle={card.label}
                     wrapperClassName="w-full h-full"
                     className="w-full h-full object-cover group-hover:scale-105"
@@ -713,23 +715,29 @@ export function HomePage() {
           className="absolute inset-0 z-5 max-w-380 mx-auto px-6 md:px-12 grid grid-cols-3 gap-4 md:gap-8 items-center pointer-events-none"
         >
           <div className="dark-wipe-media aspect-3/4 rounded-md overflow-hidden opacity-0 -translate-y-8 shadow-2xl">
-            <img
+            <MotionImage
               src={MEDIA_ASSETS.brandCampaign}
               alt=""
+              sizes="30vw"
+              wrapperClassName="w-full h-full"
               className="w-full h-full object-cover opacity-55"
             />
           </div>
           <div className="dark-wipe-media aspect-4/5 rounded-md overflow-hidden opacity-0 translate-y-6 shadow-2xl">
-            <img
+            <MotionImage
               src={MEDIA_ASSETS.liveEvent}
               alt=""
+              sizes="30vw"
+              wrapperClassName="w-full h-full"
               className="w-full h-full object-cover opacity-65"
             />
           </div>
           <div className="dark-wipe-media aspect-3/4 rounded-md overflow-hidden opacity-0 -translate-y-4 shadow-2xl">
-            <img
+            <MotionImage
               src={MEDIA_ASSETS.podcastStudio}
               alt=""
+              sizes="30vw"
+              wrapperClassName="w-full h-full"
               className="w-full h-full object-cover opacity-55"
             />
           </div>
@@ -757,7 +765,7 @@ export function HomePage() {
           5. OBSIDIAN PLAYBOOK INDEX — Honest startup capability showcase
       ================================================================== */}
       <section className="relative bg-[#080808] text-[#F2F0EC] py-20 md:py-28 px-6 md:px-12">
-        {/* Desktop Cursor-Following Preview Card (pre-mounted images crossfade via opacity for zero load stutter) */}
+        {/* Desktop Cursor-Following Preview Card (uses responsive 320px AVIF/WebP thumbnails — 7–32 KB) */}
         <div
           ref={floatPreviewRef}
           aria-hidden="true"
@@ -766,15 +774,20 @@ export function HomePage() {
           }`}
         >
           {CAMPAIGN_PLAYBOOKS.map((pb, idx) => (
-            <img
+            <div
               key={pb.slug}
-              src={pb.coverImage}
-              alt=""
-              decoding="async"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute inset-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 hoveredWorkIdx === idx ? "opacity-100" : "opacity-0"
               }`}
-            />
+            >
+              <MotionImage
+                src={pb.coverImage}
+                alt=""
+                sizes="320px"
+                wrapperClassName="w-full h-full"
+                className="w-full h-full object-cover"
+              />
+            </div>
           ))}
         </div>
 
@@ -912,6 +925,7 @@ export function HomePage() {
                     <MotionImage
                       src={srv.image}
                       alt={srv.imageAlt}
+                      sizes="38vw"
                       fallbackTitle={srv.title}
                       wrapperClassName="w-full h-full"
                       className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${

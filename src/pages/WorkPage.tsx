@@ -247,6 +247,11 @@ export function WorkPage() {
                     <MotionImage
                       src={pb.coverImage}
                       alt={pb.coverAlt}
+                      sizes={
+                        isWide
+                          ? "(max-width: 1024px) 92vw, 66vw"
+                          : "(max-width: 1024px) 92vw, 58vw"
+                      }
                       fallbackTitle={pb.title}
                       wrapperClassName={`w-full rounded-sm ${
                         isWide ? "aspect-[16/10]" : "aspect-[4/3]"

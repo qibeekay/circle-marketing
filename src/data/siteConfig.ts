@@ -1,12 +1,39 @@
-import agencyTeamImg from '@/assets/images/agency-team.jpg';
-import brandCampaignImg from '@/assets/images/brand-campaign.jpg';
-import liveEventImg from '@/assets/images/live-event.jpg';
-import podcastStudioImg from '@/assets/images/podcast-studio.jpg';
-import socialCreativeImg from '@/assets/images/social-creative.jpg';
+import agencyTeamAvif from '@/assets/images/agency-team.avif';
+import agencyTeamJpg from '@/assets/images/agency-team.jpg';
+import agencyTeamSmAvif from '@/assets/images/agency-team-sm.avif';
+import agencyTeamSmWebp from '@/assets/images/agency-team-sm.webp';
+import agencyTeamWebp from '@/assets/images/agency-team.webp';
+
+import brandCampaignAvif from '@/assets/images/brand-campaign.avif';
+import brandCampaignJpg from '@/assets/images/brand-campaign.jpg';
+import brandCampaignSmAvif from '@/assets/images/brand-campaign-sm.avif';
+import brandCampaignSmWebp from '@/assets/images/brand-campaign-sm.webp';
+import brandCampaignWebp from '@/assets/images/brand-campaign.webp';
+
+import liveEventAvif from '@/assets/images/live-event.avif';
+import liveEventJpg from '@/assets/images/live-event.jpg';
+import liveEventSmAvif from '@/assets/images/live-event-sm.avif';
+import liveEventSmWebp from '@/assets/images/live-event-sm.webp';
+import liveEventWebp from '@/assets/images/live-event.webp';
+
+import podcastStudioAvif from '@/assets/images/podcast-studio.avif';
+import podcastStudioJpg from '@/assets/images/podcast-studio.jpg';
+import podcastStudioSmAvif from '@/assets/images/podcast-studio-sm.avif';
+import podcastStudioSmWebp from '@/assets/images/podcast-studio-sm.webp';
+import podcastStudioWebp from '@/assets/images/podcast-studio.webp';
+
+import socialCreativeAvif from '@/assets/images/social-creative.avif';
+import socialCreativeJpg from '@/assets/images/social-creative.jpg';
+import socialCreativeSmAvif from '@/assets/images/social-creative-sm.avif';
+import socialCreativeSmWebp from '@/assets/images/social-creative-sm.webp';
+import socialCreativeWebp from '@/assets/images/social-creative.webp';
+
+import { IMAGE_META } from '@/data/imagePlaceholders';
 import type {
   ActDefinition,
   CampaignPlaybook,
   OfficeLocation,
+  OptimizedImageSource,
   ServiceDefinition,
   StudioPrinciple,
   StudioRole,
@@ -15,7 +42,9 @@ import type {
 export type {
   ActDefinition,
   CampaignPlaybook,
+  ImageSource,
   OfficeLocation,
+  OptimizedImageSource,
   ServiceAct,
   ServiceDefinition,
   ServicePreviewType,
@@ -47,13 +76,70 @@ export const BRAND_INFO = {
   ],
 };
 
-export const MEDIA_ASSETS = {
-  brandCampaign: brandCampaignImg,
-  podcastStudio: podcastStudioImg,
-  liveEvent: liveEventImg,
-  socialCreative: socialCreativeImg,
-  agencyTeam: agencyTeamImg,
-} as const;
+function buildResponsiveAsset(
+  key: keyof typeof IMAGE_META,
+  jpg: string,
+  avifFull: string,
+  avifSm: string,
+  webpFull: string,
+  webpSm: string
+): OptimizedImageSource {
+  const m = IMAGE_META[key];
+  return {
+    src: jpg,
+    avifSrcSet: `${avifSm} ${m.smWidth}w, ${avifFull} ${m.width}w`,
+    webpSrcSet: `${webpSm} ${m.smWidth}w, ${webpFull} ${m.width}w`,
+    placeholder: m.placeholder,
+    width: m.width,
+    height: m.height,
+  };
+}
+
+export const MEDIA_ASSETS: Record<
+  'brandCampaign' | 'podcastStudio' | 'liveEvent' | 'socialCreative' | 'agencyTeam',
+  OptimizedImageSource
+> = {
+  brandCampaign: buildResponsiveAsset(
+    'brand-campaign',
+    brandCampaignJpg,
+    brandCampaignAvif,
+    brandCampaignSmAvif,
+    brandCampaignWebp,
+    brandCampaignSmWebp
+  ),
+  podcastStudio: buildResponsiveAsset(
+    'podcast-studio',
+    podcastStudioJpg,
+    podcastStudioAvif,
+    podcastStudioSmAvif,
+    podcastStudioWebp,
+    podcastStudioSmWebp
+  ),
+  liveEvent: buildResponsiveAsset(
+    'live-event',
+    liveEventJpg,
+    liveEventAvif,
+    liveEventSmAvif,
+    liveEventWebp,
+    liveEventSmWebp
+  ),
+  socialCreative: buildResponsiveAsset(
+    'social-creative',
+    socialCreativeJpg,
+    socialCreativeAvif,
+    socialCreativeSmAvif,
+    socialCreativeWebp,
+    socialCreativeSmWebp
+  ),
+  agencyTeam: buildResponsiveAsset(
+    'agency-team',
+    agencyTeamJpg,
+    agencyTeamAvif,
+    agencyTeamSmAvif,
+    agencyTeamWebp,
+    agencyTeamSmWebp
+  ),
+};
 
 export const SERVICES: ServiceDefinition[] = [
   {

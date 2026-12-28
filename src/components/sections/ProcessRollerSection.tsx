@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,44 +18,44 @@ interface SlabStep {
 
 const SLABS: SlabStep[] = [
   {
-    index: '01',
-    stepTag: 'Step 01',
-    title: 'Listen',
+    index: "01",
+    stepTag: "Step 01",
+    title: "Listen",
     summary:
-      'We start by listening—understanding your goals, audience, and what success looks like before we begin.',
+      "We start by listening—understanding your goals, audience, and what success looks like before we begin.",
     x1: 0,
     x2: 274,
     y: 62,
     thickness: 38,
   },
   {
-    index: '02',
-    stepTag: 'Step 02',
-    title: 'Plan',
+    index: "02",
+    stepTag: "Step 02",
+    title: "Plan",
     summary:
-      'We turn ideas into clear direction—your message, visual style, channel mix, and rollout flow on one page.',
+      "We turn ideas into clear direction—your message, visual style, channel mix, and rollout flow on one page.",
     x1: 198,
     x2: 528,
     y: 120,
     thickness: 38,
   },
   {
-    index: '03',
-    stepTag: 'Step 03',
-    title: 'Create',
+    index: "03",
+    stepTag: "Step 03",
+    title: "Create",
     summary:
-      'From design and social content to film, audio, podcasts, and event invites—built with care under one roof.',
+      "From design and social content to film, audio, podcasts, and event invites—built with care under one roof.",
     x1: 400,
     x2: 912,
     y: 178,
     thickness: 38,
   },
   {
-    index: '04',
-    stepTag: 'Step 04',
-    title: 'Launch',
+    index: "04",
+    stepTag: "Step 04",
+    title: "Launch",
     summary:
-      'We go live, cover the room, engage real people, track results closely, and keep improving every step after.',
+      "We go live, cover the room, engage real people, track results closely, and keep improving every step after.",
     x1: 752,
     x2: 1100,
     y: 236,
@@ -63,7 +63,19 @@ const SLABS: SlabStep[] = [
   },
 ];
 
-const GRID_COLUMNS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'];
+const GRID_COLUMNS = [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+];
 const WORLD_W = 1100;
 const WORLD_H = 304;
 const BALL_R = 14.5;
@@ -107,11 +119,13 @@ function simulateFlowPhysics(): SimFrame[] {
   let activeSlab = 0;
   let grounded = false;
   const slabPress: [number, number, number, number] = [0, 0, 0, 0];
-  let liveImpacts: { x: number; y: number; age: number; strength: number }[] = [];
+  let liveImpacts: { x: number; y: number; age: number; strength: number }[] =
+    [];
 
   for (let f = 0; f < totalFrames; f++) {
     const endStop = SLABS[3].x2 - BALL_R - 18;
-    const targetVx = x > endStop - 85 ? Math.max(0, (endStop - x) * 2.4) : baseSpeed;
+    const targetVx =
+      x > endStop - 85 ? Math.max(0, (endStop - x) * 2.4) : baseSpeed;
     vx += (targetVx - vx) * (grounded ? 0.085 : 0.025);
 
     const prevY = y;
@@ -225,30 +239,42 @@ export function ProcessRollerSection() {
       if (ballRef.current) {
         const deg = (frame.angle * 180) / Math.PI;
         ballRef.current.setAttribute(
-          'transform',
+          "transform",
           `translate(${frame.x.toFixed(2)} ${frame.y.toFixed(2)}) scale(${frame.scaleX.toFixed(
-            3
-          )} ${frame.scaleY.toFixed(3)}) rotate(${deg.toFixed(1)})`
+            3,
+          )} ${frame.scaleY.toFixed(3)}) rotate(${deg.toFixed(1)})`,
         );
       }
 
       if (shadowRef.current) {
-        shadowRef.current.setAttribute('cx', frame.shadowX.toFixed(1));
-        shadowRef.current.setAttribute('cy', frame.shadowY.toFixed(1));
-        shadowRef.current.setAttribute('rx', (BALL_R * 1.15 * frame.shadowScale).toFixed(1));
-        shadowRef.current.setAttribute('ry', (4 * frame.shadowScale).toFixed(1));
-        shadowRef.current.setAttribute('opacity', frame.shadowAlpha.toFixed(3));
+        shadowRef.current.setAttribute("cx", frame.shadowX.toFixed(1));
+        shadowRef.current.setAttribute("cy", frame.shadowY.toFixed(1));
+        shadowRef.current.setAttribute(
+          "rx",
+          (BALL_R * 1.15 * frame.shadowScale).toFixed(1),
+        );
+        shadowRef.current.setAttribute(
+          "ry",
+          (4 * frame.shadowScale).toFixed(1),
+        );
+        shadowRef.current.setAttribute("opacity", frame.shadowAlpha.toFixed(3));
       }
 
       SLABS.forEach((s, i) => {
         const sg = slabRefs.current[i];
         if (sg) {
-          sg.setAttribute('transform', `translate(0 ${frame.slabPress[i].toFixed(2)})`);
+          sg.setAttribute(
+            "transform",
+            `translate(0 ${frame.slabPress[i].toFixed(2)})`,
+          );
         }
         const fr = fillRefs.current[i];
         if (fr) {
           const fillW = Math.max(0, Math.min(s.x2 - s.x1, frame.x - s.x1));
-          fr.setAttribute('width', i < frame.activeSlab ? String(s.x2 - s.x1) : fillW.toFixed(1));
+          fr.setAttribute(
+            "width",
+            i < frame.activeSlab ? String(s.x2 - s.x1) : fillW.toFixed(1),
+          );
         }
       });
 
@@ -258,16 +284,22 @@ export function ProcessRollerSection() {
         if (!el) continue;
         const im = frame.impacts[r];
         if (!im) {
-          el.setAttribute('opacity', '0');
+          el.setAttribute("opacity", "0");
           continue;
         }
         const norm = im.age / 0.52;
-        el.setAttribute('cx', im.x.toFixed(1));
-        el.setAttribute('cy', (im.y + 1).toFixed(1));
-        el.setAttribute('rx', (10 + norm * 48 * (0.6 + im.strength)).toFixed(1));
-        el.setAttribute('ry', (2.2 + norm * 8 * (0.6 + im.strength)).toFixed(1));
-        el.setAttribute('stroke-width', (2.1 * (1 - norm)).toFixed(2));
-        el.setAttribute('opacity', ((1 - norm) * 0.85).toFixed(3));
+        el.setAttribute("cx", im.x.toFixed(1));
+        el.setAttribute("cy", (im.y + 1).toFixed(1));
+        el.setAttribute(
+          "rx",
+          (10 + norm * 48 * (0.6 + im.strength)).toFixed(1),
+        );
+        el.setAttribute(
+          "ry",
+          (2.2 + norm * 8 * (0.6 + im.strength)).toFixed(1),
+        );
+        el.setAttribute("stroke-width", (2.1 * (1 - norm)).toFixed(2));
+        el.setAttribute("opacity", ((1 - norm) * 0.85).toFixed(3));
       }
 
       if (frame.activeSlab !== activePhaseRef.current) {
@@ -276,7 +308,9 @@ export function ProcessRollerSection() {
       }
     };
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) {
       applyFrame(Math.floor(simFrames.length * 0.92));
       return;
@@ -287,8 +321,8 @@ export function ProcessRollerSection() {
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: section,
-        start: 'top top',
-        end: '+=185%',
+        start: "top top",
+        end: "+=185%",
         pin: true,
         scrub: 0.45,
         anticipatePin: 1,
@@ -313,16 +347,17 @@ export function ProcessRollerSection() {
     <section
       ref={sectionRef}
       aria-label="The Flow"
-      className="relative h-auto lg:h-[100svh] bg-canvas text-primary pt-20 md:pt-24 pb-12 lg:pb-8 px-6 md:px-12 border-b border-hairline flex flex-col justify-between lg:justify-center overflow-hidden"
+      className="relative h-auto lg:h-svh bg-canvas text-primary pt-20 md:pt-24 pb-12 lg:pb-8 px-6 md:px-12 border-b border-hairline flex flex-col justify-between lg:justify-center overflow-hidden"
     >
       <div className="max-w-[1560px] w-full mx-auto flex flex-col justify-between gap-6 lg:gap-7">
         {/* Clean Editorial Header (Compact so slabs + bottom descriptions fit together) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-          <h2 className="font-display font-black tracking-[-0.05em] leading-[0.88] text-[clamp(2.4rem,4.9vw,4.6rem)] text-primary">
+          <h2 className="font-display font-black tracking-tighter leading-[0.88] text-[clamp(2.4rem,4.9vw,4.6rem)] text-primary">
             The Flow<span className="text-[#FF0000]">.</span>
           </h2>
           <p className="text-xs sm:text-sm text-secondary leading-relaxed max-w-sm md:text-right">
-            Scroll to drop the ball—clear steps from our first conversation to launch day and beyond.
+            Scroll to drop the ball—clear steps from our first conversation to
+            launch day and beyond.
           </p>
         </div>
 
@@ -373,7 +408,7 @@ export function ProcessRollerSection() {
                     height={s.thickness}
                     rx={2}
                     className="fill-[#111110] dark:fill-[#1f1f1d]"
-                    stroke={isActive ? '#FF0000' : 'transparent'}
+                    stroke={isActive ? "#FF0000" : "transparent"}
                     strokeWidth={1.5}
                   />
 
@@ -483,8 +518,8 @@ export function ProcessRollerSection() {
                 onClick={() => setActivePhase(i)}
                 className={`text-left space-y-1.5 pt-3 border-t-2 transition-all duration-300 ${
                   isActive
-                    ? 'border-[#FF0000] opacity-100'
-                    : 'border-hairline opacity-70 hover:opacity-100'
+                    ? "border-[#FF0000] opacity-100"
+                    : "border-hairline opacity-70 hover:opacity-100"
                 }`}
               >
                 <span className="block font-mono-data text-[10px] text-brand-red-safe">

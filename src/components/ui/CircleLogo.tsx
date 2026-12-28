@@ -6,20 +6,29 @@ interface CircleLogoProps {
 }
 
 /**
- * Renders the official Circle brand logo (/circle_logo.png) preserving its natural
- * 383:327 crescent-and-circle proportions with zero distortion.
+ * Renders the official Circle brand logo using lossless WebP (4.9 KB) with
+ * optimized PNG fallback, preserving its exact 383:327 proportions.
  */
 export function CircleLogo({ size = 32, className = '' }: CircleLogoProps) {
   if (BRAND_LOGO_URL) {
+    const webpUrl = BRAND_LOGO_URL.endsWith('.png')
+      ? BRAND_LOGO_URL.replace(/\.png$/, '.webp')
+      : null;
+
     return (
-      <img
-        src={BRAND_LOGO_URL}
-        alt="Circle logo"
-        height={size}
-        decoding="async"
-        style={{ height: size, width: 'auto' }}
-        className={`object-contain shrink-0 select-none block ${className}`}
-      />
+      <picture className="shrink-0 select-none inline-block">
+        {webpUrl && <source type="image/webp" srcSet={webpUrl} />}
+        <img
+          src={BRAND_LOGO_URL}
+          alt="Circle logo"
+          width={Math.round((size * 383) / 327)}
+          height={size}
+          decoding="async"
+          fetchPriority="high"
+          style={{ height: size, width: 'auto' }}
+          className={`object-contain shrink-0 select-none block ${className}`}
+        />
+      </picture>
     );
   }
 

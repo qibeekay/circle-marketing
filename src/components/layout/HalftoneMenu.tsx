@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { X, ArrowUpRight, Sun, Moon } from 'lucide-react';
-import { BRAND_INFO, SERVICES } from '@/data/siteConfig';
-import { CircleLink } from '@/context/RouterContext';
-import { useTheme } from '@/context/ThemeContext';
-import { CircleLogo } from '@/components/ui/CircleLogo';
-import { drawHalftoneWave } from '@/utils/halftoneWave';
-import { setScrollLock } from '@/utils/smoothScroll';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { BRAND_INFO, SERVICES } from "@/data/siteConfig";
+import { CircleLink } from "@/context/RouterContext";
+import { useTheme } from "@/context/ThemeContext";
+import { CircleLogo } from "@/components/ui/CircleLogo";
+import { drawHalftoneWave } from "@/utils/halftoneWave";
+import { setScrollLock } from "@/utils/smoothScroll";
 
 interface HalftoneMenuProps {
   open: boolean;
@@ -15,18 +15,22 @@ interface HalftoneMenuProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'Services', to: '/services' },
-  { label: 'Work', to: '/work' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 /**
  * Full-screen menu overlay with a procedural halftone dot-wave reveal canvas
  * inspired by optical print screen transitions.
  */
-export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) {
+export function HalftoneMenu({
+  open,
+  onClose,
+  currentPath,
+}: HalftoneMenuProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -34,16 +38,17 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) onClose();
+      if (e.key === "Escape" && open) onClose();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
   useEffect(() => {
-    if (!containerRef.current || !canvasRef.current || !contentRef.current) return;
+    if (!containerRef.current || !canvasRef.current || !contentRef.current)
+      return;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const progress = { value: open ? 0 : 1 };
@@ -62,20 +67,25 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
     const drawHalftone = (p: number) => {
       drawHalftoneWave(ctx, w, h, p, {
-        bgColor: '#0D0D0D',
-        accentColor: '#FF0000',
-        rimColor: '#F5F4F2',
+        bgColor: "#0D0D0D",
+        accentColor: "#FF0000",
+        rimColor: "#F5F4F2",
         revealOut: false,
       });
     };
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     gsap.killTweensOf([progress, contentRef.current]);
 
     if (open) {
-      setScrollLock('halftone-menu', true);
-      gsap.set(containerRef.current, { display: 'block', pointerEvents: 'all' });
+      setScrollLock("halftone-menu", true);
+      gsap.set(containerRef.current, {
+        display: "block",
+        pointerEvents: "all",
+      });
       if (prefersReduced) {
         drawHalftone(1);
         gsap.set(contentRef.current, { opacity: 1, y: 0 });
@@ -84,7 +94,7 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
         gsap.to(progress, {
           value: 1,
           duration: 0.64,
-          ease: 'power3.inOut',
+          ease: "power3.inOut",
           onUpdate: () => drawHalftone(progress.value),
         });
         gsap.to(contentRef.current, {
@@ -92,39 +102,45 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
           y: 0,
           duration: 0.42,
           delay: 0.28,
-          ease: 'power3.out',
+          ease: "power3.out",
         });
       }
     } else {
-      setScrollLock('halftone-menu', false);
+      setScrollLock("halftone-menu", false);
       if (prefersReduced) {
-        gsap.set(containerRef.current, { display: 'none', pointerEvents: 'none' });
+        gsap.set(containerRef.current, {
+          display: "none",
+          pointerEvents: "none",
+        });
       } else {
         gsap.to(contentRef.current, {
           opacity: 0,
           y: -12,
           duration: 0.18,
-          ease: 'power2.in',
+          ease: "power2.in",
         });
         gsap.to(progress, {
           value: 0,
           duration: 0.46,
           delay: 0.06,
-          ease: 'power3.inOut',
+          ease: "power3.inOut",
           onUpdate: () => drawHalftone(progress.value),
           onComplete: () => {
             if (containerRef.current) {
-              gsap.set(containerRef.current, { display: 'none', pointerEvents: 'none' });
+              gsap.set(containerRef.current, {
+                display: "none",
+                pointerEvents: "none",
+              });
             }
           },
         });
       }
     }
 
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
     return () => {
-      window.removeEventListener('resize', resize);
-      setScrollLock('halftone-menu', false);
+      window.removeEventListener("resize", resize);
+      setScrollLock("halftone-menu", false);
     };
   }, [open]);
 
@@ -134,10 +150,14 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation menu"
-      style={{ display: 'none' }}
-      className="fixed inset-0 z-[100] pointer-events-none"
+      style={{ display: "none" }}
+      className="fixed inset-0 z-100 pointer-events-none"
     >
-      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full"
+      />
 
       <div
         ref={contentRef}
@@ -159,10 +179,10 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
               className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
             >
-              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button
               type="button"
@@ -178,11 +198,14 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
         {/* Overlay Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 my-10 items-end">
-          <nav className="lg:col-span-7 flex flex-col gap-1" aria-label="Full screen navigation">
+          <nav
+            className="lg:col-span-7 flex flex-col gap-1"
+            aria-label="Full screen navigation"
+          >
             {NAV_ITEMS.map((item, idx) => {
               const active =
-                item.to === '/'
-                  ? currentPath === '/'
+                item.to === "/"
+                  ? currentPath === "/"
                   : currentPath.startsWith(item.to);
               return (
                 <CircleLink
@@ -197,7 +220,7 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
                   </span>
                   <span
                     className={`font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.98] transition-transform duration-300 group-hover:translate-x-3 ${
-                      active ? 'text-[#FF0000]' : 'text-white'
+                      active ? "text-[#FF0000]" : "text-white"
                     }`}
                   >
                     {item.label}
@@ -213,7 +236,9 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
 
           <div className="lg:col-span-5 lg:pl-8 space-y-8">
             <div>
-              <p className="text-xs font-mono-data text-white/50 mb-4">Seven disciplines</p>
+              <p className="text-xs font-mono-data text-white/50 mb-4">
+                Seven disciplines
+              </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
                 {SERVICES.map((srv) => (
                   <li key={srv.slug}>
@@ -239,14 +264,18 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
                 <p className="text-white font-medium">{BRAND_INFO.email}</p>
                 <p className="mt-1">{BRAND_INFO.studioLocation}</p>
               </div>
-              <p className="font-mono-data text-xs text-white/45">{BRAND_INFO.hours}</p>
+              <p className="font-mono-data text-xs text-white/45">
+                {BRAND_INFO.hours}
+              </p>
             </div>
           </div>
         </div>
 
         {/* Footer row */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/45">
-          <span>{BRAND_INFO.legalName} — {BRAND_INFO.tagline}</span>
+          <span>
+            {BRAND_INFO.legalName} — {BRAND_INFO.tagline}
+          </span>
           <span>Press Esc to close</span>
         </div>
       </div>

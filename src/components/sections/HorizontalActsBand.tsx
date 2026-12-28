@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight } from 'lucide-react';
-import { ACTS, BRAND_INFO } from '@/data/siteConfig';
-import { CircleLink } from '@/context/RouterContext';
-import { ActWireframeNumeral } from '@/components/visuals/ActWireframeNumeral';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight } from "lucide-react";
+import { ACTS, BRAND_INFO } from "@/data/siteConfig";
+import { CircleLink } from "@/context/RouterContext";
+import { ActWireframeNumeral } from "@/components/visuals/ActWireframeNumeral";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,19 +24,21 @@ export function HorizontalActsBand() {
     const track = trackRef.current;
     if (!section || !track) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add('(min-width: 768px)', () => {
+      mm.add("(min-width: 768px)", () => {
         const panelCount = ACTS.length;
         const getScrollWidth = () => track.scrollWidth - window.innerWidth;
 
         const tween = gsap.to(track, {
           x: () => -getScrollWidth(),
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: section,
             pin: true,
@@ -44,7 +46,8 @@ export function HorizontalActsBand() {
             anticipatePin: 1,
             fastScrollEnd: true,
             invalidateOnRefresh: true,
-            end: () => `+=${Math.max(window.innerWidth * (panelCount - 0.7), 1800)}`,
+            end: () =>
+              `+=${Math.max(window.innerWidth * (panelCount - 0.7), 1800)}`,
             onUpdate: (self) => {
               if (progressFillRef.current) {
                 progressFillRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
@@ -58,21 +61,21 @@ export function HorizontalActsBand() {
         });
 
         // Gentle contained parallax depth on the right-hand numeral (clipped inside each slide)
-        gsap.utils.toArray<HTMLElement>('.act-outline-num').forEach((el) => {
+        gsap.utils.toArray<HTMLElement>(".act-outline-num").forEach((el) => {
           gsap.fromTo(
             el,
             { x: 28 },
             {
               x: -24,
-              ease: 'none',
+              ease: "none",
               scrollTrigger: {
-                trigger: el.closest('.act-slide') as HTMLElement,
+                trigger: el.closest(".act-slide") as HTMLElement,
                 containerAnimation: tween,
-                start: 'left right',
-                end: 'right left',
+                start: "left right",
+                end: "right left",
                 scrub: true,
               },
-            }
+            },
           );
         });
       });
@@ -85,10 +88,10 @@ export function HorizontalActsBand() {
     <section
       ref={sectionRef}
       aria-label="How CircleHq builds a brand in three acts"
-      className="relative bg-[#0D0D0C] text-[#F2F0EC] overflow-hidden border-y border-white/10 md:h-[100svh]"
+      className="relative bg-[#0D0D0C] text-[#F2F0EC] overflow-hidden border-y border-white/10 md:h-svh"
     >
       {/* Persistent Top Chrome Bar safely cleared beneath the floating site header */}
-      <div className="relative md:absolute top-0 left-0 right-0 z-20 max-w-[1380px] w-full mx-auto px-6 md:px-12 pt-10 md:pt-24 pb-6 md:pb-0 flex items-center justify-between gap-6">
+      <div className="relative md:absolute top-0 left-0 right-0 z-20 max-w-345 w-full mx-auto px-6 md:px-12 pt-10 md:pt-24 pb-6 md:pb-0 flex items-center justify-between gap-6">
         <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/55 whitespace-nowrap shrink-0">
           ( The {BRAND_INFO.shortName} Method )
         </span>
@@ -96,17 +99,17 @@ export function HorizontalActsBand() {
         {/* Thin Center Progress Line with Red Tracking Dot */}
         <div
           aria-hidden="true"
-          className="hidden md:flex relative w-44 lg:w-64 h-[1px] bg-white/15 items-center"
+          className="hidden md:flex relative w-44 lg:w-64 h-px bg-white/15 items-center"
         >
           <div
             ref={progressFillRef}
             className="absolute inset-0 bg-white/80 origin-left"
-            style={{ transform: 'scaleX(0)' }}
+            style={{ transform: "scaleX(0)" }}
           />
           <span
             ref={progressDotRef}
             className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#FF0000]"
-            style={{ left: '0%' }}
+            style={{ left: "0%" }}
           />
         </div>
 
@@ -127,12 +130,14 @@ export function HorizontalActsBand() {
         {ACTS.map((act, idx) => (
           <article
             key={act.index}
-            className={`act-slide relative w-full md:w-[100vw] md:h-full px-6 md:px-12 py-14 md:pt-32 md:pb-16 flex items-center justify-center overflow-hidden shrink-0 ${
-              idx > 0 ? 'border-t border-white/[0.08] md:border-t-0 md:border-l md:border-white/[0.07]' : ''
+            className={`act-slide relative w-full md:w-screen md:h-full px-6 md:px-12 py-14 md:pt-32 md:pb-16 flex items-center justify-center overflow-hidden shrink-0 ${
+              idx > 0
+                ? "border-t border-white/8 md:border-t-0 md:border-l md:border-white/[0.07]"
+                : ""
             }`}
           >
             {/* Contained staggered canvas: preserves top-right count + bottom-left copy, comfortably wide */}
-            <div className="relative w-full max-w-[1360px] mx-auto flex flex-col justify-between gap-6 md:gap-4">
+            <div className="relative w-full max-w-340 mx-auto flex flex-col justify-between gap-6 md:gap-4">
               {/* Upper-Right Giant Wide Background-Blended 3D Woven Mesh Numeral ("01" / "02" / "03") */}
               <div
                 aria-hidden="true"
@@ -140,7 +145,7 @@ export function HorizontalActsBand() {
               >
                 <ActWireframeNumeral
                   value={act.index}
-                  className="w-[270px] h-[165px] sm:w-[390px] sm:h-[235px] lg:w-[540px] lg:h-[310px]"
+                  className="w-67.5 h-41.25 sm:w-97.5 sm:h-58.75 lg:w-135 lg:h-77.5"
                 />
               </div>
 
@@ -150,8 +155,8 @@ export function HorizontalActsBand() {
                   ( {act.act} )
                 </p>
 
-                <h2 className="font-display font-bold uppercase tracking-[-0.05em] leading-[0.88] text-[clamp(3.2rem,8vw,7rem)] text-[#F2F0EC]">
-                  {act.title.replace('.', '')}
+                <h2 className="font-display font-bold uppercase tracking-tighter leading-[0.88] text-[clamp(3.2rem,8vw,7rem)] text-[#F2F0EC]">
+                  {act.title.replace(".", "")}
                   <span className="text-[#FF0000]">.</span>
                 </h2>
 
@@ -166,7 +171,7 @@ export function HorizontalActsBand() {
                       to={`/services/${slug}`}
                       className="font-mono-data text-[11px] uppercase tracking-[0.08em] text-white/75 border-b border-white/25 pb-0.5 hover:text-[#FF4D4D] hover:border-[#FF4D4D] transition-colors"
                     >
-                      {slug.replace(/-/g, ' ')}
+                      {slug.replace(/-/g, " ")}
                     </CircleLink>
                   ))}
                 </div>
