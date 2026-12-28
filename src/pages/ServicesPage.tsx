@@ -204,7 +204,7 @@ export function ServicesPage() {
               </div>
 
               <div className="lg:col-span-4 space-y-1.5">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-[1.05]">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.05]">
                   <CircleLink
                     to={`/services/${srv.slug}`}
                     className="group-hover:text-brand-red-safe transition-colors"

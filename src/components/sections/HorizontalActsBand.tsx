@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { ACTS, BRAND_INFO } from '@/data/siteConfig';
 import { CircleLink } from '@/context/RouterContext';
+import { ActWireframeNumeral } from '@/components/visuals/ActWireframeNumeral';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -132,14 +133,15 @@ export function HorizontalActsBand() {
           >
             {/* Contained staggered canvas: preserves top-right count + bottom-left copy, comfortably wide */}
             <div className="relative w-full max-w-[1360px] mx-auto flex flex-col justify-between gap-6 md:gap-4">
-              {/* Upper-Right Giant Editorial Numeral (crisp solid gradient display glyph — zero jagged WebkitTextStroke artifacts) */}
+              {/* Upper-Right Giant Wide Background-Blended 3D Woven Mesh Numeral ("01" / "02" / "03") */}
               <div
                 aria-hidden="true"
-                className="act-outline-num self-end pointer-events-none select-none will-change-transform md:-mb-10 lg:-mb-14"
+                className="act-outline-num self-end select-none will-change-transform md:-mb-14 lg:-mb-20"
               >
-                <span className="block font-display font-extrabold leading-[0.8] tracking-[-0.065em] tabular-nums text-[clamp(6.8rem,21vw,19.5rem)] bg-gradient-to-b from-[#F2F0EC]/32 via-[#F2F0EC]/18 to-[#F2F0EC]/[0.04] bg-clip-text text-transparent">
-                  {act.index}
-                </span>
+                <ActWireframeNumeral
+                  value={act.index}
+                  className="w-[270px] h-[165px] sm:w-[390px] sm:h-[235px] lg:w-[540px] lg:h-[310px]"
+                />
               </div>
 
               {/* Lower-Left Monumental Act Copy */}

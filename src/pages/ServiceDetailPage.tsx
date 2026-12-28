@@ -77,7 +77,7 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
       {/* Deliverables + Interactive Widget */}
       <section className="bg-surface border-y border-hairline py-16 md:py-24">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-360 mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono-data text-xs text-brand-red-safe">
               What is included
@@ -110,7 +110,7 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
       </section>
 
       {/* 4-Step Process */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-24">
+      <section className="max-w-360 mx-auto px-6 md:px-12 py-16 md:py-24">
         <p className="font-mono-data text-xs text-brand-red-safe mb-4">
           How we run it
         </p>
@@ -141,7 +141,7 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
       {/* Related Campaign Playbooks */}
       {relatedPlaybooks.length > 0 && (
         <section className="bg-elevated border-t border-hairline py-16 md:py-24">
-          <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+          <div className="max-w-360 mx-auto px-6 md:px-12">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
               <div>
                 <p className="font-mono-data text-xs text-brand-red-safe mb-2">
@@ -196,7 +196,7 @@ export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
       {/* Prev / Next Service Navigation */}
       <section className="border-t border-hairline bg-canvas">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+        <div className="max-w-360 mx-auto grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
           <CircleLink
             to={`/services/${prevService.slug}`}
             className="p-8 md:p-12 hover:bg-surface transition-colors group"

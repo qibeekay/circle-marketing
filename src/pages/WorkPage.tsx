@@ -267,7 +267,7 @@ export function WorkPage() {
                     <p className="font-mono-data text-xs text-muted">
                       {pb.index} · {pb.category} · {pb.timeline}
                     </p>
-                    <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-[1] group-hover:text-brand-red-safe transition-colors">
+                    <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-none group-hover:text-brand-red-safe transition-colors">
                       {pb.title}
                     </h2>
                     <p className="text-sm sm:text-base text-secondary leading-relaxed">
@@ -299,7 +299,7 @@ export function WorkPage() {
                 <span className="md:col-span-1 font-mono-data text-xs text-brand-red-safe">
                   {pb.index}
                 </span>
-                <span className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] group-hover:text-brand-red-safe group-hover:translate-x-1.5 transition-all">
+                <span className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-brand-red-safe group-hover:translate-x-1.5 transition-all">
                   {pb.title}
                 </span>
                 <span className="md:col-span-2 text-sm text-secondary">

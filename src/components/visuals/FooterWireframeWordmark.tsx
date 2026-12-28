@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { startObservedCanvasLoop } from '@/utils/canvasLoop';
+import { useEffect, useRef } from "react";
+import { startObservedCanvasLoop } from "@/utils/canvasLoop";
 
 interface Point3D {
   x: number;
@@ -25,8 +25,20 @@ function hash(n: number): number {
  * (negative Y = UP). Stretched generously horizontally so the woven wordmark
  * carries monumental display weight and width across the footer.
  */
-function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; xOffset: number }[] {
-  const arc = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, steps: number): [number, number][] => {
+function getLetterSkeletons(): {
+  paths: [number, number][][];
+  accent: boolean;
+  xOffset: number;
+}[] {
+  const arc = (
+    cx: number,
+    cy: number,
+    rx: number,
+    ry: number,
+    a0: number,
+    a1: number,
+    steps: number,
+  ): [number, number][] => {
     const out: [number, number][] = [];
     for (let i = 0; i <= steps; i++) {
       const a = a0 + (a1 - a0) * (i / steps);
@@ -48,9 +60,18 @@ function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; x
       xOffset: 1.56,
       accent: false,
       paths: [
-        [[0.08, -0.88], [0.84, -0.88]],
-        [[0.46, -0.88], [0.46, 0.88]],
-        [[0.08, 0.88], [0.84, 0.88]],
+        [
+          [0.08, -0.88],
+          [0.84, -0.88],
+        ],
+        [
+          [0.46, -0.88],
+          [0.46, 0.88],
+        ],
+        [
+          [0.08, 0.88],
+          [0.84, 0.88],
+        ],
       ],
     },
     // R
@@ -58,10 +79,20 @@ function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; x
       xOffset: 2.74,
       accent: false,
       paths: [
-        [[0.16, 0.88], [0.16, -0.88], [0.76, -0.88]],
+        [
+          [0.16, 0.88],
+          [0.16, -0.88],
+          [0.76, -0.88],
+        ],
         arc(0.76, -0.44, 0.46, 0.44, -Math.PI / 2, Math.PI / 2, 18),
-        [[0.76, 0], [0.16, 0]],
-        [[0.68, 0], [1.22, 0.88]],
+        [
+          [0.76, 0],
+          [0.16, 0],
+        ],
+        [
+          [0.68, 0],
+          [1.22, 0.88],
+        ],
       ],
     },
     // C
@@ -74,15 +105,29 @@ function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; x
     {
       xOffset: 5.88,
       accent: false,
-      paths: [[[0.18, -0.88], [0.18, 0.88], [1.14, 0.88]]],
+      paths: [
+        [
+          [0.18, -0.88],
+          [0.18, 0.88],
+          [1.14, 0.88],
+        ],
+      ],
     },
     // E
     {
       xOffset: 7.3,
       accent: false,
       paths: [
-        [[1.14, -0.88], [0.18, -0.88], [0.18, 0.88], [1.14, 0.88]],
-        [[0.18, 0], [0.98, 0]],
+        [
+          [1.14, -0.88],
+          [0.18, -0.88],
+          [0.18, 0.88],
+          [1.14, 0.88],
+        ],
+        [
+          [0.18, 0],
+          [0.98, 0],
+        ],
       ],
     },
     // H (crimson blended accent)
@@ -90,9 +135,18 @@ function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; x
       xOffset: 8.8,
       accent: true,
       paths: [
-        [[0.18, -0.88], [0.18, 0.88]],
-        [[1.16, -0.88], [1.16, 0.88]],
-        [[0.18, 0], [1.16, 0]],
+        [
+          [0.18, -0.88],
+          [0.18, 0.88],
+        ],
+        [
+          [1.16, -0.88],
+          [1.16, 0.88],
+        ],
+        [
+          [0.18, 0],
+          [1.16, 0],
+        ],
       ],
     },
     // Q (crimson blended accent)
@@ -101,7 +155,10 @@ function getLetterSkeletons(): { paths: [number, number][][]; accent: boolean; x
       accent: true,
       paths: [
         arc(0.72, 0, 0.58, 0.88, 0, Math.PI * 2, 34),
-        [[0.82, 0.34], [1.34, 1.0]],
+        [
+          [0.82, 0.34],
+          [1.34, 1.0],
+        ],
       ],
     },
     // Signature Period Disk
@@ -139,7 +196,10 @@ function buildWordmarkMesh(): MeshPath[] {
       const segLens: number[] = [];
       let totalLen = 0;
       for (let i = 0; i < poly.length - 1; i++) {
-        const len = Math.hypot(poly[i + 1][0] - poly[i][0], poly[i + 1][1] - poly[i][1]);
+        const len = Math.hypot(
+          poly[i + 1][0] - poly[i][0],
+          poly[i + 1][1] - poly[i][1],
+        );
         segLens.push(len);
         totalLen += len;
       }
@@ -170,7 +230,8 @@ function buildWordmarkMesh(): MeshPath[] {
       for (let rail = 0; rail < 6; rail++) {
         const a = (rail / 6) * Math.PI * 2 + 0.25;
         const pts: Point3D[] = spine.map((sp, k) => {
-          const j = (hash(baseSeed + pIdx * 111 + rail * 29 + k * 7) - 0.5) * 0.016;
+          const j =
+            (hash(baseSeed + pIdx * 111 + rail * 29 + k * 7) - 0.5) * 0.016;
           return {
             x: sp.x + sp.nx * (Math.cos(a) * tubeRadius + j),
             y: sp.y + sp.ny * (Math.cos(a) * tubeRadius + j),
@@ -249,10 +310,12 @@ export function FooterWireframeWordmark() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let width = 0;
     let height = 0;
     let time = 0;
@@ -286,7 +349,10 @@ export function FooterWireframeWordmark() {
       const scaleY = height / 2.28;
       const scale = Math.min(scaleX, scaleY);
       // Slight subtle horizontal expansion when height-limited so letters feel wide & monumental
-      const wideStretch = Math.min(1.16, Math.max(1, (width / (TOTAL_WIDTH + 0.55)) / scale));
+      const wideStretch = Math.min(
+        1.16,
+        Math.max(1, width / (TOTAL_WIDTH + 0.55) / scale),
+      );
 
       const rotY = Math.sin(t * 0.24) * 0.045 + ptr.x * 0.13;
       const rotX = 0.09 + Math.cos(t * 0.21) * 0.03 + ptr.y * 0.11;
@@ -298,8 +364,8 @@ export function FooterWireframeWordmark() {
       const cursorPx = (ptr.x * 0.5 + 0.5) * width;
       const cursorPy = (ptr.y * 0.5 + 0.5) * height;
 
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
 
       for (let i = 0; i < WORDMARK_MESH.length; i++) {
         const path = WORDMARK_MESH[i];
@@ -382,8 +448,8 @@ export function FooterWireframeWordmark() {
 
     let stopLoop = () => {};
     if (!prefersReduced) {
-      canvas.addEventListener('pointermove', handleMove, { passive: true });
-      canvas.addEventListener('pointerleave', handleLeave);
+      canvas.addEventListener("pointermove", handleMove, { passive: true });
+      canvas.addEventListener("pointerleave", handleLeave);
       stopLoop = startObservedCanvasLoop(canvas, (dtFactor) => {
         time += 0.012 * dtFactor;
         drawFrame(time);
@@ -393,8 +459,8 @@ export function FooterWireframeWordmark() {
     return () => {
       stopLoop();
       ro.disconnect();
-      canvas.removeEventListener('pointermove', handleMove);
-      canvas.removeEventListener('pointerleave', handleLeave);
+      canvas.removeEventListener("pointermove", handleMove);
+      canvas.removeEventListener("pointerleave", handleLeave);
     };
   }, []);
 
@@ -407,10 +473,12 @@ export function FooterWireframeWordmark() {
         ref={canvasRef}
         role="img"
         aria-label="CIRCLEHQ bold 3D woven continuous line mesh wordmark"
-        className="w-full h-[135px] sm:h-[195px] md:h-[260px] lg:h-[310px] block"
+        className="w-full h-33.75 sm:h-48.75 md:h-65 lg:h-77.5 block"
         style={{
-          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.96) 62%, rgba(0,0,0,0.16) 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.96) 62%, rgba(0,0,0,0.16) 100%)',
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.96) 62%, rgba(0,0,0,0.16) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.96) 62%, rgba(0,0,0,0.16) 100%)",
         }}
       />
     </div>

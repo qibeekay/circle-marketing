@@ -524,7 +524,7 @@ export function HomePage() {
         <section
           id="card-strip"
           ref={stripSectionRef}
-          className="horiz-strip-section relative z-[35] lg:h-[100svh] lg:flex lg:flex-col lg:justify-center bg-surface border-y border-hairline overflow-visible"
+          className="horiz-strip-section relative z-35 lg:h-svh lg:flex lg:flex-col lg:justify-center bg-surface border-y border-hairline overflow-visible"
         >
           <div className="strip-section-header max-w-[1600px] w-full mx-auto px-6 md:px-12 pt-14 md:pt-16 lg:pt-16 pb-6 lg:pb-6 flex flex-wrap items-end justify-between gap-6 shrink-0 motion-reduce:opacity-100">
             <div>
@@ -544,7 +544,7 @@ export function HomePage() {
               >
                 Back to top ↑
               </button>
-              <div className="hidden lg:block w-44 h-[2px] bg-hairline overflow-hidden">
+              <div className="hidden lg:block w-44 h-0.5 bg-hairline overflow-hidden">
                 <div className="horiz-strip-progress h-full w-full bg-[#FF0000] origin-left scale-x-0" />
               </div>
             </div>
@@ -581,9 +581,9 @@ export function HomePage() {
                     });
                   }
                 }}
-                className="horiz-strip-card group relative flex-shrink-0 w-[78vw] sm:w-[46vw] lg:w-[min(29vw,42vh)] xl:w-[min(26vw,44vh)] snap-start block"
+                className="horiz-strip-card group relative shrink-0 w-[78vw] sm:w-[46vw] lg:w-[min(29vw,42vh)] xl:w-[min(26vw,44vh)] snap-start block"
               >
-                <div className="morph-card-frame relative w-full aspect-[4/5] rounded-[4px] overflow-hidden bg-[#111110] shadow-2xl border border-white/15 will-change-transform origin-center">
+                <div className="morph-card-frame relative w-full aspect-4/5 rounded-sm overflow-hidden bg-[#111110] shadow-2xl border border-white/15 will-change-transform origin-center">
                   <MotionImage
                     src={card.src}
                     alt={card.alt}
@@ -690,7 +690,7 @@ export function HomePage() {
       {/* =================================================================
           4. SCROLL-DRIVEN DARK CIRCLE WIPE (Centered text paired with images)
       ================================================================== */}
-      <section className="red-wipe-wrap relative h-[100svh] w-full overflow-hidden bg-canvas">
+      <section className="red-wipe-wrap relative h-svh w-full overflow-hidden bg-canvas">
         {/* Initial light-canvas centered intro */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
           <p className="font-mono-data text-xs text-muted mb-3">
@@ -710,23 +710,23 @@ export function HomePage() {
         {/* Paired atmospheric image triptych floating inside dark stage */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[5] max-w-380 mx-auto px-6 md:px-12 grid grid-cols-3 gap-4 md:gap-8 items-center pointer-events-none"
+          className="absolute inset-0 z-5 max-w-380 mx-auto px-6 md:px-12 grid grid-cols-3 gap-4 md:gap-8 items-center pointer-events-none"
         >
-          <div className="dark-wipe-media aspect-[3/4] rounded-md overflow-hidden opacity-0 -translate-y-8 shadow-2xl">
+          <div className="dark-wipe-media aspect-3/4 rounded-md overflow-hidden opacity-0 -translate-y-8 shadow-2xl">
             <img
               src={MEDIA_ASSETS.brandCampaign}
               alt=""
               className="w-full h-full object-cover opacity-55"
             />
           </div>
-          <div className="dark-wipe-media aspect-[4/5] rounded-md overflow-hidden opacity-0 translate-y-6 shadow-2xl">
+          <div className="dark-wipe-media aspect-4/5 rounded-md overflow-hidden opacity-0 translate-y-6 shadow-2xl">
             <img
               src={MEDIA_ASSETS.liveEvent}
               alt=""
               className="w-full h-full object-cover opacity-65"
             />
           </div>
-          <div className="dark-wipe-media aspect-[3/4] rounded-md overflow-hidden opacity-0 -translate-y-4 shadow-2xl">
+          <div className="dark-wipe-media aspect-3/4 rounded-md overflow-hidden opacity-0 -translate-y-4 shadow-2xl">
             <img
               src={MEDIA_ASSETS.podcastStudio}
               alt=""
@@ -738,7 +738,7 @@ export function HomePage() {
         {/* Dark gradient readability scrim */}
         <div
           aria-hidden="true"
-          className="dark-wipe-media absolute inset-0 z-[6] bg-[#080808]/50 pointer-events-none opacity-0"
+          className="dark-wipe-media absolute inset-0 z-6 bg-[#080808]/50 pointer-events-none opacity-0"
         />
 
         {/* Dead-center bold typography paired over the dark image stage */}
@@ -761,7 +761,7 @@ export function HomePage() {
         <div
           ref={floatPreviewRef}
           aria-hidden="true"
-          className={`hidden lg:block fixed top-0 left-0 z-40 w-[320px] aspect-[4/5] overflow-hidden rounded-sm pointer-events-none shadow-2xl will-change-transform transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`hidden lg:block fixed top-0 left-0 z-40 w-[320px] aspect-4/5 overflow-hidden rounded-sm pointer-events-none shadow-2xl will-change-transform transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             hoveredPlaybook ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -816,7 +816,7 @@ export function HomePage() {
                   </span>
 
                   <div className="lg:col-span-6 space-y-1.5">
-                    <h3 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1] text-white group-hover:text-[#FF4D4D] group-hover:translate-x-2 transition-all duration-300">
+                    <h3 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-none text-white group-hover:text-[#FF4D4D] group-hover:translate-x-2 transition-all duration-300">
                       {pb.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-white/55">
@@ -898,7 +898,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-start">
             {/* Left Sticky Live Media Column (stacked crossfade avoids DOM remount flash during scroll) */}
             <div className="hidden lg:block lg:col-span-5 sticky top-28 space-y-5">
-              <div className="relative w-full aspect-[4/5] rounded-sm overflow-hidden bg-elevated">
+              <div className="relative w-full aspect-4/5 rounded-sm overflow-hidden bg-elevated">
                 {SERVICES.map((srv, idx) => (
                   <div
                     key={srv.slug}
@@ -1048,7 +1048,7 @@ export function HomePage() {
                   <span className="md:col-span-3 font-mono-data text-xs text-muted">
                     {note.category} · {note.date}
                   </span>
-                  <span className="md:col-span-8 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-primary group-hover:text-brand-red-safe group-hover:translate-x-1.5 transition-all">
+                  <span className="md:col-span-8 font-display text-2xl sm:text-3xl font-bold tracking-tight text-primary group-hover:text-brand-red-safe group-hover:translate-x-1.5 transition-all">
                     {note.title}
                   </span>
                   <span className="md:col-span-1 flex md:justify-end">
