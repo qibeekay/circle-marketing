@@ -60,22 +60,18 @@ export function SiteHeader({ menuOpen, onToggleMenu }: SiteHeaderProps) {
       }`}
     >
       <div className="max-w-[1600px] mx-auto px-5 md:px-10 lg:px-12 flex items-center justify-between gap-6">
-        {/* Left: Brand Lockup */}
+        {/* Left: Brand Lockup (Logo + Marketing, no pill border on scroll) */}
         <CircleLink
           to="/"
-          aria-label={`${BRAND_INFO.shortName} home`}
-          className={`flex items-center gap-2.5 whitespace-nowrap shrink-0 group transition-all duration-300 ${
-            scrolled
-              ? 'px-3.5 py-1.5 rounded-full bg-canvas/85 backdrop-blur-md border border-hairline'
-              : ''
-          }`}
+          aria-label={`${BRAND_INFO.shortName} Marketing home`}
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group transition-opacity duration-300"
         >
           <CircleLogo
-            size={26}
-            className="transition-transform duration-500 group-hover:rotate-180"
+            size={30}
+            className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
           <span className="font-display text-base md:text-lg font-extrabold tracking-[-0.03em] text-primary">
-            {BRAND_INFO.shortName}
+            Marketing
           </span>
         </CircleLink>
 

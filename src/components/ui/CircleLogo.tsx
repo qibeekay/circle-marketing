@@ -6,20 +6,19 @@ interface CircleLogoProps {
 }
 
 /**
- * Circle brand mark: a #FF0000 circle with a white lowercase "c" and a black dot.
- * If BRAND_LOGO_URL is configured in src/data/siteConfig.ts, renders the exact
- * uploaded image asset untouched without redrawing or distorting it.
+ * Renders the official Circle brand logo (/circle_logo.png) preserving its natural
+ * 383:327 crescent-and-circle proportions with zero distortion.
  */
-export function CircleLogo({ size = 34, className = '' }: CircleLogoProps) {
+export function CircleLogo({ size = 32, className = '' }: CircleLogoProps) {
   if (BRAND_LOGO_URL) {
     return (
       <img
         src={BRAND_LOGO_URL}
         alt="Circle logo"
-        width={size}
         height={size}
-        style={{ width: size, height: size }}
-        className={`object-contain shrink-0 select-none ${className}`}
+        decoding="async"
+        style={{ height: size, width: 'auto' }}
+        className={`object-contain shrink-0 select-none block ${className}`}
       />
     );
   }

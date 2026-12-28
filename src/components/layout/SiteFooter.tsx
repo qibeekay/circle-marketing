@@ -22,14 +22,13 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="bg-canvas px-3 sm:px-5 md:px-6 pb-3 sm:pb-5 md:pb-6 pt-8">
-      {/* Framed dark obsidian rounded panel (inspired by Parallel & Faizur) */}
-      <div className="max-w-[1560px] mx-auto rounded-2xl md:rounded-[28px] bg-[#0B0B0A] text-[#F2F0EC] px-6 sm:px-10 md:px-14 pt-12 md:pt-16 pb-8 md:pb-10 overflow-hidden border border-white/10">
+    <footer className="w-full bg-[#0B0B0A] text-[#F2F0EC] border-t border-white/10 overflow-hidden">
+      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-12 pt-14 md:pt-20 pb-8 md:pb-10">
         {/* TOP ROW: Tagline + Newsletter on left | Oversized Oval Contact Button on right */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 pb-12 md:pb-16 border-b border-white/12">
           <div className="space-y-5 max-w-md">
             <div className="flex items-center gap-3">
-              <CircleLogo size={28} />
+              <CircleLogo size={30} />
               <span className="font-display text-lg font-semibold tracking-[-0.025em] text-white">
                 {BRAND_INFO.tagline}
               </span>
@@ -181,7 +180,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* BOTTOM MONUMENTAL CONTINUOUS-LINE WORDMARK ("CIRCLEHQ.") */}
+        {/* BOTTOM MONUMENTAL CONTINUOUS-LINE WORDMARK ("CIRCLEHQ.") — full viewport bleed */}
+      </div>
+      <div className="w-full px-4 sm:px-8 md:px-12 pb-8 md:pb-10">
         <FooterWireframeWordmark />
       </div>
     </footer>

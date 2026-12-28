@@ -149,10 +149,10 @@ export function HalftoneMenu({ open, onClose, currentPath }: HalftoneMenuProps) 
           <CircleLink
             to="/"
             onClick={onClose}
-            className="flex items-center gap-3 text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-xl font-extrabold tracking-[-0.03em] text-white whitespace-nowrap shrink-0"
           >
             <CircleLogo size={32} />
-            <span>{BRAND_INFO.shortName}</span>
+            <span>Marketing</span>
           </CircleLink>
 
           <div className="flex items-center gap-3">

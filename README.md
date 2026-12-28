@@ -15,7 +15,8 @@ Marketing, brand strategy, production, podcast, paid media, and live event agenc
 ```text
 circle-marketing/
 ├── public/
-│   └── favicon.svg                 # Brand favicon
+│   ├── circle_logo.png             # Official Circle brand logo
+│   └── favicon.png                 # Official Circle favicon
 ├── src/
 │   ├── assets/
 │   │   └── images/                 # Bundled photography & campaign imagery

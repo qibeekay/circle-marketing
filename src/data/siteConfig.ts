@@ -26,11 +26,9 @@ export type {
 } from '@/types/site';
 
 /**
- * Swap in your exact logo file URL here (e.g. "/favicon.svg").
- * When null, CircleLogo renders a clean geometric mark:
- * a solid #FF0000 circle with a white lowercase "c" and a black dot.
+ * Official brand logo URL served from /public.
  */
-export const BRAND_LOGO_URL: string | null = null;
+export const BRAND_LOGO_URL: string | null = '/circle_logo.png';
 
 export const BRAND_INFO = {
   shortName: 'CircleHq',
