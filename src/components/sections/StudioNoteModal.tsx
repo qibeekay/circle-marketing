@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { X, ArrowRight } from 'lucide-react';
-import type { StudioNote } from '@/types/site';
-import { useRouter } from '@/context/RouterContext';
-import { setScrollLock } from '@/utils/smoothScroll';
+import { useEffect } from "react";
+import { X, ArrowRight } from "lucide-react";
+import type { StudioNote } from "@/types/site";
+import { useRouter } from "@/context/RouterContext";
+import { setScrollLock } from "@/utils/smoothScroll";
 
 interface StudioNoteModalProps {
   note: StudioNote | null;
@@ -14,14 +14,14 @@ export function StudioNoteModal({ note, onClose }: StudioNoteModalProps) {
 
   useEffect(() => {
     if (!note) return;
-    setScrollLock('studio-note-modal', true);
+    setScrollLock("studio-note-modal", true);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
     return () => {
-      setScrollLock('studio-note-modal', false);
-      window.removeEventListener('keydown', onKey);
+      setScrollLock("studio-note-modal", false);
+      window.removeEventListener("keydown", onKey);
     };
   }, [note, onClose]);
 
@@ -32,7 +32,7 @@ export function StudioNoteModal({ note, onClose }: StudioNoteModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label={note.title}
-      className="fixed inset-0 z-[130] flex items-center justify-end bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-130 flex items-center justify-end bg-black/60 backdrop-blur-xs"
       onClick={onClose}
     >
       <article
@@ -80,7 +80,7 @@ export function StudioNoteModal({ note, onClose }: StudioNoteModalProps) {
             type="button"
             onClick={() => {
               onClose();
-              navigate('/contact');
+              navigate("/contact");
             }}
             className="inline-flex items-center gap-2 px-5 h-10 rounded-full bg-[#FF0000] text-white text-xs font-medium hover:bg-[#cc0000] transition-colors"
           >

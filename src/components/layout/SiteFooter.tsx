@@ -73,15 +73,15 @@ export function SiteFooter() {
             </form>
           </div>
 
-          {/* Oversized Oval Hairline Contact Button (Faizur inspired) */}
+          {/* Oversized Oval Hairline Contact Button */}
           <div className="shrink-0 self-start lg:self-center">
             <MagneticButton strength={0.2}>
               <CircleLink
                 to="/contact"
                 data-cursor="Talk"
-                className="inline-flex items-center justify-center px-12 sm:px-16 h-18 sm:h-24 rounded-full border border-white/45 text-3xl sm:text-5xl font-display font-normal tracking-[-0.035em] text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition-colors duration-300"
+                className="inline-flex items-center justify-center px-10 sm:px-14 h-16 sm:h-22 rounded-full border border-white/45 text-2xl sm:text-4xl font-display font-normal tracking-[-0.035em] text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition-colors duration-300"
               >
-                Contact
+                Let’s Work Together
               </CircleLink>
             </MagneticButton>
           </div>
@@ -117,8 +117,12 @@ export function SiteFooter() {
               {[
                 { label: "Home", to: "/" },
                 { label: "Services", to: "/services" },
-                { label: "Work", to: "/work" },
-                { label: "About", to: "/about" },
+                { label: "Our Work", to: "/work" },
+                {
+                  label: "Energy Hack Case Study",
+                  to: "/work/the-energy-hack-podcast",
+                },
+                { label: "About Us", to: "/about" },
                 { label: "Contact", to: "/contact" },
               ].map((link) => (
                 <li key={link.to}>
@@ -179,9 +183,9 @@ export function SiteFooter() {
 
             <div className="pt-6 space-y-1 font-mono-data text-[10px] uppercase tracking-[0.08em] text-white/40">
               <p>
-                © {year} {BRAND_INFO.legalName}
+                © {year} {BRAND_INFO.shortName}
               </p>
-              <p>Now booking founding partners</p>
+              <p>{BRAND_INFO.tagline}</p>
             </div>
           </div>
         </div>

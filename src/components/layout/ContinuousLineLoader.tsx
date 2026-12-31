@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { useTheme } from "@/context/ThemeContext";
-import { setScrollLock } from "@/utils/smoothScroll";
+import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/context/ThemeContext';
+import { setScrollLock } from '@/utils/smoothScroll';
 
 const STRAND_COUNT = 34;
 const PTS_PER_STRAND = 64;
@@ -25,19 +25,13 @@ function hash(n: number): number {
 
 /** Resample any 3D polyline evenly to exact count so strand morphs stay silky and smooth. */
 function resample3D(src: Point3D[], count: number): Point3D[] {
-  if (src.length === 0)
-    return Array.from({ length: count }, () => ({ x: 0, y: 0, z: 0 }));
-  if (src.length === 1)
-    return Array.from({ length: count }, () => ({ ...src[0] }));
+  if (src.length === 0) return Array.from({ length: count }, () => ({ x: 0, y: 0, z: 0 }));
+  if (src.length === 1) return Array.from({ length: count }, () => ({ ...src[0] }));
 
   const segs: number[] = [];
   let total = 0;
   for (let i = 0; i < src.length - 1; i++) {
-    const d = Math.hypot(
-      src[i + 1].x - src[i].x,
-      src[i + 1].y - src[i].y,
-      src[i + 1].z - src[i].z,
-    );
+    const d = Math.hypot(src[i + 1].x - src[i].x, src[i + 1].y - src[i].y, src[i + 1].z - src[i].z);
     segs.push(d);
     total += d;
   }
@@ -63,15 +57,7 @@ function resample3D(src: Point3D[], count: number): Point3D[] {
 }
 
 /** Helper: rectangular 3D contour loop at elevation y with organic hand-inked tremor. */
-function boxLoop(
-  cx: number,
-  y: number,
-  cz: number,
-  hw: number,
-  hd: number,
-  seed: number,
-  amp = 0.016,
-): Point3D[] {
+function boxLoop(cx: number, y: number, cz: number, hw: number, hd: number, seed: number, amp = 0.016): Point3D[] {
   const c: Point3D[] = [
     { x: cx - hw, y, z: cz - hd },
     { x: cx + hw, y, z: cz - hd },
@@ -98,14 +84,7 @@ function boxLoop(
 }
 
 /** Helper: continuous vertical sketched line spanning a 3D facade edge. */
-function verticalRib(
-  x: number,
-  y0: number,
-  y1: number,
-  z: number,
-  seed: number,
-  amp = 0.015,
-): Point3D[] {
+function verticalRib(x: number, y0: number, y1: number, z: number, seed: number, amp = 0.015): Point3D[] {
   const raw: Point3D[] = [];
   for (let i = 0; i <= 24; i++) {
     const t = i / 24;
@@ -119,22 +98,12 @@ function verticalRib(
 }
 
 /** Helper: 3D tilted ellipse contour ring. */
-function ellipseRing(
-  cx: number,
-  cy: number,
-  cz: number,
-  rx: number,
-  ry: number,
-  rz: number,
-  plane: "xz" | "xy",
-  seed: number,
-  amp = 0.012,
-): Point3D[] {
+function ellipseRing(cx: number, cy: number, cz: number, rx: number, ry: number, rz: number, plane: 'xz' | 'xy', seed: number, amp = 0.012): Point3D[] {
   const raw: Point3D[] = [];
   for (let i = 0; i <= PTS_PER_STRAND; i++) {
     const a = (i / PTS_PER_STRAND) * Math.PI * 2;
     const j = (hash(seed + i * 6.3) - 0.5) * amp;
-    if (plane === "xz") {
+    if (plane === 'xz') {
       raw.push({
         x: cx + Math.cos(a) * (rx + j),
         y: cy + Math.sin(a * 2 + seed) * amp * 0.4,
@@ -154,47 +123,32 @@ function ellipseRing(
 /** 1. BUILDING — 3D stepped studio pavilion with floor slabs, columns, podium & sky-ring. */
 function buildBuildingShape(): WireShape {
   const strands: Point3D[][] = [];
-  // Podium base slabs (3)
   strands.push(boxLoop(0, 0.86, 0, 1.05, 0.72, 10));
   strands.push(boxLoop(0, 0.68, 0, 0.9, 0.6, 20));
   strands.push(boxLoop(0, 0.48, 0, 0.78, 0.52, 30));
 
-  // Main tower floor slabs (9)
   for (let f = 0; f < 9; f++) {
     const y = 0.34 - f * 0.135;
     strands.push(boxLoop(0, y, 0, 0.62, 0.44, 100 + f * 17));
   }
 
-  // Upper crown setbacks (3)
   strands.push(boxLoop(0, -0.82, 0, 0.44, 0.34, 310));
   strands.push(boxLoop(0, -0.96, 0, 0.36, 0.28, 320));
   strands.push(boxLoop(0, -1.08, 0, 0.28, 0.22, 330));
 
-  // Corner vertical columns + mullions (12)
   const colPts: [number, number][] = [
-    [-0.62, -0.44],
-    [0.62, -0.44],
-    [0.62, 0.44],
-    [-0.62, 0.44],
-    [-0.22, 0.44],
-    [0.22, 0.44],
-    [-0.22, -0.44],
-    [0.22, -0.44],
-    [-0.62, 0],
-    [0.62, 0],
-    [0, 0.44],
-    [0, -0.44],
+    [-0.62, -0.44], [0.62, -0.44], [0.62, 0.44], [-0.62, 0.44],
+    [-0.22, 0.44], [0.22, 0.44], [-0.22, -0.44], [0.22, -0.44],
+    [-0.62, 0], [0.62, 0], [0, 0.44], [0, -0.44],
   ];
   colPts.forEach(([x, z], idx) => {
     strands.push(verticalRib(x, 0.86, -0.78, z, 400 + idx * 19));
   });
 
-  // Signature red CircleHq sky-ring arch on the front facade (3)
-  strands.push(ellipseRing(0, -0.2, 0.47, 0.26, 0.26, 0.02, "xy", 600, 0.01));
-  strands.push(ellipseRing(0, -0.2, 0.48, 0.29, 0.29, 0.02, "xy", 610, 0.014));
-  strands.push(ellipseRing(0, -0.2, 0.46, 0.23, 0.23, 0.02, "xy", 620, 0.012));
+  strands.push(ellipseRing(0, -0.2, 0.47, 0.26, 0.26, 0.02, 'xy', 600, 0.01));
+  strands.push(ellipseRing(0, -0.2, 0.48, 0.29, 0.29, 0.02, 'xy', 610, 0.014));
+  strands.push(ellipseRing(0, -0.2, 0.46, 0.23, 0.23, 0.02, 'xy', 620, 0.012));
 
-  // Swirling hand-drawn architectural contour ribbons wrapping the pavilion (4)
   for (let s = 0; s < 4; s++) {
     const raw: Point3D[] = [];
     for (let i = 0; i < PTS_PER_STRAND; i++) {
@@ -207,29 +161,22 @@ function buildBuildingShape(): WireShape {
     strands.push(raw);
   }
 
-  return {
-    name: "Building",
-    strands: strands.slice(0, STRAND_COUNT),
-    accentIndices: [27, 28, 30],
-  };
+  return { name: 'Building', strands: strands.slice(0, STRAND_COUNT), accentIndices: [27, 28, 30] };
 }
 
 /** 2. SKYSCRAPERS — 3D multi-tower modern skyline with central needle spire. */
 function buildSkyscrapersShape(): WireShape {
   const strands: Point3D[][] = [];
 
-  // Hero central tall skyscraper (10 floor loops)
   for (let f = 0; f < 10; f++) {
     const y = 0.84 - f * 0.19;
     const taper = f > 7 ? 0.76 : 1;
     strands.push(boxLoop(0, y, 0, 0.26 * taper, 0.26 * taper, 700 + f * 11));
   }
 
-  // Central spire mast (2)
   strands.push(verticalRib(0, -0.92, -1.42, 0, 810, 0.008));
   strands.push(verticalRib(0.06, -0.88, -1.24, 0.04, 820, 0.008));
 
-  // Left mid-tall tower (6 floor loops + 2 columns)
   for (let f = 0; f < 6; f++) {
     const y = 0.84 - f * 0.26;
     strands.push(boxLoop(-0.62, y, 0.14, 0.22, 0.2, 850 + f * 13));
@@ -237,7 +184,6 @@ function buildSkyscrapersShape(): WireShape {
   strands.push(verticalRib(-0.84, 0.84, -0.48, 0.34, 910));
   strands.push(verticalRib(-0.4, 0.84, -0.48, 0.34, 920));
 
-  // Right tall cantilevered tower (6 floor loops + 2 columns)
   for (let f = 0; f < 6; f++) {
     const y = 0.84 - f * 0.28;
     strands.push(boxLoop(0.64, y, -0.1, 0.22, 0.22, 950 + f * 15));
@@ -245,51 +191,30 @@ function buildSkyscrapersShape(): WireShape {
   strands.push(verticalRib(0.42, 0.84, -0.58, 0.12, 1010));
   strands.push(verticalRib(0.86, 0.84, -0.58, 0.12, 1020));
 
-  // Ground skyline plaza slabs (2)
   strands.push(boxLoop(0, 0.86, 0, 1.08, 0.56, 1050));
   strands.push(boxLoop(0, 0.94, 0, 1.18, 0.64, 1060));
 
-  // Central tower crisp vertical ribs (4)
   strands.push(verticalRib(-0.26, 0.84, -0.88, 0.26, 1100));
   strands.push(verticalRib(0.26, 0.84, -0.88, 0.26, 1110));
   strands.push(verticalRib(-0.26, 0.84, -0.88, -0.26, 1120));
   strands.push(verticalRib(0.26, 0.84, -0.88, -0.26, 1130));
 
-  return {
-    name: "Skyscrapers",
-    strands: strands.slice(0, STRAND_COUNT),
-    accentIndices: [10, 11, 27],
-  };
+  return { name: 'Skyscrapers', strands: strands.slice(0, STRAND_COUNT), accentIndices: [10, 11, 27] };
 }
 
 /** 3. HUMAN FIGURE — 3D contoured standing sculpture with raised reaching arm. */
 function buildHumanShape(): WireShape {
   const strands: Point3D[][] = [];
 
-  // Head oval contour rings (5)
   for (let r = 0; r < 5; r++) {
     const t = (r + 1) / 6;
     const phi = t * Math.PI;
     strands.push(
-      ellipseRing(
-        0.02,
-        -0.88 - Math.cos(phi) * 0.22,
-        0.02,
-        Math.sin(phi) * 0.19,
-        0.02,
-        Math.sin(phi) * 0.21,
-        "xz",
-        1200 + r * 11,
-        0.01,
-      ),
+      ellipseRing(0.02, -0.88 - Math.cos(phi) * 0.22, 0.02, Math.sin(phi) * 0.19, 0.02, Math.sin(phi) * 0.21, 'xz', 1200 + r * 11, 0.01)
     );
   }
-  // Head profile gesture loop (1)
-  strands.push(
-    ellipseRing(0.02, -0.88, 0.02, 0.19, 0.22, 0.05, "xy", 1280, 0.01),
-  );
+  strands.push(ellipseRing(0.02, -0.88, 0.02, 0.19, 0.22, 0.05, 'xy', 1280, 0.01));
 
-  // Neck + Shoulders + Torso + Waist + Hips contour rings (11)
   for (let r = 0; r < 11; r++) {
     const t = r / 10;
     const cy = -0.62 + t * 0.88;
@@ -298,22 +223,9 @@ function buildHumanShape(): WireShape {
     const hip = Math.exp(-Math.pow((t - 0.94) / 0.18, 2)) * 0.14;
     const rx = Math.max(0.11, 0.16 + shoulder + waist + hip);
     const rz = 0.11 + Math.sin(t * Math.PI) * 0.07;
-    strands.push(
-      ellipseRing(
-        Math.sin(t * Math.PI) * 0.02,
-        cy,
-        0,
-        rx,
-        0.02,
-        rz,
-        "xz",
-        1300 + r * 19,
-        0.01,
-      ),
-    );
+    strands.push(ellipseRing(Math.sin(t * Math.PI) * 0.02, cy, 0, rx, 0.02, rz, 'xz', 1300 + r * 19, 0.01));
   }
 
-  // Left arm raised dynamically outward & up (5 continuous contour lines/rings)
   for (let a = 0; a < 5; a++) {
     const ang = (a / 5) * Math.PI * 2;
     const raw: Point3D[] = [];
@@ -328,7 +240,6 @@ function buildHumanShape(): WireShape {
     strands.push(resample3D(raw, PTS_PER_STRAND));
   }
 
-  // Right arm poised downward (4 continuous strands)
   for (let a = 0; a < 4; a++) {
     const ang = (a / 4) * Math.PI * 2;
     const raw: Point3D[] = [];
@@ -343,7 +254,6 @@ function buildHumanShape(): WireShape {
     strands.push(resample3D(raw, PTS_PER_STRAND));
   }
 
-  // Left & Right Legs standing in contrapposto (6 vertical contour strands)
   [-1, 1].forEach((side) => {
     for (let l = 0; l < 3; l++) {
       const ang = (l / 3) * Math.PI * 2;
@@ -360,7 +270,6 @@ function buildHumanShape(): WireShape {
     }
   });
 
-  // Two continuous spiraling aura ribbons weaving around the human silhouette
   for (let s = 0; s < 2; s++) {
     const raw: Point3D[] = [];
     for (let i = 0; i < PTS_PER_STRAND; i++) {
@@ -373,76 +282,37 @@ function buildHumanShape(): WireShape {
     strands.push(raw);
   }
 
-  return {
-    name: "Human Figure",
-    strands: strands.slice(0, STRAND_COUNT),
-    accentIndices: [9, 32],
-  };
+  return { name: 'Human Figure', strands: strands.slice(0, STRAND_COUNT), accentIndices: [9, 32] };
 }
 
 /** 4. CIRCULAR DISK — 3D tilted concentric vinyl/aperture disk with sweeping outer orbit threads. */
 function buildCircularDiskShape(): WireShape {
   const strands: Point3D[][] = [];
 
-  // 24 crisp concentric flat disk rings (classic record/optical disk geometry)
   for (let r = 0; r < 24; r++) {
     const t = (r + 1) / 24;
     const radius = 0.12 + t * 0.96;
     const zOffset = Math.sin(t * Math.PI) * 0.04;
-    strands.push(
-      ellipseRing(
-        0,
-        0,
-        zOffset,
-        radius,
-        radius,
-        0.02,
-        "xy",
-        1800 + r * 7,
-        0.008,
-      ),
-    );
+    strands.push(ellipseRing(0, 0, zOffset, radius, radius, 0.02, 'xy', 1800 + r * 7, 0.008));
   }
 
-  // 6 slightly offset orbital halo rings around the disk rim giving 3D sculptural thickness
   for (let o = 0; o < 6; o++) {
     const zLayer = -0.14 + (o / 5) * 0.28;
-    strands.push(
-      ellipseRing(
-        0,
-        0,
-        zLayer,
-        1.06 - Math.abs(zLayer) * 0.4,
-        1.06 - Math.abs(zLayer) * 0.4,
-        0.02,
-        "xy",
-        2000 + o * 17,
-        0.014,
-      ),
-    );
+    strands.push(ellipseRing(0, 0, zLayer, 1.06 - Math.abs(zLayer) * 0.4, 1.06 - Math.abs(zLayer) * 0.4, 0.02, 'xy', 2000 + o * 17, 0.014));
   }
 
-  // 4 radial/spiral aperture threads radiating cleanly across the circular disk
   for (let s = 0; s < 4; s++) {
     const raw: Point3D[] = [];
     for (let i = 0; i < PTS_PER_STRAND; i++) {
       const t = i / (PTS_PER_STRAND - 1);
       const a = t * Math.PI * 2.5 + s * (Math.PI / 2);
       const rad = 0.1 + t * 1.02;
-      raw.push({
-        x: Math.cos(a) * rad,
-        y: Math.sin(a) * rad,
-        z: Math.sin(t * Math.PI * 3) * 0.06,
-      });
+      raw.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad, z: Math.sin(t * Math.PI * 3) * 0.06 });
     }
     strands.push(raw);
   }
 
-  return {
-    name: "Circular Disk",
-    strands: strands.slice(0, STRAND_COUNT),
-    accentIndices: [2, 3, 21, 30],
-  };
+  return { name: 'Circular Disk', strands: strands.slice(0, STRAND_COUNT), accentIndices: [2, 3, 21, 30] };
 }
 
 const WIRE_SHAPES: WireShape[] = [
@@ -464,10 +334,7 @@ function easeInOutCubic(t: number): number {
 export function ContinuousLineLoader() {
   const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [done, setDone] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [done, setDone] = useState(false);
   const [fading, setFading] = useState(false);
   const [label, setLabel] = useState(WIRE_SHAPES[0].name);
   const skipRef = useRef(false);
@@ -477,13 +344,13 @@ export function ContinuousLineLoader() {
 
   useEffect(() => {
     if (done) {
-      setScrollLock("intro-loader", false);
+      setScrollLock('intro-loader', false);
       return;
     }
-    setScrollLock("intro-loader", true);
+    setScrollLock('intro-loader', true);
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let rafId = 0;
@@ -511,13 +378,14 @@ export function ContinuousLineLoader() {
 
     const render = (now: number) => {
       if (skipRef.current) {
+        setScrollLock('intro-loader', false);
         setDone(true);
         return;
       }
 
       const elapsed = now - startTime;
-      const isDark = themeRef.current === "dark";
-      const inkRgb = isDark ? "242, 240, 236" : "17, 17, 16";
+      const isDark = themeRef.current === 'dark';
+      const inkRgb = isDark ? '242, 240, 236' : '17, 17, 16';
 
       ctx.clearRect(0, 0, width, height);
 
@@ -554,11 +422,8 @@ export function ContinuousLineLoader() {
           activeAccent = fromShape.accentIndices;
           nextLabel = fromShape.name;
         } else {
-          morphT = easeInOutCubic(
-            Math.min(1, (localT - holdEnd) / (1 - holdEnd)),
-          );
-          activeAccent =
-            morphT > 0.5 ? toShape.accentIndices : fromShape.accentIndices;
+          morphT = easeInOutCubic(Math.min(1, (localT - holdEnd) / (1 - holdEnd)));
+          activeAccent = morphT > 0.5 ? toShape.accentIndices : fromShape.accentIndices;
           nextLabel = morphT > 0.45 ? toShape.name : fromShape.name;
         }
       } else if (elapsed < EXIT_START) {
@@ -596,20 +461,17 @@ export function ContinuousLineLoader() {
 
       ctx.save();
       ctx.globalAlpha = globalAlpha;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
       const maxPts = Math.max(2, Math.round(drawFrac * PTS_PER_STRAND));
 
       for (let s = 0; s < STRAND_COUNT; s++) {
-        // Subtle staggered wave delay per strand so wireframe lines unravel & re-weave organically
         const strandOffset = (s / STRAND_COUNT) * 0.24;
         const localMorph =
           morphT === 0
             ? 0
-            : easeInOutCubic(
-                Math.max(0, Math.min(1, morphT * 1.24 - strandOffset)),
-              );
+            : easeInOutCubic(Math.max(0, Math.min(1, morphT * 1.24 - strandOffset)));
 
         const aPts = fromShape.strands[s];
         const bPts = toShape.strands[s];
@@ -660,24 +522,19 @@ export function ContinuousLineLoader() {
         ctx.stroke();
       }
 
-      // Crisp crimson CircleHq center point pulse during Circular Disk reveal
-      if (toShape.name === "Circular Disk" && morphT > 0.65) {
+      // Crisp crimson Circle HQ center point pulse during Circular Disk reveal
+      if (toShape.name === 'Circular Disk' && morphT > 0.65) {
         const dotAlpha = Math.min(1, (morphT - 0.65) / 0.35);
         ctx.beginPath();
         ctx.fillStyle = `rgba(255, 0, 0, ${dotAlpha})`;
-        ctx.arc(
-          cx,
-          cy,
-          Math.max(5, baseScale * 0.032) * (1 + (exitScale - 1) * 0.4),
-          0,
-          Math.PI * 2,
-        );
+        ctx.arc(cx, cy, Math.max(5, baseScale * 0.032) * (1 + (exitScale - 1) * 0.4), 0, Math.PI * 2);
         ctx.fill();
       }
 
       ctx.restore();
 
       if (elapsed >= TOTAL_MS) {
+        setScrollLock('intro-loader', false);
         setDone(true);
         return;
       }
@@ -686,13 +543,13 @@ export function ContinuousLineLoader() {
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener('resize', resize);
     rafId = window.requestAnimationFrame(render);
 
     return () => {
-      setScrollLock("intro-loader", false);
+      setScrollLock('intro-loader', false);
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener('resize', resize);
     };
   }, [done]);
 
@@ -701,9 +558,9 @@ export function ContinuousLineLoader() {
   return (
     <div
       role="status"
-      aria-label="Loading CircleHq"
-      className={`fixed inset-0 z-220 bg-canvas text-primary transition-opacity duration-400 ${
-        fading ? "opacity-0 pointer-events-none" : "opacity-100"
+      aria-label="Loading Circle HQ Marketing"
+      className={`fixed inset-0 z-[220] bg-canvas text-primary transition-opacity duration-400 ${
+        fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <canvas ref={canvasRef} className="w-full h-full block" />
@@ -712,6 +569,7 @@ export function ContinuousLineLoader() {
         type="button"
         onClick={() => {
           skipRef.current = true;
+          setScrollLock('intro-loader', false);
           setDone(true);
         }}
         className="absolute top-6 right-6 md:top-8 md:right-12 font-mono-data text-[11px] uppercase tracking-[0.14em] text-muted hover:text-brand-red-safe transition-colors"
@@ -724,7 +582,7 @@ export function ContinuousLineLoader() {
           {label}
         </span>
         <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-muted">
-          CircleHq · Lagos
+          Circle HQ Marketing · Lagos
         </span>
       </div>
     </div>

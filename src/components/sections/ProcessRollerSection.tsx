@@ -20,9 +20,9 @@ const SLABS: SlabStep[] = [
   {
     index: "01",
     stepTag: "Step 01",
-    title: "Listen",
+    title: "Discover",
     summary:
-      "We start by listening—understanding your goals, audience, and what success looks like before we begin.",
+      "We start by listening. We want to understand your business, goals, audience, previous efforts and what success looks like to you.",
     x1: 0,
     x2: 274,
     y: 62,
@@ -31,9 +31,9 @@ const SLABS: SlabStep[] = [
   {
     index: "02",
     stepTag: "Step 02",
-    title: "Plan",
+    title: "Audit",
     summary:
-      "We turn ideas into clear direction—your message, visual style, channel mix, and rollout flow on one page.",
+      "We review your existing marketing activities, digital presence, content and available performance data to identify what’s working and what needs attention.",
     x1: 198,
     x2: 528,
     y: 120,
@@ -42,9 +42,9 @@ const SLABS: SlabStep[] = [
   {
     index: "03",
     stepTag: "Step 03",
-    title: "Create",
+    title: "Plan",
     summary:
-      "From design and social content to film, audio, podcasts, and event invites—built with care under one roof.",
+      "We develop a clear marketing direction covering your messaging, visual approach, content, channels, campaigns and execution priorities.",
     x1: 400,
     x2: 912,
     y: 178,
@@ -53,9 +53,9 @@ const SLABS: SlabStep[] = [
   {
     index: "04",
     stepTag: "Step 04",
-    title: "Launch",
+    title: "Create & Launch",
     summary:
-      "We go live, cover the room, engage real people, track results closely, and keep improving every step after.",
+      "We bring the plan to life. From social content and advertising to video production, podcasts and event promotion, we execute, monitor performance and make improvements along the way.",
     x1: 752,
     x2: 1100,
     y: 236,
@@ -352,12 +352,17 @@ export function ProcessRollerSection() {
       <div className="max-w-[1560px] w-full mx-auto flex flex-col justify-between gap-6 lg:gap-7">
         {/* Clean Editorial Header (Compact so slabs + bottom descriptions fit together) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-          <h2 className="font-display font-black tracking-tighter leading-[0.88] text-[clamp(2.4rem,4.9vw,4.6rem)] text-primary">
-            The Flow<span className="text-[#FF0000]">.</span>
-          </h2>
+          <div>
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe mb-1.5">
+              Our Process
+            </p>
+            <h2 className="font-display font-black tracking-tighter leading-[0.88] text-[clamp(2.2rem,4.5vw,4.2rem)] text-primary">
+              Four steps to getting started<span className="text-[#FF0000]">.</span>
+            </h2>
+          </div>
           <p className="text-xs sm:text-sm text-secondary leading-relaxed max-w-sm md:text-right">
-            Scroll to drop the ball—clear steps from our first conversation to
-            launch day and beyond.
+            Scroll to follow our process—from discovery and audit through
+            planning, creation and launch.
           </p>
         </div>
 

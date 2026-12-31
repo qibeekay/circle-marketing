@@ -6,9 +6,10 @@ import sharp from 'sharp';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const imagesDir = path.join(rootDir, 'src', 'assets', 'images');
+const portfolioDir = path.join(imagesDir, 'portfolio');
 const publicDir = path.join(rootDir, 'public');
 
-const IMAGE_NAMES = [
+const ROOT_IMAGE_NAMES = [
   'brand-campaign',
   'podcast-studio',
   'live-event',
@@ -16,14 +17,33 @@ const IMAGE_NAMES = [
   'agency-team',
 ];
 
-async function run() {
-  const placeholderEntries = {};
+const PORTFOLIO_IMAGE_NAMES = [
+  'eh-studio-session',
+  'eh-conference-panel',
+  'eh-season-wrap-team',
+  'eh-dinner-toast',
+  'eh-hosts-portrait',
+  'eh-instagram-growth',
+  'eh-youtube-proof',
+  'eh-instagram-profile',
+  'eh-linkedin-proof',
+  'eh-press-nairametrics',
+  'eh-press-businessday',
+  'eh-speaking-nigeria-energy',
+  'eh-gas-forum-award',
+  'eh-otl-africa-expo',
+  'paid-ads-dashboard',
+  'paid-ads-testimonial',
+  'paid-ads-leads-feedback',
+];
+
+async function optimizeBatch(dir, names, placeholderEntries) {
   let totalBefore = 0;
   let totalWebp = 0;
   let totalAvif = 0;
 
-  for (const name of IMAGE_NAMES) {
-    const srcPath = path.join(imagesDir, `${name}.jpg`);
+  for (const name of names) {
+    const srcPath = path.join(dir, `${name}.jpg`);
     const origBuf = await fs.readFile(srcPath);
     totalBefore += origBuf.byteLength;
 
@@ -39,11 +59,11 @@ async function run() {
       .toBuffer();
     const placeholder = `data:image/webp;base64,${lqipBuf.toString('base64')}`;
 
-    // 2. High-fidelity full-resolution AVIF (perceptually lossless q=66)
+    // 2. High-fidelity full-resolution AVIF
     const avifFull = await sharp(origBuf)
       .avif({ quality: 66, effort: 6, chromaSubsampling: '4:2:0' })
       .toBuffer();
-    await fs.writeFile(path.join(imagesDir, `${name}.avif`), avifFull);
+    await fs.writeFile(path.join(dir, `${name}.avif`), avifFull);
     totalAvif += avifFull.byteLength;
 
     // 3. Mobile/card-sized AVIF (smWidth)
@@ -51,13 +71,13 @@ async function run() {
       .resize({ width: smWidth, withoutEnlargement: true })
       .avif({ quality: 64, effort: 6, chromaSubsampling: '4:2:0' })
       .toBuffer();
-    await fs.writeFile(path.join(imagesDir, `${name}-sm.avif`), avifSm);
+    await fs.writeFile(path.join(dir, `${name}-sm.avif`), avifSm);
 
-    // 4. High-fidelity full-resolution WebP (q=83 smartSubsample)
+    // 4. High-fidelity full-resolution WebP
     const webpFull = await sharp(origBuf)
       .webp({ quality: 83, effort: 6, smartSubsample: true })
       .toBuffer();
-    await fs.writeFile(path.join(imagesDir, `${name}.webp`), webpFull);
+    await fs.writeFile(path.join(dir, `${name}.webp`), webpFull);
     totalWebp += webpFull.byteLength;
 
     // 5. Mobile/card-sized WebP (smWidth)
@@ -65,9 +85,9 @@ async function run() {
       .resize({ width: smWidth, withoutEnlargement: true })
       .webp({ quality: 81, effort: 6, smartSubsample: true })
       .toBuffer();
-    await fs.writeFile(path.join(imagesDir, `${name}-sm.webp`), webpSm);
+    await fs.writeFile(path.join(dir, `${name}-sm.webp`), webpSm);
 
-    // 6. MozJPEG progressive fallback (replaces bloated original JPG in-place)
+    // 6. MozJPEG progressive fallback
     const mozJpg = await sharp(origBuf)
       .jpeg({ quality: 84, mozjpeg: true, progressive: true })
       .toBuffer();
@@ -81,12 +101,19 @@ async function run() {
     };
 
     console.log(
-      `${name}: orig ${(origBuf.byteLength / 1024).toFixed(1)}KB -> ` +
-        `AVIF ${(avifFull.byteLength / 1024).toFixed(1)}KB (sm ${(avifSm.byteLength / 1024).toFixed(1)}KB) | ` +
-        `WebP ${(webpFull.byteLength / 1024).toFixed(1)}KB (sm ${(webpSm.byteLength / 1024).toFixed(1)}KB) | ` +
-        `MozJPG ${(mozJpg.byteLength / 1024).toFixed(1)}KB`
+      `${name}: AVIF ${(avifFull.byteLength / 1024).toFixed(1)}KB (sm ${(avifSm.byteLength / 1024).toFixed(1)}KB) | ` +
+        `WebP ${(webpFull.byteLength / 1024).toFixed(1)}KB (sm ${(webpSm.byteLength / 1024).toFixed(1)}KB)`
     );
   }
+
+  return { totalBefore, totalWebp, totalAvif };
+}
+
+async function run() {
+  const placeholderEntries = {};
+
+  await optimizeBatch(imagesDir, ROOT_IMAGE_NAMES, placeholderEntries);
+  await optimizeBatch(portfolioDir, PORTFOLIO_IMAGE_NAMES, placeholderEntries);
 
   // Losslessly optimize public PNG logo & favicon + generate WebP logo variant
   for (const pngFile of ['circle_logo.png', 'favicon.png']) {
@@ -104,13 +131,9 @@ async function run() {
         .webp({ lossless: true, effort: 6 })
         .toBuffer();
       await fs.writeFile(path.join(publicDir, 'circle_logo.webp'), logoWebp);
-      console.log(
-        `circle_logo: PNG ${(buf.byteLength / 1024).toFixed(1)}KB -> opt PNG ${(Math.min(buf.byteLength, optPng.byteLength) / 1024).toFixed(1)}KB | lossless WebP ${(logoWebp.byteLength / 1024).toFixed(1)}KB`
-      );
     }
   }
 
-  // Emit strongly-typed LQIP & dimension metadata module
   const tsOut = `// Auto-generated by scripts/optimize-images.mjs — instant zero-network blur-up placeholders & intrinsic dimensions
 export interface ImageMetaEntry {
   width: number;
@@ -122,12 +145,7 @@ export interface ImageMetaEntry {
 export const IMAGE_META = ${JSON.stringify(placeholderEntries, null, 2)} as const;
 `;
   await fs.writeFile(path.join(rootDir, 'src', 'data', 'imagePlaceholders.ts'), tsOut, 'utf8');
-
-  console.log(
-    `\nTotal full-res payload: ${(totalBefore / 1024).toFixed(0)}KB -> ` +
-      `WebP ${(totalWebp / 1024).toFixed(0)}KB (-${Math.round((1 - totalWebp / totalBefore) * 100)}%) | ` +
-      `AVIF ${(totalAvif / 1024).toFixed(0)}KB (-${Math.round((1 - totalAvif / totalBefore) * 100)}%)`
-  );
+  console.log('Generated src/data/imagePlaceholders.ts with', Object.keys(placeholderEntries).length, 'entries.');
 }
 
 run().catch((err) => {

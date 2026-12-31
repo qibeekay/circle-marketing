@@ -11,30 +11,132 @@ export const IMAGE_META = {
     "width": 896,
     "height": 1200,
     "smWidth": 540,
-    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQBACdASoYACAAPt1iqk+opSOiKAqpEBuJagCdMtCCmBTjxCvhZSHYl39QAIQaAAD+69uYGSdwCAHFmWJBf06U1kKJxZydjZD66X7Ia2ehj7c7/EPo6dC+yqAiCJwR0gGFz2eRSHZwFz7fc2VH9AAA"
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYACAAPt1iqk+opSOiKAqpEBuJagCdMoACGAWmMlt4xBWTh/6fAgAA/u/qQ6QMrWdrF/sx5uuckVTdrKT368WXJvmZAH6wPyIdkKXokWidlkfChRusk+qcHBNpqeu48R2Vn2aB7Q+x7U+8UT5XCCKwAAA="
   },
   "podcast-studio": {
     "width": 1200,
     "height": 896,
     "smWidth": 720,
-    "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBQCdASoYABIAPt1aqU6opKOiMBgIARAbiWQAwq+vFYqG/Vs/1etoEhh0mdgRciOpeoNNMAD+3NqV1r9rglVAVTDdayi26yl76v3YWXIcoXgktEkhobBIal1jWxp4/yrErbMZNvwKivSJhB0uLCqDDvg3N+JcLvUHMfwe87x7Wf7N+2Q9HZlcOkAcpQLtzLB78o4nSkvr1yErayAvjhAfMFM4qrtokaMaett0YJ5QAA=="
+    "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBACdASoYABIAPt1cqE6opKOiMBgIARAbiWQAtRdrlYqG/Vsy7zmwFH5Juy3B1/AA/tzalda/a4JVQFUw3WsotustqKTTYJ9dJh0wIlGK1lu8COzAb3KgHIkaA3SwtqdEvtlsi+m+MEabjN/a2nW/2zFvg5RRdDGZlxmjraServyLUtot6mO1JhkXmaa7zfH9c+RjTNnhL6lnYCgjc/eYFxuTo6bUwxv9mRT2vzazMkAA"
   },
   "live-event": {
     "width": 1376,
     "height": 768,
     "smWidth": 720,
-    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJbACdL1ABU8G3OBZECtLAAP7lqv1uZY1ZuTApJLy5wTt9cMQDOiYdli3TdqGO+TJOxHFsXHSg9rShx8nXK33B3OtOa4mAiMp1g3Nf2Sm43+c5sPd7kYL5NGtbSbp7rcKmef6GKMzzQHCfzKyOAA=="
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJbACdL1ABU8HYKD8dmAD+5ar9bmWNWbkwKSS8ucE7fXDEAzomHZYt03af/AB6ALBU1CcMva0ocfJ1yt9wdzrTmuJeaWJ6IkrNPiQomdMmZFyXwSqdAztgmbrE4BpV+9XAa34CvaOm4rHgAAA="
   },
   "social-creative": {
     "width": 896,
     "height": 1200,
     "smWidth": 540,
-    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBQCdASoYACAAPt1eqU4opSOiMBgIARAbiWUAy6RmEQLwcA43oPukzGH/AdIT5d/DezAA/vtjyw1tM4XN3+pWpmoIXovEX/pB5kbxd9fx7a2ysmxshTF9aj7X6x6b88d4YS6D6nFH0KnDzx8ydhTMGeinMSbezvkef0VHxJuYvfN8mxpdSt957jxmcKOw2lQoVysxdPUWQTeLAX2hmjDFHizRGUEDGAC9joGFPe7bktya+yW6bC4UCRAAAA=="
+    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBQCdASoYACAAPt1iqE4opaOiMBgIARAbiWUAy6RmEQLwcA43oPukzGH/AdPSqseZF7AA/vtjyw1tM4XN3+pWpmoIXovEX/pB5kbxd9fx7a2ysmxshTF9aj7X6x6b88d4YS6D6nFH0KnDzx8ydhTMGeinMSbezvkef0VHxJuYvfN8mxpdSt957jxmcKOw2lQoVr3MGfrxVjAq6/XF3WTdd3slYvEjpAo8DaQ99Qlx/kD+JTG98JsaufzwAA=="
   },
   "agency-team": {
     "width": 1376,
     "height": 768,
     "smWidth": 720,
-    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAA0APt1apkyopSOiMAgBEBuJZwAD5FIupNmrtyDXq+cAAP7SqGdXvIUaO8DouxUWIwSn8i9U29Tio2hfXtvNV8nexxMrAUppW7S6/wfOua0u2jx5RcLafWtBIXd/GFHQormJxmMwzn7Nv/v1m6wkC8yp2664h3PQW5AP7SKgQAAA"
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJZwAD5GoupNmrtyDXq+cAAP7SqGdXvIUaPTsLxSZWJwio0C9U29Tio3BfXtvNV8nexxM3QXEYp+DR0xrCdHfGvhQvwUu4yQJ/p4vejcMh5tPXJeZDI7/cAbtn+sJAvMqduuuIdz0VztE20ioEAA=="
+  },
+  "eh-studio-session": {
+    "width": 595,
+    "height": 438,
+    "smWidth": 595,
+    "placeholder": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoYABIAPt1irE8opSSiKAqpEBuJZgC+gUAAcYkJh1RiMxz4WwQf9ddxG22agAD+9CoU2UKeN1pTCkUrAXeM0mpLLQ+EVmXwqltS9eDHz8aJ6DaWxOQiQ5CrWOj9dLR+qYbzoLeBQgThaQ7SGCHAtLgtJGlAMfV/g8HwdgAocD587DtznicjxdxT+phdAbY6xx+3W9ytGKRwLAX48ydOW0bwsyI2+RA/HN7W5PMO+z16a9hbaDOzaAAA"
+  },
+  "eh-conference-panel": {
+    "width": 724,
+    "height": 471,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBACdASoYAA8APt1apkyopSOiMAgBEBuJbACdMoA9nDDDM+onmvtbKJvcYy4gAP5sg72T8uHUCLVrMf2NXU6rcN0WGDle/7fTiPWHe5jsAKX1+8P89WmIMwQpz2lfUISnEkDZF1tkMAo6tjxemI7Dk6sNa9i6fuP9CNtFlDtdBrF5sYSVhHmJ1kZFj/kt8UZTf8SYaNXkxfI99yEN8Iirox5BG5K1nmendw48+2XNGSEmTmxMlR9V++gAAA=="
+  },
+  "eh-season-wrap-team": {
+    "width": 724,
+    "height": 476,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACQBACdASoYABAAPt1apkyopSOiMAgBEBuJagCdAdz5hUZKOsU10iadqENPngAA4mMmzT1ZwceLdDGOI/dtmA1bbzZ4DmLynhrpMdpGPDb2VXYtpg7z775zyoYEfwcxjwuPZ0RF/uUVNUO+XenAoEtf04tnL4p5L6+5J8Y7Zs5K+t3t6Mr0LVJ7cBMvMYea7cnu89XEzVMTqIA96y2/3nu+ExyA7E3M8qx6vdQXI6Mjn+2Nva14ksYhLLdtXwc1IGLUAMBapFwAAA=="
+  },
+  "eh-dinner-toast": {
+    "width": 724,
+    "height": 483,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAADQBACdASoYABAAPt1apkyopSOiMAgBEBuJaACdDBKP/QRXgt9nkqVYQZU2xjMTiAD+5O4yRRgKTUZibaL3phHMfis1Ugptm30xIhhzfnPnRDBmqQda9vKzor4wGMZ/u0uoBYDE85LVcBLkVGlKq/KKTbnqqDOp6OigxDJ/9pkSC197vr+zF7MJ/LGEQfQ3U5M4W1XcBgf1Ut+qdWEex/rRJjt/IgRywoBM530Y1WvmNStspBr0EjdntU+5HJkfERmyy2emkf2L0kgAAAA="
+  },
+  "eh-hosts-portrait": {
+    "width": 724,
+    "height": 474,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAwBACdASoYABAAPt1apkyopSOiMAgBEBuJbACdMoAlwAnIwskT93QI1SgA/tGpp18yOY6IJm1MJWn7uNsPgFyuS7GC7qlpU8C2B84Kq6+0S7IGfoa6pocRFYmsJwzH5tPQ3sJymjnJiKKOeAJbhe5G7/iLdgD7JIfSLCOb73Iakl2FMUcqIkxhnbZBt0NWdt/+tydSdkEeOT/8DC/mI7l5HuHFbcc4bnlu6fJdR/o4ozB56VIvugjvoAA="
+  },
+  "eh-instagram-growth": {
+    "width": 1728,
+    "height": 1080,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYAA8APt1apkyopSOiMAgBEBuJaQAAXKeDEXlenuiJ3RtzAAD+9XSFfJyiH+8dmCTg58Z2MTMelUv4R4+jSKTqWl5GFFxhQuokNs/+d71YFwpHHSL5lzIrAVJomcRv7SkJ/D+wPs7Hzzab7UE2E1l3Gvn/m9vGKHVmL/hl25HojIAA"
+  },
+  "eh-youtube-proof": {
+    "width": 483,
+    "height": 845,
+    "smWidth": 483,
+    "placeholder": "data:image/webp;base64,UklGRj4BAABXRUJQVlA4IDIBAABwBgCdASoYACoAPt1srlIopaQipWgBEBuJYgDGg2uXi4Yge/YWnN8e4ctYqWBwMEfnkFIrWQ0Mf04ypsAA/QKiBdRG5mCvZW+vFYFYOS6AUCgxjz+b96mBs+9/avn/ezNvgdcbNc8R3FwMZ4HZkuyXTVmeIaP5plpT2ZrFNCz5LtXOb4+acF1LMaXDH+oTrirjRKIuJ2B3N3qoXtq7bQK97frJqrJTgtH+u4Zrp0+1v11ZspJrjoF3fs6v9lp4Ttl/Lt3VIJPoCyHnokcJ53qveqhyrKMUH1lxm6T4Eo4z7qTe4mZ3kUioMna5enBp8Sv+nT0m/DJcRe9UjA37lkiRzK0JfBE4KCYDV5MJZKyWneMYC5G3TjIvZ0nMLX5dfDVzOogFNTJUpqA+m1Dht3GIAAA="
+  },
+  "eh-instagram-profile": {
+    "width": 483,
+    "height": 910,
+    "smWidth": 483,
+    "placeholder": "data:image/webp;base64,UklGRmwBAABXRUJQVlA4IGABAACwBwCdASoYAC0APt1UpUyopCOiOrM4ARAbiWQAvsd9PO0LABAbRZfldltCfw8d/WMOd8D3hSzx7u2GubBAISyF3hPRkShgAP74WOXCRgIoj0bkM8Mu7Wqt88yFf/rlGevcSgrRPGDAvSOVHp9R65y0eMp2Rq1JtjiPGYWSrqGE7zmD8j+3kYbtQew0s5B9xz8/u9mdONvKTWVQfS6Au1QmYz4ifGkpbjmwMvrLNuWXaZMvjGgoF8bVCTI0LGROWg/yJS/b4b1j9Rx7X3NBaVbyLDljbq7n7ampGPHOWK4jN3d+pSAHiM9PfZa0bRK4ipdsgJ+Y+VoVwj1vjpWsotDIe9p1rJSk/D5zl9kAgNQm3q3wZnlw9C5klefI9utTfilvQUndnx499hpDgkh1deVJW65ZYbWnf3y2j2KRywre8UJliqbx/fxx2nnWzdxX7AA6eU5D08IAYXtFgYmCYAAA"
+  },
+  "eh-linkedin-proof": {
+    "width": 483,
+    "height": 790,
+    "smWidth": 483,
+    "placeholder": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAwBgCdASoYACcAPt1ep00opSOiKqwBEBuJZQDB2BOwIN0meMVNlooygJW/48qEE7Z0GCKGhdTZOF8AAPzmBqjaq4zFg9gO9Lyad+ojjdl2ocPyd4Z1TEI8WPbpIpyjMg89j+PDx7X+if+K6I1PKivhUjzcsYf5y1vYixGmT5hRnCXYHA8CRc3lKqJbcKebqYs/NGsU7lwUalTegewzP5CnBoy1rZN9nwlGBD5tc15ebkj2eTMZVJeCGMu3XCp1rMK66Q0EepLeF+L2AN9Edyhcw3tavYbdjULzjZJHmpYJI9ch8EiPjdr2T3p/PIQ2eawm/TgoEovoik1lYuAAAA=="
+  },
+  "eh-press-nairametrics": {
+    "width": 702,
+    "height": 956,
+    "smWidth": 540,
+    "placeholder": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAAAwBgCdASoYACEAPt1kp1AopSMiqrgKARAbiWYAvmlYif43rvE05g1XBlCNxEZ8j+xFusUHxNzSoHKAAP6+enV9q5l8Ezp5WE7iONt+GOcvavOdR1MWADnVOnN9TRAk2t+7j9MB+ECnu1h27SunFPFftld8FqvKkJ2H2Bdgvjf58fDwtqG852/cozVsUjKwIc7xm51iySVZkFfglDsueD2pcldW3GsGbU/Gr3R300XTWDB0cv9C0KZL3WtdVhgweWEbe2sbUIp5TGG5ZRnnMOSJoMh/pnnQsao7L6FVVxU8Nx+xyr3AKL78GNANwpogYyuFbXFvrNIWZPXXQQkR6FWbP0eHxNWo1cxwZjAUbi1kit5+9CWaSYPfNJ0IgtEk6NUkQAAA"
+  },
+  "eh-press-businessday": {
+    "width": 702,
+    "height": 1134,
+    "smWidth": 540,
+    "placeholder": "data:image/webp;base64,UklGRj4BAABXRUJQVlA4IDIBAACQBgCdASoYACcAPt1ipU2opaMiKqwBEBuJZgDCha0SCwfqXSaD8KXH45x/tXWM5nBbXRg2DFvNU+TMuUAAAP7KL99QN2BcsO8NFgzK47gtDHySLxIQMrT8TckXXHhCEEqCa3huWsH15X9AJTpTIsAQJ5e6Xst89sFwD+kEG/Vbi6u4yvmWAW5NJWKb1fjthHtrHZYzIU9h49d+MJ6LpLVRW8f9AzJ+DnLD43/UWnQWBNYUcQ7e6RvRWE2avi531dYwjLUdGI8lxPVwhEUXbRTfvy+0Hxu/glRNEy/0dmn6uEeIm5vYBgPBCLDLQEm9BUQtsPDWhjyhzu15ibnvtYUffqs2Mps7Z7S/pqRRDvOo0dzhEgEswwiyhpFFNZDegvSeetCtNZFr8DOCuKZ2Zn4AAAA="
+  },
+  "eh-speaking-nigeria-energy": {
+    "width": 724,
+    "height": 799,
+    "smWidth": 540,
+    "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoYABoAPt1cp0yopSOiMBgMARAbiWIAtsg0cMag6lyVT8oz5f925ruvacoVgAD+71T+6eoBza/yrxoql+9sSAVOV1jyuIwzcMNIDBCYK+loKEDPz8DlWEGDsYGN9A1BF7E30bFW2dyUVfBe3aefBhFbOlUnEQrRmtY/9WpHnXwaiu2f+s/O1iwIAd2E6RtQQ6EB49MOZaU7S2tS8r9sIYAzoMLfFppIWRAAAA=="
+  },
+  "eh-gas-forum-award": {
+    "width": 723,
+    "height": 1091,
+    "smWidth": 540,
+    "placeholder": "data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAAAwBgCdASoYACQAPt1kqVAopSOipWzJEBuJYgC7BAgOWq4oYK/Rp0y9YdMJ/Wi5naXmdWl9UTaqQPYAAP7zHhU1gY8XeCVXeT758vbpjBp4Hnf6iPNIlMNrzN198r38qLKWhY8I2CQo4Hd39trTrA8sNk92DH09Na/PZ2gSmXSudo7YiIikSIsDbCBP2ADHHR6pu+VNNQEYNePN1VUqLVAY/o0c9b/V9rhwosvsmU7pD3TOVloTt6xcn/jQoGe/EUXpiKCi4OBh0cFZI/2PzRjQD8aDBsC3dC2U2ESwv/8MDkNL7VyDRRWxamMv9UYY46hic/lEP7/JcpW9oBYyLjLbPRpOefB0oSq5D4gd//491wIlHrXn3Q8OGjGjhA6ufh3mkx9GW8eVsAAA"
+  },
+  "eh-otl-africa-expo": {
+    "width": 724,
+    "height": 976,
+    "smWidth": 540,
+    "placeholder": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAwBQCdASoYACEAPt1gq0+opSOiKrgKARAbiWcAyCA6dmmbxLZO2D2rwH8cwjLg5NY1QAD+8YIUCiT8BPstm5RbmGgByFpZrNsK9IX6MIQ8WsSEHMkU1/qAngbFkosX+xaQSiDpfDH2JbQD1gLaZ7geIWOnXDLuZAFi4fna1eV2XmT96HNMzVXBID0nievxtbkD7Iy8CUbq6DoVHMsGGfh1tiaNPQyuTjOdqUbAxc+d3TtEOJReWa0cQRn4JLzYwS5GzcOxYM77F5Rj0/Z19qI/aAA="
+  },
+  "paid-ads-dashboard": {
+    "width": 1352,
+    "height": 486,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYAAkAPt1cp0yopSOiMAgBEBuJZwAAetDN40AA/vDSGlB8Mm4EZRPnlQOV1X3mhjipwIgg7XriqHa370OuDHgviQAAAA=="
+  },
+  "paid-ads-testimonial": {
+    "width": 492,
+    "height": 372,
+    "smWidth": 492,
+    "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQBACdASoYABIAPt1YqEyopSQiMBgMARAbiWkAAC6NtnqoIJF4RXEQYQ3bigAA/uzfiD7XwoSfCJI+ovCtp0b93U0y7kSR8LtAhkAv9WiJwlQIAAA="
+  },
+  "paid-ads-leads-feedback": {
+    "width": 724,
+    "height": 316,
+    "smWidth": 720,
+    "placeholder": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoYAAoAPt1apkyopSOiMAgBEBuJaQAAUqRUbV/GzYAA/uz9pGcyhBmkyNo5aHcEt6W+D0oquTJQAAAA"
   }
 } as const;

@@ -106,48 +106,48 @@ export function FilmstripCarousel({
       style={{ backgroundColor: "var(--band-crimson)" }}
       className="relative min-h-svh flex flex-col justify-between overflow-hidden pt-20 md:pt-24 pb-8 md:pb-10 text-white"
     >
-      {/* Top Split Header: Plain-language statement left + honest studio counts right */}
+      {/* Top Split Header: Portfolio statement left + verified agency metrics right */}
       <div className="max-w-[1600px] w-full mx-auto px-6 md:px-12 pb-8 md:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
         <div className="lg:col-span-7 space-y-4">
           <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-white/75">
-            Campaign Playbooks · Scroll to slide
+            Portfolio Highlights · Scroll to slide
           </p>
           <h2 className="font-display font-bold tracking-[-0.04em] leading-[1.03] text-[clamp(1.75rem,3.4vw,3.1rem)] text-white max-w-2xl text-balance">
-            Strategy, content, video, audio, ads, and live events—shaped into
-            ready launch plans for day one.
+            Actual client work, press placements, audience growth and live
+            industry coverage.
           </h2>
         </div>
 
-        {/* Honest real counts (zero fake client stats) */}
+        {/* Real verified portfolio counts */}
         <div className="lg:col-span-5 grid grid-cols-3 gap-6 lg:justify-items-end">
           <div className="space-y-1">
             <p className="font-display font-extrabold tracking-[-0.045em] text-4xl sm:text-5xl text-white leading-none">
-              07
+              25+
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Services
+              Clients across
               <br />
-              under one roof
+              9+ industries
             </p>
           </div>
           <div className="space-y-1">
             <p className="font-display font-extrabold tracking-[-0.045em] text-4xl sm:text-5xl text-white leading-none">
-              05
+              14.4k+
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Ready launch
+              YouTube subs
               <br />
-              playbooks
+              Energy Hack
             </p>
           </div>
           <div className="space-y-1">
             <p className="font-display font-extrabold tracking-[-0.045em] text-4xl sm:text-5xl text-white leading-none">
-              01
+              35%
             </p>
             <p className="text-[11px] sm:text-xs text-white/75 leading-tight">
-              Lagos studio
+              Avg. monthly
               <br />
-              one desk
+              growth rate
             </p>
           </div>
         </div>
@@ -226,7 +226,7 @@ export function FilmstripCarousel({
             to="/work"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white border-b border-white/60 pb-0.5 hover:border-white transition-colors"
           >
-            <span>View all playbooks</span>
+            <span>Explore Our Work</span>
             <ArrowUpRight size={14} />
           </CircleLink>
         </div>

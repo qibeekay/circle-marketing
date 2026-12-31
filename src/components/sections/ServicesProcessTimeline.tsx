@@ -8,27 +8,22 @@ const PROCESS_STEPS = [
   {
     index: "01",
     title: "Discover",
-    copy: "Every strong campaign starts with listening. We learn your business, your audience, where you stand right now, and what needs to change first.",
+    copy: "We start by listening. We want to understand your business, goals, audience, previous efforts and what success looks like to you.",
   },
   {
     index: "02",
-    title: "Define",
-    copy: "Next we make clear choices. We lock down your message, pick the channels that matter most, and write a simple plan everyone on your team understands.",
+    title: "Audit",
+    copy: "We review your existing marketing activities, digital presence, content and available performance data to identify what’s working and what needs attention.",
   },
   {
     index: "03",
-    title: "Create",
-    copy: "Ideas turn into real work. From visual identity and social formats to video shoots, podcasts, and voice-overs, everything is crafted around one table.",
+    title: "Plan",
+    copy: "We develop a clear marketing direction covering your messaging, visual approach, content, channels, campaigns and execution priorities.",
   },
   {
     index: "04",
-    title: "Launch",
-    copy: "We roll the work out cleanly across feeds, paid ads, and live rooms—watching how people respond in real time and tuning what works best.",
-  },
-  {
-    index: "05",
-    title: "Grow",
-    copy: "Launch day is only the start. We share honest, plain-English reports, keep the strongest formats running, and build momentum month after month.",
+    title: "Create & Launch",
+    copy: "We bring the plan to life. From social content and advertising to video production, podcasts and event promotion, we execute, monitor performance and make improvements along the way.",
   },
 ];
 

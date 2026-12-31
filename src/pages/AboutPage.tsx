@@ -1,20 +1,22 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   BRAND_INFO,
-  MEDIA_ASSETS,
+  INDUSTRIES_SERVED,
   OFFICES,
   STUDIO_PRINCIPLES,
   STUDIO_ROLES,
-} from "@/data/siteConfig";
-import { CircleLink } from "@/context/RouterContext";
-import { MotionImage } from "@/components/ui/MotionImage";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { AboutWireframeSculpture } from "@/components/visuals/AboutWireframeSculpture";
-import { HorizontalActsBand } from "@/components/sections/HorizontalActsBand";
-import { smoothScrollTo } from "@/utils/smoothScroll";
+} from '@/data/siteConfig';
+import { PORTFOLIO_IMAGES } from '@/data/portfolioAssets';
+import { CircleLink } from '@/context/RouterContext';
+import { MotionImage } from '@/components/ui/MotionImage';
+import { MagneticButton } from '@/components/ui/MagneticButton';
+import { AboutWireframeSculpture } from '@/components/visuals/AboutWireframeSculpture';
+import { HorizontalActsBand } from '@/components/sections/HorizontalActsBand';
+import { ClientLogosSection } from '@/components/sections/ClientLogosSection';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,66 +25,63 @@ export function AboutPage() {
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      tl.from(".about-hero-meta", {
+      tl.from('.about-hero-meta', {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          ".about-hero-word",
+          '.about-hero-word',
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          "-=0.45",
+          '-=0.45'
         )
         .from(
-          ".about-hero-wireframe",
+          '.about-hero-wireframe',
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: "power3.out",
+            ease: 'power3.out',
           },
-          "-=0.85",
+          '-=0.85'
         )
         .from(
-          ".about-hero-bottom",
+          '.about-hero-bottom',
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          "-=0.65",
+          '-=0.65'
         );
 
-      // Subtle scroll parallax scrub on the peeking studio plate
       gsap.fromTo(
-        ".about-plate-img",
+        '.about-plate-img',
         { scale: 1.07, yPercent: -3 },
         {
           scale: 1,
           yPercent: 4,
-          ease: "none",
+          ease: 'none',
           scrollTrigger: {
-            trigger: "#about-studio-plate",
-            start: "top bottom",
-            end: "bottom top",
+            trigger: '#about-studio-plate',
+            start: 'top bottom',
+            end: 'bottom top',
             scrub: 0.6,
           },
-        },
+        }
       );
 
       ScrollTrigger.refresh();
@@ -92,19 +91,17 @@ export function AboutPage() {
   }, []);
 
   const handleScrollDown = () => {
-    smoothScrollTo("#about-studio-plate", { offset: -96 });
+    smoothScrollTo('#about-studio-plate', { offset: -96 });
   };
 
   return (
     <div ref={rootRef} className="bg-canvas text-primary overflow-x-clip">
       {/* =================================================================
-          ABOUT HERO — Editorial Monumental Geist Type + Interactive Wireframe
+          1. ABOUT HERO — ABOUT CIRCLE HQ MARKETING
       ================================================================== */}
       <section className="relative min-h-[96svh] flex flex-col justify-between pt-28 md:pt-32 px-6 md:px-12 overflow-hidden">
-        {/* Interactive continuous-line ink wireframe sculpture layered behind headline */}
         <AboutWireframeSculpture className="about-hero-wireframe absolute inset-0 w-full h-full z-0" />
 
-        {/* Subtle vertical edge coordinate (desktop only) */}
         <span
           aria-hidden="true"
           className="about-hero-meta hidden xl:block absolute right-4 top-1/2 -translate-y-1/2 rotate-90 origin-center font-mono-data text-[10px] tracking-[0.16em] text-muted/70 whitespace-nowrap select-none pointer-events-none z-10"
@@ -112,10 +109,9 @@ export function AboutPage() {
           06.4541° N · 03.3947° E — LAGOS
         </span>
 
-        {/* Top flanking micro-labels: (ABOUT) / (SCROLL) */}
-        <div className="relative z-10 max-w-380 w-full mx-auto flex items-center justify-between">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex items-center justify-between">
           <span className="about-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted">
-            ( About )
+            ( About {BRAND_INFO.shortName} )
           </span>
           <button
             type="button"
@@ -126,28 +122,23 @@ export function AboutPage() {
           </button>
         </div>
 
-        {/* Center Monumental Two-Line Offset Geist Headline */}
-        <div className="relative z-10 max-w-380 w-full mx-auto py-12 md:py-16">
-          <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.85rem,9.2vw,8.6rem)] text-primary select-none">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto py-12 md:py-16">
+          <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.65rem,8.8vw,8.2rem)] text-primary select-none">
             <span className="block overflow-hidden">
-              <span className="about-hero-word block">A studio built on</span>
+              <span className="about-hero-word block">Well-rounded</span>
             </span>
-            <span className="block overflow-hidden md:pl-[12vw]">
+            <span className="block overflow-hidden md:pl-[10vw]">
               <span className="about-hero-word block">
-                one clear voice<span className="text-[#FF0000]">.</span>
+                marketing<span className="text-[#FF0000]">.</span>
               </span>
             </span>
           </h1>
         </div>
 
-        {/* Bottom Split Row: Concise Intro + Single Primary CTA + Peeking Media Frame */}
-        <div className="relative z-10 max-w-380 w-full mx-auto space-y-10 md:space-y-12">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto space-y-10 md:space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
-            <p className="about-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[40ch] font-normal">
-              {BRAND_INFO.shortName} started in Lagos after watching too many
-              good brands lose their edge between separate agencies. Now we keep
-              strategy, content, film, audio, ads, and live events under one
-              roof.
+            <p className="about-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.55] max-w-[52ch] font-normal">
+              Good marketing takes more than good ideas. It takes strategy, creativity, execution and an understanding of the people you’re trying to reach. {BRAND_INFO.shortName} brings these elements together to help brands build their presence, communicate their value and connect with their audiences.
             </p>
 
             <div className="about-hero-bottom shrink-0 self-start sm:self-end">
@@ -156,34 +147,34 @@ export function AboutPage() {
                   to="/contact"
                   className="inline-flex items-center gap-3 px-7 h-12 rounded-full bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] text-sm font-medium hover:bg-[#FF0000] hover:text-white dark:hover:bg-[#FF0000] dark:hover:text-white transition-colors whitespace-nowrap"
                 >
-                  <span>Book an intro call</span>
+                  <span>Work With Us</span>
                   <ArrowRight size={15} />
                 </CircleLink>
               </MagneticButton>
             </div>
           </div>
 
-          {/* Dark Full-Width Peeking Studio Plate right below the fold */}
+          {/* Real Portfolio Photograph Plate */}
           <div
             id="about-studio-plate"
-            className="about-hero-bottom relative w-full h-55 sm:h-85 md:h-110 lg:h-130 rounded-t-md overflow-hidden bg-[#080808] scroll-mt-24"
+            className="about-hero-bottom relative w-full h-[240px] sm:h-[360px] md:h-[460px] lg:h-[540px] rounded-t-md overflow-hidden bg-[#080808] scroll-mt-24"
           >
             <MotionImage
-              src={MEDIA_ASSETS.agencyTeam}
-              alt="CircleHQCompany team space inside our Lagos studio"
-              fallbackTitle="CircleHQCompany Studio"
+              src={PORTFOLIO_IMAGES.ehSeasonWrapTeam}
+              alt="Circle HQ Marketing community and client event production in Lagos"
+              fallbackTitle={BRAND_INFO.shortName}
               wrapperClassName="w-full h-full"
-              className="about-plate-img w-full h-full object-cover object-top will-change-transform"
+              className="about-plate-img w-full h-full object-cover object-center will-change-transform"
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 1560px) 94vw, 1520px"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white">
-              <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/80">
-                {BRAND_INFO.legalName}
+              <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/85">
+                {BRAND_INFO.shortName} · Founded by {BRAND_INFO.founder}
               </span>
-              <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/80">
+              <span className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-white/85">
                 {BRAND_INFO.studioLocation}
               </span>
             </div>
@@ -191,65 +182,101 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision Statements */}
+      {/* =================================================================
+          2. WHO WE ARE & OUR APPROACH
+      ================================================================== */}
       <section
-        aria-label="Mission and Vision"
-        className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
+        aria-label="Who We Are and Our Approach"
+        className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Mission Statement */}
+          {/* Who We Are */}
           <article className="space-y-5 lg:pr-10 lg:border-r lg:border-hairline">
             <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              01 · Mission statement
+              01 · Who We Are
             </p>
-            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.65rem] text-primary text-balance">
-              To bring strategy, content, film, audio, ads, and live events
-              under one roof<span className="text-[#FF0000]">.</span>
+            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.6rem] text-primary text-balance">
+              Founded by Flora Nnamaka to help ambitious businesses grow<span className="text-[#FF0000]">.</span>
             </h2>
-            <p className="text-base text-secondary leading-relaxed max-w-[54ch]">
-              We exist so growing brands get sharp, connected work without
-              chasing separate agencies, repeating their story four times, or
-              watching good ideas lose their edge along the way.
-            </p>
+            <div className="space-y-4 text-base text-secondary leading-[1.68] max-w-[58ch]">
+              <p>
+                <strong className="text-primary font-semibold">{BRAND_INFO.legalName}</strong> is a marketing and business growth company founded by{' '}
+                <strong className="text-primary font-semibold">{BRAND_INFO.founder}</strong>, a marketer and strategist with over six years of experience helping businesses build their brands, strengthen their digital presence and acquire customers.
+              </p>
+              <p>
+                Our experience spans energy, technology, hospitality, beauty, real estate and importation. From developing strategies and creating content to managing social media, executing advertising campaigns, positioning brands and producing media, we bring together the skills required to help businesses grow.
+              </p>
+              <p>
+                At Circle HQ, we combine strategic thinking, creativity, data-driven marketing and emerging technology to deliver practical solutions that deliver the results you desire.
+              </p>
+            </div>
           </article>
 
-          {/* Vision Statement */}
+          {/* Our Approach */}
           <article className="space-y-5 pt-10 border-t border-hairline lg:pt-0 lg:border-t-0 lg:pl-4">
             <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              02 · Vision statement
+              02 · Our Approach
             </p>
-            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.65rem] text-primary text-balance">
-              To be the partner ambitious brands in Lagos and beyond trust to be
-              seen, heard, and remembered
-              <span className="text-[#FF0000]">.</span>
+            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.6rem] text-primary text-balance">
+              Well-rounded marketing, that delivers results<span className="text-[#FF0000]">.</span>
             </h2>
-            <p className="text-base text-secondary leading-relaxed max-w-[54ch]">
-              We are building a studio known for honesty, direct teamwork, and
-              creative work that lasts long after the campaign ends—one real
-              brand partnership at a time.
-            </p>
+            <div className="space-y-4 text-base text-secondary leading-[1.68] max-w-[58ch]">
+              <p>
+                We bring together marketing strategy, content development, advertising, production and event promotion.
+              </p>
+              <p>
+                This allows us to approach projects with a broader understanding of what a brand needs, rather than treating every marketing activity as an isolated task.
+              </p>
+              <p>
+                Whether you need ongoing marketing support, a specific campaign or production for a project, we can build an approach around your objectives.
+              </p>
+            </div>
+
+            {/* Key stats row */}
+            <div className="pt-6 grid grid-cols-3 gap-6 border-t border-hairline">
+              <div>
+                <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-brand-red-safe">
+                  6+ yrs
+                </p>
+                <p className="text-xs text-muted mt-1">Strategic leadership</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-primary">
+                  25+
+                </p>
+                <p className="text-xs text-muted mt-1">Brands &amp; clients served</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-primary">
+                  9+
+                </p>
+                <p className="text-xs text-muted mt-1">Industries covered</p>
+              </div>
+            </div>
           </article>
         </div>
       </section>
 
-      {/* 4 Studio Principles */}
-      <section className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline">
+      {/* =================================================================
+          3. WHAT WE BELIEVE — 4 CORE BELIEFS
+      ================================================================== */}
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <p className="font-mono-data text-xs text-brand-red-safe mb-3">
-              How we work
+          <div className="lg:col-span-4 space-y-3">
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+              What We Believe
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.05]">
-              Four simple rules that shape every project.
+              Marketing that delivers on its promise.
             </h2>
+            <p className="text-sm sm:text-base text-secondary leading-relaxed">
+              Every brand has a goal. Our job is to produce the results that achieve that goal.
+            </p>
           </div>
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
             {STUDIO_PRINCIPLES.map((p) => (
-              <div
-                key={p.index}
-                className="space-y-3 border-t border-hairline pt-5"
-              >
+              <div key={p.index} className="space-y-3 border-t border-hairline pt-5">
                 <span className="font-mono-data text-xs text-brand-red-safe">
                   {p.index}
                 </span>
@@ -265,19 +292,21 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Dark Pinned Horizontal 3-Act Method Showcase (01 / 02 / 03) */}
+      {/* Dark Pinned Horizontal 3-Act Method Showcase */}
       <HorizontalActsBand />
 
-      {/* Core Studio Units (Honest — zero fake team names) */}
-      <section className="bg-surface border-y border-hairline py-20 md:py-28">
-        <div className="max-w-380 mx-auto px-6 md:px-12">
+      {/* =================================================================
+          4. FOUR CONNECTED CAPABILITY UNITS
+      ================================================================== */}
+      <section className="bg-surface border-b border-hairline py-20 md:py-28">
+        <div className="max-w-[1520px] mx-auto px-6 md:px-12">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-hairline">
             <div>
-              <p className="font-mono-data text-xs text-brand-red-safe mb-3">
-                Our team structure
+              <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe mb-3">
+                How We Operate
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em]">
-                Four connected units<span className="text-[#FF0000]">.</span>
+                Four connected disciplines<span className="text-[#FF0000]">.</span>
               </h2>
             </div>
             <p className="text-xs font-mono-data text-muted">
@@ -294,7 +323,7 @@ export function AboutPage() {
                 <span className="md:col-span-1 font-mono-data text-xs text-brand-red-safe pt-1">
                   {item.index}
                 </span>
-                <h3 className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                <h3 className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
                   {item.unit}
                 </h3>
                 <p className="md:col-span-4 text-sm sm:text-base text-primary font-medium leading-relaxed">
@@ -309,56 +338,80 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Studio Office & Founding Partner CTA */}
-      <section className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28">
+      {/* =================================================================
+          5. INDUSTRIES WE SERVE + CLIENT LOGOS
+      ================================================================== */}
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-24 border-b border-hairline">
+        <div className="space-y-8">
+          <div className="space-y-2">
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+              Industries We Serve
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
+              Our experience includes:
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {INDUSTRIES_SERVED.map((ind) => (
+              <span
+                key={ind}
+                className="px-5 py-3 rounded-full bg-surface border border-hairline text-sm sm:text-base font-medium text-primary"
+              >
+                {ind}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClientLogosSection />
+
+      {/* =================================================================
+          6. CLOSING — LET'S BUILD SOMETHING WORTH REMEMBERING
+      ================================================================== */}
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="font-mono-data text-xs text-brand-red-safe">
+          <div className="lg:col-span-5 space-y-6">
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
               Where to find us
             </p>
             <div className="divide-y divide-hairline border-y border-hairline">
               {OFFICES.map((office) => (
                 <div key={office.city} className="py-6 space-y-1.5">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                    {office.city}
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
+                    {office.city}, Nigeria
                   </h3>
-                  <p className="text-sm sm:text-base text-secondary">
-                    {office.address}
-                  </p>
-                  <p className="font-mono-data text-xs text-muted">
-                    {office.note}
-                  </p>
+                  <p className="text-sm sm:text-base text-secondary">{BRAND_INFO.shortName}</p>
+                  <p className="font-mono-data text-xs text-muted">{office.note}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-6 lg:pl-12 space-y-6 lg:pt-8">
-            <p className="font-mono-data text-xs text-brand-red-safe">
-              Now booking · Founding partners
+          <div className="lg:col-span-7 lg:pl-12 space-y-6 lg:pt-4">
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+              {BRAND_INFO.tagline}
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02]">
-              Ready to make your brand seen, heard and remembered
-              <span className="text-[#FF0000]">?</span>
+              Let’s build something worth remembering<span className="text-[#FF0000]">.</span>
             </h2>
-            <p className="text-base text-secondary leading-relaxed max-w-lg">
-              We are just starting out and keeping our partner list small on
-              purpose. Every founding brand gets direct access to our whole team
-              from day one.
+            <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-xl">
+              If you’re looking for a marketing partner who understands both the creative and strategic sides of marketing, we’d like to hear from you.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <CircleLink
                 to="/contact"
-                className="inline-flex items-center gap-2 px-7 h-12 rounded-full bg-[#FF0000] text-white text-sm font-medium hover:bg-[#cc0000] transition-colors"
+                className="inline-flex items-center gap-2 px-8 h-12 rounded-full bg-[#FF0000] text-white text-sm font-semibold hover:bg-[#cc0000] transition-colors"
               >
-                <span>Start a brief</span>
-                <ArrowUpRight size={16} />
+                <span>Work With Us</span>
+                <ArrowRight size={16} />
               </CircleLink>
               <CircleLink
-                to="/services"
+                to="/work"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-primary border-b border-hairline-strong pb-1 hover:border-[#FF0000] transition-colors"
               >
-                <span>See all 7 services</span>
+                <span>Explore Our Work</span>
                 <ArrowUpRight size={14} className="text-brand-red-safe" />
               </CircleLink>
             </div>

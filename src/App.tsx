@@ -8,6 +8,7 @@ import { RouterProvider, useRouter } from '@/context/RouterContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { SERVICES, type ServiceSlug } from '@/data/siteConfig';
 import { AboutPage } from '@/pages/AboutPage';
+import { CaseStudyDetailPage } from '@/pages/CaseStudyDetailPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { HomePage } from '@/pages/HomePage';
 import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
@@ -35,8 +36,12 @@ function AppShell() {
       const valid = SERVICES.some((s) => s.slug === slug);
       return valid ? <ServiceDetailPage slug={slug} /> : <ServicesPage />;
     }
-    if (path === '/work' || path.startsWith('/work/')) {
+    if (path === '/work') {
       return <WorkPage />;
+    }
+    if (path.startsWith('/work/')) {
+      const slug = path.replace('/work/', '').split('/')[0];
+      return <CaseStudyDetailPage slug={slug} />;
     }
     if (path === '/about') {
       return <AboutPage />;

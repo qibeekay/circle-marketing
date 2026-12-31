@@ -70,9 +70,9 @@ export function ServicePreviewWidget({ service }: ServicePreviewWidgetProps) {
     return (
       <div className="bg-elevated p-6 sm:p-8 rounded-sm border border-hairline space-y-6">
         <div className="flex items-baseline justify-between gap-4">
-          <p className="font-mono-data text-xs text-muted">Illustrative channel pacing</p>
+          <p className="font-mono-data text-xs text-muted">Illustrative channel allocation</p>
           <span className="font-mono-data text-lg font-semibold text-primary">
-            £{budget}k / mo
+            ₦{(budget * 20).toLocaleString()}k / campaign
           </span>
         </div>
 
@@ -91,9 +91,9 @@ export function ServicePreviewWidget({ service }: ServicePreviewWidgetProps) {
 
         <div className="space-y-3">
           {[
-            { label: 'Paid Social (Meta, TikTok, LinkedIn)', pct: socialPct },
-            { label: 'High-Intent Search & YouTube', pct: searchPct },
-            { label: 'Retargeting & Display', pct: displayPct },
+            { label: 'Meta Advertising (Facebook & Instagram)', pct: socialPct },
+            { label: 'Google Search & YouTube Advertising', pct: searchPct },
+            { label: 'LinkedIn & Funnel Retargeting', pct: displayPct },
           ].map((row) => (
             <div key={row.label} className="space-y-1.5">
               <div className="flex justify-between text-xs text-secondary">

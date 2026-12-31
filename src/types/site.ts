@@ -44,7 +44,9 @@ export interface ServiceDefinition {
   act: ServiceAct;
   headline: string;
   summary: string;
+  homeSummary: string;
   description: string;
+  objective: string;
   image: ImageSource;
   imageAlt: string;
   accentLabel: string;
@@ -76,19 +78,81 @@ export interface OfficeLocation {
   note: string;
 }
 
-export interface CampaignPlaybook {
+export interface ClientLogo {
+  id: string;
+  name: string;
+  industry: string;
+  webpSrc: string;
+  pngSrc: string;
+  darkSurface?: boolean;
+}
+
+export interface CaseStudyGalleryItem {
+  id: string;
+  category:
+    | 'Podcast & Studio'
+    | 'Social & Platform Growth'
+    | 'Industry Events & Speaking'
+    | 'Publication Features';
+  title: string;
+  caption: string;
+  image: ImageSource;
+  aspect?: 'landscape' | 'portrait' | 'wide';
+}
+
+export interface CaseStudyMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface CaseStudyStrategyPillar {
+  title: string;
+  description: string;
+}
+
+export interface CaseStudyResultHighlight {
+  title: string;
+  description: string;
+}
+
+export interface CaseStudy {
   slug: string;
+  index: string;
+  client: string;
+  title: string;
+  tagline: string;
+  industry: string;
+  location: string;
+  heroImage: ImageSource;
+  heroAlt: string;
+  summary: string;
+  challenge: string[];
+  strategyIntro: string;
+  strategyPillars: CaseStudyStrategyPillar[];
+  involvement: string[];
+  metrics: CaseStudyMetric[];
+  resultHighlights: CaseStudyResultHighlight[];
+  mediaPlacements: string[];
+  serviceSlugs: ServiceSlug[];
+  serviceLabels: string[];
+  gallery: CaseStudyGalleryItem[];
+}
+
+export interface OtherPortfolioProject {
+  id: string;
   index: string;
   title: string;
   category: string;
   summary: string;
-  deliverableHighlight: string;
-  timeline: string;
+  detail: string;
+  highlights: string[];
   serviceSlugs: ServiceSlug[];
   serviceLabels: string[];
+  primaryService: ServiceSlug;
   coverImage: ImageSource;
   coverAlt: string;
-  primaryService: ServiceSlug;
+  proofImages?: { image: ImageSource; caption: string }[];
 }
 
 export interface StudioRole {

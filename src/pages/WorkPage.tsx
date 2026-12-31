@@ -1,73 +1,61 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ArrowRight, ArrowUpRight, LayoutGrid, List } from "lucide-react";
-import { BRAND_INFO, CAMPAIGN_PLAYBOOKS, SERVICES } from "@/data/siteConfig";
-import type { ServiceSlug } from "@/types/site";
-import { CircleLink } from "@/context/RouterContext";
-import { MotionImage } from "@/components/ui/MotionImage";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { WorkContainerWireframe } from "@/components/visuals/WorkContainerWireframe";
-import { smoothScrollTo } from "@/utils/smoothScroll";
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { FEATURED_CASE_STUDY, OTHER_PROJECTS } from '@/data/siteConfig';
+import { PORTFOLIO_IMAGES } from '@/data/portfolioAssets';
+import { CircleLink } from '@/context/RouterContext';
+import { MotionImage } from '@/components/ui/MotionImage';
+import { MagneticButton } from '@/components/ui/MagneticButton';
+import { WorkContainerWireframe } from '@/components/visuals/WorkContainerWireframe';
+import { ClientLogosSection } from '@/components/sections/ClientLogosSection';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 export function WorkPage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [selectedService, setSelectedService] = useState<"all" | ServiceSlug>(
-    "all",
-  );
-  const [viewMode, setViewMode] = useState<"gallery" | "index">("gallery");
-
-  const filtered =
-    selectedService === "all"
-      ? CAMPAIGN_PLAYBOOKS
-      : CAMPAIGN_PLAYBOOKS.filter((pb) =>
-          pb.serviceSlugs.includes(selectedService),
-        );
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      tl.from(".work-hero-meta", {
+      tl.from('.work-hero-meta', {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          ".work-hero-word",
+          '.work-hero-word',
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          "-=0.45",
+          '-=0.45'
         )
         .from(
-          ".work-hero-wireframe",
+          '.work-hero-wireframe',
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: "power3.out",
+            ease: 'power3.out',
           },
-          "-=0.85",
+          '-=0.85'
         )
         .from(
-          ".work-hero-bottom",
+          '.work-hero-bottom',
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          "-=0.65",
+          '-=0.65'
         );
     }, rootRef);
 
@@ -75,15 +63,14 @@ export function WorkPage() {
   }, []);
 
   const handleScrollDown = () => {
-    smoothScrollTo("#work-playbooks", { offset: -96 });
+    smoothScrollTo('#featured-case-study', { offset: -88 });
   };
 
   return (
-    <div
-      ref={rootRef}
-      className="bg-canvas text-primary min-h-screen overflow-x-clip"
-    >
-      {/* WORK HERO — Editorial Geist Type + Interactive Shipping Container Wireframe */}
+    <div ref={rootRef} className="bg-canvas text-primary min-h-screen overflow-x-clip">
+      {/* =================================================================
+          1. WORK HERO — OUR WORK
+      ================================================================== */}
       <section className="relative min-h-[92svh] flex flex-col justify-between pt-28 md:pt-32 pb-14 md:pb-20 px-6 md:px-12 overflow-hidden border-b border-hairline">
         <WorkContainerWireframe className="work-hero-wireframe absolute inset-0 w-full h-full z-0" />
 
@@ -94,37 +81,35 @@ export function WorkPage() {
           06.4541° N · 03.3947° E — LAGOS
         </span>
 
-        <div className="relative z-10 max-w-380 w-full mx-auto flex items-center justify-between">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex items-center justify-between">
           <span className="work-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted">
-            ( Work · Playbooks )
+            ( Our Work · Portfolio )
           </span>
           <button
             type="button"
             onClick={handleScrollDown}
             className="work-hero-meta font-mono-data text-[11px] uppercase tracking-[0.12em] text-muted hover:text-brand-red-safe transition-colors"
           >
-            ( Scroll )
+            ( Scroll ↓ )
           </button>
         </div>
 
-        <div className="relative z-10 max-w-380 w-full mx-auto py-12 md:py-16">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto py-12 md:py-16">
           <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[clamp(2.85rem,9.2vw,8.6rem)] text-primary select-none">
             <span className="block overflow-hidden">
-              <span className="work-hero-word block">First work</span>
+              <span className="work-hero-word block">The work</span>
             </span>
             <span className="block overflow-hidden md:pl-[12vw]">
               <span className="work-hero-word block">
-                ready to ship<span className="text-[#FF0000]">.</span>
+                speaks<span className="text-[#FF0000]">.</span>
               </span>
             </span>
           </h1>
         </div>
 
-        <div className="relative z-10 max-w-380 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
-          <p className="work-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[44ch]">
-            {BRAND_INFO.shortName} is just starting out, so we won’t fill this
-            page with fake clients or made-up numbers. Below are the campaign
-            playbooks we are built to run—ready for our first real partners.
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+          <p className="work-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.52] max-w-[46ch]">
+            A look at the brands, campaigns, content and projects we’ve worked on. We believe the best way to demonstrate what we do is to show you.
           </p>
 
           <div className="work-hero-bottom shrink-0 self-start sm:self-end">
@@ -133,7 +118,7 @@ export function WorkPage() {
                 to="/contact"
                 className="inline-flex items-center gap-3 px-7 h-12 rounded-full bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] text-sm font-medium hover:bg-[#FF0000] hover:text-white dark:hover:bg-[#FF0000] dark:hover:text-white transition-colors whitespace-nowrap"
               >
-                <span>Start a brief</span>
+                <span>Let’s Work Together</span>
                 <ArrowRight size={15} />
               </CircleLink>
             </MagneticButton>
@@ -141,209 +126,273 @@ export function WorkPage() {
         </div>
       </section>
 
+      {/* =================================================================
+          2. FEATURED CASE STUDY — THE ENERGY HACK PODCAST (Design Note #4)
+      ================================================================== */}
       <section
-        id="work-playbooks"
-        className="max-w-380 mx-auto px-6 md:px-12 pt-14 pb-10 border-b border-hairline scroll-mt-24"
+        id="featured-case-study"
+        className="bg-[#0B0B0A] text-[#F2F0EC] py-20 md:py-28 px-6 md:px-12 border-b border-white/12 scroll-mt-20"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <p className="font-mono-data text-xs text-brand-red-safe">
-            Playbooks &amp; formats · Ready for founding partners
-          </p>
+        <div className="max-w-[1520px] mx-auto space-y-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
+            <div className="space-y-3 max-w-3xl">
+              <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-[#FF4D4D]">
+                Featured Case Study · {FEATURED_CASE_STUDY.industry}
+              </p>
+              <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.04em] leading-[0.95] text-white">
+                {FEATURED_CASE_STUDY.title}
+                <span className="text-[#FF0000]">.</span>
+              </h2>
+              <p className="text-lg sm:text-xl text-white/75 leading-snug">
+                Building a recognisable voice in Nigeria’s energy industry.
+              </p>
+            </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode("gallery")}
-              aria-label="Gallery view"
-              className={`px-4 h-9 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
-                viewMode === "gallery"
-                  ? "bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent"
-                  : "border-hairline-strong text-secondary hover:text-primary"
-              }`}
+            <CircleLink
+              to={`/work/${FEATURED_CASE_STUDY.slug}`}
+              data-cursor="Explore"
+              className="inline-flex items-center gap-2.5 px-8 h-13 rounded-full bg-[#FF0000] text-white text-sm font-semibold hover:bg-[#cc0000] transition-colors shrink-0 self-start lg:self-auto"
             >
-              <LayoutGrid size={14} />
-              <span>Plates</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("index")}
-              aria-label="Index view"
-              className={`px-4 h-9 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
-                viewMode === "index"
-                  ? "bg-[#111110] text-[#F2F0EC] dark:bg-[#F2F0EC] dark:text-[#111110] border-transparent"
-                  : "border-hairline-strong text-secondary hover:text-primary"
-              }`}
-            >
-              <List size={14} />
-              <span>Index</span>
-            </button>
+              <span>Explore the Case Study</span>
+              <ArrowRight size={16} />
+            </CircleLink>
           </div>
-        </div>
 
-        {/* Service Filter Bar */}
-        <div className="mt-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button
-            type="button"
-            onClick={() => setSelectedService("all")}
-            className={`px-4 h-9 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-              selectedService === "all"
-                ? "bg-[#FF0000] text-white"
-                : "border border-hairline text-secondary hover:text-primary"
-            }`}
-          >
-            All ({CAMPAIGN_PLAYBOOKS.length})
-          </button>
-          {SERVICES.map((srv) => (
-            <button
-              key={srv.slug}
-              type="button"
-              onClick={() => setSelectedService(srv.slug)}
-              className={`px-4 h-9 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                selectedService === srv.slug
-                  ? "bg-[#FF0000] text-white"
-                  : "border border-hairline text-secondary hover:text-primary"
-              }`}
-            >
-              {srv.shortTitle}
-            </button>
-          ))}
+          {/* Showcase Visual Mosaic + Involvement & Results */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <CircleLink
+                to={`/work/${FEATURED_CASE_STUDY.slug}`}
+                data-cursor="Case Study"
+                className="group block rounded-md overflow-hidden border border-white/15 bg-[#141412]"
+              >
+                <MotionImage
+                  src={FEATURED_CASE_STUDY.heroImage}
+                  alt={FEATURED_CASE_STUDY.heroAlt}
+                  sizes="(max-width: 1024px) 92vw, 56vw"
+                  fallbackTitle={FEATURED_CASE_STUDY.title}
+                  wrapperClassName="w-full aspect-[16/11]"
+                  className="w-full h-full object-cover group-hover:scale-[1.03]"
+                />
+              </CircleLink>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div className="rounded-md overflow-hidden border border-white/12 bg-[#141412] aspect-[4/5]">
+                  <MotionImage
+                    src={PORTFOLIO_IMAGES.ehYoutubeProof}
+                    alt="YouTube 14,400+ subscribers proof"
+                    sizes="(max-width: 1024px) 30vw, 18vw"
+                    wrapperClassName="w-full h-full"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-md overflow-hidden border border-white/12 bg-[#141412] aspect-[4/5]">
+                  <MotionImage
+                    src={PORTFOLIO_IMAGES.ehPressNairametrics}
+                    alt="Nairametrics press feature"
+                    sizes="(max-width: 1024px) 30vw, 18vw"
+                    wrapperClassName="w-full h-full"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-md overflow-hidden border border-white/12 bg-[#141412] aspect-[4/5]">
+                  <MotionImage
+                    src={PORTFOLIO_IMAGES.ehPressBusinessday}
+                    alt="BusinessDay press feature"
+                    sizes="(max-width: 1024px) 30vw, 18vw"
+                    wrapperClassName="w-full h-full"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-8">
+              <p className="text-base text-white/75 leading-relaxed">
+                {FEATURED_CASE_STUDY.summary}
+              </p>
+
+              {/* Metrics Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                {FEATURED_CASE_STUDY.metrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="p-4.5 rounded-md bg-white/[0.04] border border-white/10 space-y-1"
+                  >
+                    <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#FF4D4D]">
+                      {m.value}
+                    </p>
+                    <p className="text-xs sm:text-sm font-medium text-white">{m.label}</p>
+                    <p className="text-[11px] text-white/50">{m.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Our Involvement */}
+              <div className="space-y-3 pt-2 border-t border-white/12">
+                <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[#FF4D4D]">
+                  Our Involvement
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {FEATURED_CASE_STUDY.involvement.map((item) => (
+                    <div key={item} className="flex items-start gap-2 text-xs sm:text-sm text-white/80">
+                      <Check size={14} className="text-[#FF4D4D] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-md bg-white/[0.03] border border-white/10 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono-data text-[10px] uppercase tracking-[0.12em] text-white/50">
+                    Media Placements
+                  </p>
+                  <p className="text-sm font-semibold text-white mt-0.5">
+                    {FEATURED_CASE_STUDY.mediaPlacements.join(' & ')}
+                  </p>
+                </div>
+                <CircleLink
+                  to={`/work/${FEATURED_CASE_STUDY.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono-data uppercase tracking-[0.1em] text-[#FF4D4D] hover:text-white transition-colors"
+                >
+                  <span>14-Photo Gallery</span>
+                  <ArrowUpRight size={14} />
+                </CircleLink>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-380 mx-auto px-6 md:px-12 py-16 md:py-24">
-        {filtered.length === 0 ? (
-          <div className="py-16 text-center space-y-4">
-            <p className="text-lg font-medium text-primary">
-              No playbooks match that filter right now.
-            </p>
-            <button
-              type="button"
-              onClick={() => setSelectedService("all")}
-              className="text-sm text-brand-red-safe underline underline-offset-4"
-            >
-              Reset filter
-            </button>
-          </div>
-        ) : viewMode === "gallery" ? (
-          <div className="space-y-20 md:space-y-28">
-            {filtered.map((pb, i) => {
-              const isWide = i % 3 === 0;
-              return (
-                <CircleLink
-                  key={pb.slug}
-                  to={`/services/${pb.primaryService}`}
-                  data-cursor="Explore"
-                  className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
-                >
-                  <div
-                    className={`${
-                      isWide
-                        ? "lg:col-span-8"
-                        : i % 2 === 0
-                          ? "lg:col-span-7"
-                          : "lg:col-span-7 lg:order-2"
-                    }`}
-                  >
+      {/* =================================================================
+          3. OTHER PROJECTS — PAID ADS, EVENT COVERAGE & BRAND CAMPAIGNS
+      ================================================================== */}
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-b border-hairline">
+        <div className="space-y-3 max-w-2xl pb-14 border-b border-hairline">
+          <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+            Other Projects
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02]">
+            Campaigns, paid acquisition &amp; live event coverage<span className="text-[#FF0000]">.</span>
+          </h2>
+        </div>
+
+        <div className="divide-y divide-hairline">
+          {OTHER_PROJECTS.map((proj, i) => {
+            const reverse = i % 2 === 1;
+            return (
+              <article
+                key={proj.id}
+                className="py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+              >
+                <div className={`lg:col-span-7 space-y-4 ${reverse ? 'lg:order-2' : ''}`}>
+                  <div className="rounded-md overflow-hidden border border-hairline bg-[#0E0E0D]">
                     <MotionImage
-                      src={pb.coverImage}
-                      alt={pb.coverAlt}
-                      sizes={
-                        isWide
-                          ? "(max-width: 1024px) 92vw, 66vw"
-                          : "(max-width: 1024px) 92vw, 58vw"
-                      }
-                      fallbackTitle={pb.title}
-                      wrapperClassName={`w-full rounded-sm ${
-                        isWide ? "aspect-[16/10]" : "aspect-[4/3]"
-                      }`}
-                      className="w-full h-full object-cover group-hover:scale-105"
+                      src={proj.coverImage}
+                      alt={proj.coverAlt}
+                      sizes="(max-width: 1024px) 92vw, 56vw"
+                      fallbackTitle={proj.title}
+                      wrapperClassName="w-full aspect-[16/10]"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
-                  <div
-                    className={`space-y-4 pb-2 border-b border-hairline ${
-                      isWide
-                        ? "lg:col-span-4"
-                        : i % 2 === 0
-                          ? "lg:col-span-5"
-                          : "lg:col-span-5 lg:order-1"
-                    }`}
-                  >
-                    <p className="font-mono-data text-xs text-muted">
-                      {pb.index} · {pb.category} · {pb.timeline}
-                    </p>
-                    <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-none group-hover:text-brand-red-safe transition-colors">
-                      {pb.title}
-                    </h2>
-                    <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                      {pb.summary}
-                    </p>
-                    <div className="pt-2 flex items-center justify-between gap-4">
-                      <span className="font-mono-data text-sm text-brand-red-safe">
-                        {pb.deliverableHighlight}
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className="text-muted group-hover:text-[#FF0000]"
-                      />
+                  {proj.proofImages && proj.proofImages.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {proj.proofImages.map((pf) => (
+                        <figure
+                          key={pf.caption}
+                          className="rounded-md overflow-hidden border border-hairline bg-surface flex flex-col justify-between"
+                        >
+                          <div className="w-full aspect-[16/10] bg-[#0E0E0D] overflow-hidden">
+                            <MotionImage
+                              src={pf.image}
+                              alt={pf.caption}
+                              sizes="(max-width: 1024px) 90vw, 28vw"
+                              wrapperClassName="w-full h-full"
+                              className="w-full h-full object-contain p-2"
+                            />
+                          </div>
+                          <figcaption className="p-3.5 text-xs text-secondary border-t border-hairline">
+                            {pf.caption}
+                          </figcaption>
+                        </figure>
+                      ))}
                     </div>
-                  </div>
-                </CircleLink>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="divide-y divide-hairline border-y border-hairline">
-            {filtered.map((pb) => (
-              <CircleLink
-                key={pb.slug}
-                to={`/services/${pb.primaryService}`}
-                data-cursor="Explore"
-                className="group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-7 transition-colors"
-              >
-                <span className="md:col-span-1 font-mono-data text-xs text-brand-red-safe">
-                  {pb.index}
-                </span>
-                <span className="md:col-span-4 font-display text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-brand-red-safe group-hover:translate-x-1.5 transition-all">
-                  {pb.title}
-                </span>
-                <span className="md:col-span-2 text-sm text-secondary">
-                  {pb.category}
-                </span>
-                <span className="md:col-span-3 text-xs font-mono-data text-muted">
-                  {pb.serviceLabels.join(" · ")}
-                </span>
-                <span className="md:col-span-2 text-sm font-mono-data text-brand-red-safe md:text-right flex items-center md:justify-end gap-2">
-                  <span>{pb.timeline}</span>
-                  <ArrowUpRight size={15} />
-                </span>
-              </CircleLink>
-            ))}
-          </div>
-        )}
+                  )}
+                </div>
 
-        {/* Honest Founding Partner CTA */}
-        <div className="mt-24 pt-14 border-t border-hairline flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="max-w-xl space-y-3">
-            <p className="font-mono-data text-xs text-brand-red-safe">
-              Real case studies start here
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
-              Want to be our first featured story?
-            </h2>
-            <p className="text-sm sm:text-base text-secondary leading-relaxed">
-              Share your launch, product, or event goal. Founding partners get
-              direct access to our whole team from day one.
-            </p>
-          </div>
-          <CircleLink
-            to="/contact"
-            className="inline-flex items-center gap-2 px-7 h-12 rounded-full bg-[#FF0000] text-white text-sm font-medium hover:bg-[#cc0000] transition-colors shrink-0 self-start md:self-auto"
-          >
-            <span>Start a brief</span>
-            <ArrowUpRight size={16} />
-          </CircleLink>
+                <div className={`lg:col-span-5 space-y-5 ${reverse ? 'lg:order-1' : ''}`}>
+                  <p className="font-mono-data text-xs uppercase tracking-[0.12em] text-brand-red-safe">
+                    {proj.index} · {proj.category}
+                  </p>
+                  <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.05]">
+                    {proj.title}
+                  </h3>
+                  <p className="text-base text-primary/90 leading-relaxed">
+                    {proj.summary}
+                  </p>
+                  <p className="text-sm text-secondary leading-relaxed">
+                    {proj.detail}
+                  </p>
+
+                  <ul className="space-y-2.5 pt-2">
+                    {proj.highlights.map((hl) => (
+                      <li key={hl} className="flex items-start gap-2.5 text-sm text-primary">
+                        <Check size={15} className="text-brand-red-safe shrink-0 mt-0.5" />
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="pt-4 flex flex-wrap items-center gap-4">
+                    <CircleLink
+                      to={`/services/${proj.primaryService}`}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-primary border-b border-hairline-strong pb-1 hover:border-[#FF0000] transition-colors"
+                    >
+                      <span>Explore {proj.serviceLabels[0]}</span>
+                      <ArrowUpRight size={15} className="text-brand-red-safe" />
+                    </CircleLink>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      </section>
+
+      {/* =================================================================
+          4. BRANDS WE'VE WORKED WITH — LOGOS ONLY (Page 4 & Design Note #7)
+      ================================================================== */}
+      <ClientLogosSection
+        eyebrow="Brands We’ve Worked With"
+        heading="A selection of brands and projects from our portfolio."
+        subheading="Over 25 clients supported across energy, real estate, beauty, technology, hospitality, entertainment and trade."
+      />
+
+      {/* =================================================================
+          5. CLOSING — YOUR BRAND COULD BE OUR NEXT PROJECT
+      ================================================================== */}
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div className="max-w-xl space-y-3">
+          <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+            Start a Project
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.03]">
+            Your brand could be our next project<span className="text-[#FF0000]">.</span>
+          </h2>
+          <p className="text-sm sm:text-base text-secondary leading-relaxed">
+            Tell us about your brand, campaign, podcast or event goals and let’s build an approach that delivers measurable results.
+          </p>
+        </div>
+        <CircleLink
+          to="/contact"
+          className="inline-flex items-center gap-2.5 px-8 h-13 rounded-full bg-[#FF0000] text-white text-sm font-semibold hover:bg-[#cc0000] transition-colors shrink-0 self-start md:self-auto"
+        >
+          <span>Let’s Work Together</span>
+          <ArrowRight size={16} />
+        </CircleLink>
       </section>
     </div>
   );
