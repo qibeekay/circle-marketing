@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Check, ArrowRight, RotateCcw } from 'lucide-react';
-import { BRAND_INFO, OFFICES, SERVICES } from '@/data/siteConfig';
+import { BRAND_INFO, SERVICES } from '@/data/siteConfig';
 import { useRouter } from '@/context/RouterContext';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ContactTelephoneWireframe } from '@/components/visuals/ContactTelephoneWireframe';
@@ -244,20 +244,34 @@ export function ContactPage() {
 
             <div>
               <p className="font-mono-data text-[11px] uppercase tracking-[0.1em] text-muted mb-1">
-                Phone / WhatsApp
+                Location
               </p>
-              <p className="text-sm text-secondary">{BRAND_INFO.phone}</p>
+              <p className="text-sm text-secondary leading-relaxed">
+                {BRAND_INFO.studioLocation}
+              </p>
+              <p className="font-mono-data text-[11px] text-muted mt-1">
+                {BRAND_INFO.hours}
+              </p>
             </div>
 
-            {OFFICES.map((o) => (
-              <div key={o.city}>
-                <p className="font-mono-data text-[11px] uppercase tracking-[0.1em] text-muted mb-1">
-                  Location
-                </p>
-                <p className="text-sm text-secondary leading-relaxed">{o.address}</p>
-                <p className="font-mono-data text-[11px] text-muted mt-1">{BRAND_INFO.hours}</p>
+            <div>
+              <p className="font-mono-data text-[11px] uppercase tracking-[0.1em] text-muted mb-2">
+                Social
+              </p>
+              <div className="flex flex-wrap items-center gap-5">
+                {BRAND_INFO.socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary border-b border-hairline-strong pb-0.5 hover:border-[#FF0000] hover:text-brand-red-safe transition-colors"
+                  >
+                    <span>{social.label}</span>
+                  </a>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
 
           <div className="p-6 rounded-md bg-surface border border-hairline space-y-1.5">

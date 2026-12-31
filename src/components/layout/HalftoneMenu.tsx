@@ -261,8 +261,26 @@ export function HalftoneMenu({
 
             <div className="pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-sm text-white/70">
               <div>
-                <p className="text-white font-medium">{BRAND_INFO.email}</p>
+                <a
+                  href={`mailto:${BRAND_INFO.email}`}
+                  className="text-white font-medium hover:text-[#FF4D4D] transition-colors"
+                >
+                  {BRAND_INFO.email}
+                </a>
                 <p className="mt-1">{BRAND_INFO.studioLocation}</p>
+                <div className="flex items-center gap-4 mt-2.5 text-xs font-mono-data uppercase tracking-[0.1em]">
+                  {BRAND_INFO.socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/65 hover:text-[#FF4D4D] transition-colors"
+                    >
+                      {social.label} ↗
+                    </a>
+                  ))}
+                </div>
               </div>
               <p className="font-mono-data text-xs text-white/45">
                 {BRAND_INFO.hours}

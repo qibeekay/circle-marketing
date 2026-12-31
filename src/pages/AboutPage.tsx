@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   BRAND_INFO,
   INDUSTRIES_SERVED,
-  OFFICES,
   STUDIO_PRINCIPLES,
   STUDIO_ROLES,
 } from '@/data/siteConfig';
@@ -183,22 +182,24 @@ export function AboutPage() {
       </section>
 
       {/* =================================================================
-          2. WHO WE ARE & OUR APPROACH
+          2. WHO WE ARE (Page 4)
       ================================================================== */}
       <section
-        aria-label="Who We Are and Our Approach"
+        aria-label="Who We Are"
         className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Who We Are */}
-          <article className="space-y-5 lg:pr-10 lg:border-r lg:border-hairline">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 space-y-4">
             <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              01 · Who We Are
+              Who We Are
             </p>
-            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.6rem] text-primary text-balance">
+            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-primary text-balance">
               Founded by Flora Nnamaka to help ambitious businesses grow<span className="text-[#FF0000]">.</span>
             </h2>
-            <div className="space-y-4 text-base text-secondary leading-[1.68] max-w-[58ch]">
+          </div>
+
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-4 text-base sm:text-lg text-secondary leading-[1.68]">
               <p>
                 <strong className="text-primary font-semibold">{BRAND_INFO.legalName}</strong> is a marketing and business growth company founded by{' '}
                 <strong className="text-primary font-semibold">{BRAND_INFO.founder}</strong>, a marketer and strategist with over six years of experience helping businesses build their brands, strengthen their digital presence and acquire customers.
@@ -210,29 +211,7 @@ export function AboutPage() {
                 At Circle HQ, we combine strategic thinking, creativity, data-driven marketing and emerging technology to deliver practical solutions that deliver the results you desire.
               </p>
             </div>
-          </article>
 
-          {/* Our Approach */}
-          <article className="space-y-5 pt-10 border-t border-hairline lg:pt-0 lg:border-t-0 lg:pl-4">
-            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              02 · Our Approach
-            </p>
-            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.6rem] text-primary text-balance">
-              Well-rounded marketing, that delivers results<span className="text-[#FF0000]">.</span>
-            </h2>
-            <div className="space-y-4 text-base text-secondary leading-[1.68] max-w-[58ch]">
-              <p>
-                We bring together marketing strategy, content development, advertising, production and event promotion.
-              </p>
-              <p>
-                This allows us to approach projects with a broader understanding of what a brand needs, rather than treating every marketing activity as an isolated task.
-              </p>
-              <p>
-                Whether you need ongoing marketing support, a specific campaign or production for a project, we can build an approach around your objectives.
-              </p>
-            </div>
-
-            {/* Key stats row */}
             <div className="pt-6 grid grid-cols-3 gap-6 border-t border-hairline">
               <div>
                 <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-brand-red-safe">
@@ -253,12 +232,12 @@ export function AboutPage() {
                 <p className="text-xs text-muted mt-1">Industries covered</p>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
       {/* =================================================================
-          3. WHAT WE BELIEVE — 4 CORE BELIEFS
+          3. WHAT WE BELIEVE — 4 CORE BELIEFS (Pages 4–5)
       ================================================================== */}
       <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -288,6 +267,37 @@ export function AboutPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================
+          4. OUR APPROACH (Page 5) + 3-ACT METHOD + CAPABILITY UNITS
+      ================================================================== */}
+      <section
+        aria-label="Our Approach"
+        className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
+              Our Approach
+            </p>
+            <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-primary text-balance">
+              Well-rounded marketing, that delivers results<span className="text-[#FF0000]">.</span>
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-secondary leading-[1.68]">
+            <p>
+              We bring together marketing strategy, content development, advertising, production and event promotion.
+            </p>
+            <p>
+              This allows us to approach projects with a broader understanding of what a brand needs, rather than treating every marketing activity as an isolated task.
+            </p>
+            <p>
+              Whether you need ongoing marketing support, a specific campaign or production for a project, we can build an approach around your objectives.
+            </p>
           </div>
         </div>
       </section>
@@ -390,18 +400,34 @@ export function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              Where to find us
+              Location &amp; Contact
             </p>
-            <div className="divide-y divide-hairline border-y border-hairline">
-              {OFFICES.map((office) => (
-                <div key={office.city} className="py-6 space-y-1.5">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
-                    {office.city}, Nigeria
-                  </h3>
-                  <p className="text-sm sm:text-base text-secondary">{BRAND_INFO.shortName}</p>
-                  <p className="font-mono-data text-xs text-muted">{office.note}</p>
-                </div>
-              ))}
+            <div className="border-y border-hairline py-6 space-y-3">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
+                {BRAND_INFO.studioLocation}
+              </h3>
+              <p className="text-sm sm:text-base text-secondary">
+                <a
+                  href={`mailto:${BRAND_INFO.email}`}
+                  className="hover:text-brand-red-safe transition-colors"
+                >
+                  {BRAND_INFO.email}
+                </a>
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                {BRAND_INFO.socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-data text-xs uppercase tracking-[0.1em] text-muted hover:text-brand-red-safe transition-colors"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 

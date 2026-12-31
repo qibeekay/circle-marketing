@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { BRAND_INFO, OFFICES, SERVICES } from "@/data/siteConfig";
+import { BRAND_INFO, SERVICES } from "@/data/siteConfig";
 import { CircleLogo } from "@/components/ui/CircleLogo";
 import { CircleLink } from "@/context/RouterContext";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -145,18 +145,26 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm">
               {BRAND_INFO.socialLinks.map((social) => (
                 <li key={social.label}>
-                  <CircleLink
-                    to="/contact"
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-white/75 hover:text-[#FF4D4D] transition-colors"
                   >
                     {social.label}
-                  </CircleLink>
+                  </a>
                 </li>
               ))}
             </ul>
             <div className="pt-2 space-y-1 font-mono-data text-[11px] text-white/55">
-              <p>{BRAND_INFO.email}</p>
-              <p>{BRAND_INFO.phone}</p>
+              <p>
+                <a
+                  href={`mailto:${BRAND_INFO.email}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {BRAND_INFO.email}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -164,18 +172,11 @@ export function SiteFooter() {
           <div className="space-y-4 lg:border-l lg:border-white/12 lg:pl-6 flex flex-col justify-between">
             <div className="space-y-3">
               <p className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-white/45">
-                Studio
+                Location
               </p>
-              {OFFICES.map((office) => (
-                <div key={office.city} className="space-y-1">
-                  <p className="text-sm font-medium text-white">
-                    {office.city}, Nigeria
-                  </p>
-                  <p className="text-xs text-white/60 leading-relaxed">
-                    {office.address}
-                  </p>
-                </div>
-              ))}
+              <p className="text-sm font-medium text-white">
+                {BRAND_INFO.studioLocation}
+              </p>
               <p className="font-mono-data text-[10px] text-white/45 pt-1">
                 {BRAND_INFO.hours}
               </p>

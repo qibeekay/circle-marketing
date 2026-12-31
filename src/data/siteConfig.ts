@@ -72,14 +72,19 @@ export const BRAND_INFO = {
   heroHeadline: 'We help brands get seen, heard and remembered.',
   descriptor:
     'Circle HQ Marketing is a Lagos-based marketing company helping brands connect with their audiences through strategy, content, advertising, media production and live events.',
-  email: 'marketing@circlehqcompany.com',
+  email: 'hello@circlehqcompany.com',
   phone: 'Available on enquiry · Lagos, Nigeria',
   studioLocation: 'Lagos, Nigeria',
   hours: 'Mon – Fri · 09:00 – 18:00 WAT',
   socialLinks: [
-    { label: 'Instagram', href: '/contact' },
-    { label: 'LinkedIn', href: '/contact' },
-    { label: 'YouTube', href: '/contact' },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/circlehq.company?igsh=MWl3cXFtaWk4bGV2dw%3D%3D&utm_source=qr',
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/circlehq-company',
+    },
   ],
 };
 
