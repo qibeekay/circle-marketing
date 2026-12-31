@@ -339,27 +339,43 @@ export function AboutPage() {
       </section>
 
       {/* =================================================================
-          5. INDUSTRIES WE SERVE + CLIENT LOGOS
+          5. INDUSTRIES WE SERVE — ARCHITECTURAL HAIRLINE LEDGER
       ================================================================== */}
-      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-24 border-b border-hairline">
-        <div className="space-y-8">
-          <div className="space-y-2">
+      <section className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-b border-hairline">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-4">
             <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-brand-red-safe">
-              Industries We Serve
+              More Than One Industry · 01 — 0{INDUSTRIES_SERVED.length}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
-              Our experience includes:
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02] text-primary text-balance">
+              Different industries. One standard of work<span className="text-[#FF0000]">.</span>
             </h2>
+            <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-md">
+              We’ve worked with more than 25 clients across different sectors, adapting our strategy, voice and channel mix to the realities of each market.
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {INDUSTRIES_SERVED.map((ind) => (
-              <span
+          <div className="lg:col-span-7 border-t border-hairline grid grid-cols-1 sm:grid-cols-3">
+            {INDUSTRIES_SERVED.map((ind, idx) => (
+              <div
                 key={ind}
-                className="px-5 py-3 rounded-full bg-surface border border-hairline text-sm sm:text-base font-medium text-primary"
+                className={`group py-5 px-4 border-b border-hairline flex items-baseline justify-between gap-3 transition-colors hover:bg-surface/70 ${
+                  idx % 3 !== 2 ? 'sm:border-r' : ''
+                }`}
               >
-                {ind}
-              </span>
+                <div className="flex items-baseline gap-3 min-w-0">
+                  <span className="font-mono-data text-[11px] text-brand-red-safe shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <span className="font-display text-base sm:text-lg font-bold tracking-[-0.02em] text-primary group-hover:text-brand-red-safe transition-colors">
+                    {ind}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-[#FF0000] transition-colors shrink-0"
+                />
+              </div>
             ))}
           </div>
         </div>

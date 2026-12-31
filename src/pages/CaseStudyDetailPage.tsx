@@ -75,13 +75,21 @@ export function CaseStudyDetailPage({ slug }: CaseStudyDetailPageProps) {
 
           <div className="lg:col-span-4 flex lg:justify-end">
             {energyHackLogo && (
-              <div className="inline-flex items-center gap-4 px-6 py-4 rounded-md bg-white border border-black/10 shadow-xs">
+              <div className="inline-flex items-center gap-5 pl-6 border-l border-hairline-strong py-2">
+                <div className="space-y-0.5 text-right hidden sm:block">
+                  <p className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-muted">
+                    Client Partner
+                  </p>
+                  <p className="font-display text-xs font-bold tracking-[-0.01em] text-primary">
+                    {energyHackLogo.name}
+                  </p>
+                </div>
                 <picture>
                   <source type="image/webp" srcSet={energyHackLogo.webpSrc} />
                   <img
                     src={energyHackLogo.pngSrc}
                     alt={energyHackLogo.name}
-                    className="h-14 w-auto object-contain"
+                    className="h-12 sm:h-14 w-auto object-contain"
                   />
                 </picture>
               </div>
