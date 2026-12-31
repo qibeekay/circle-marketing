@@ -648,11 +648,47 @@ export function HomePage() {
       </div>
 
       {/* =================================================================
-          2. SERVICES OVERVIEW — WHAT WE DO (01–07 + CTA: Explore All Services)
+          2. WHY CIRCLE HQ? — SCATTERED-TO-ASSEMBLED STATEMENT + PRINCIPLES
       ================================================================== */}
+      <ScatteredStatement />
+
+      <section className="bg-canvas pb-20 md:pb-24 px-6 md:px-12">
+        <div className="max-w-[1520px] mx-auto space-y-10">
+          <div className="mono-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-hairline">
+            {STUDIO_PRINCIPLES.map((p) => (
+              <div key={p.index} className="space-y-2.5">
+                <span className="font-mono-data text-[11px] text-brand-red-safe">{p.index}</span>
+                <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-primary">
+                  {p.title}
+                </h3>
+                <p className="text-sm text-secondary leading-relaxed">{p.copy}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mono-reveal flex flex-wrap items-center gap-8 pt-2">
+            <CircleLink
+              to="/about"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary border-b border-hairline-strong pb-1 hover:border-[#FF0000] transition-colors"
+            >
+              <span>About {BRAND_INFO.shortName}</span>
+              <ArrowUpRight size={15} className="text-brand-red-safe" />
+            </CircleLink>
+            <CircleLink
+              to="/services"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary transition-colors"
+            >
+              <span>Explore All Services</span>
+              <ArrowRight size={14} />
+            </CircleLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Whisper-thin services ticker */}
       <div
         aria-label="What we do"
-        className="border-b border-hairline py-5 overflow-hidden bg-surface/60"
+        className="border-y border-hairline py-5 overflow-hidden bg-surface/60"
       >
         <div className="animate-marquee items-center gap-12">
           {[...SERVICES, ...SERVICES].map((srv, idx) => (
@@ -669,6 +705,15 @@ export function HomePage() {
           ))}
         </div>
       </div>
+
+      {/* =================================================================
+          3. OUR PROCESS — FOUR STEPS TO GETTING STARTED (Rolling Ball Physics)
+      ================================================================== */}
+      <ProcessRollerSection />
+
+      {/* =================================================================
+          4. SERVICES OVERVIEW — WHAT WE DO (01–07 + CTA: Explore All Services)
+      ================================================================== */}
 
       <section className="bg-canvas py-24 md:py-32 px-6 md:px-12 border-b border-hairline">
         <div className="max-w-[1520px] mx-auto">
@@ -1114,32 +1159,6 @@ export function HomePage() {
 
       {/* Dedicated Client Brand Ledger (Design Note #7) */}
       <ClientLogosSection />
-
-      {/* =================================================================
-          5. WHY CIRCLE HQ? — SCATTERED-TO-ASSEMBLED STATEMENT (Page 3)
-      ================================================================== */}
-      <ScatteredStatement />
-
-      <section className="bg-canvas pb-20 md:pb-24 px-6 md:px-12 border-b border-hairline">
-        <div className="max-w-[1520px] mx-auto space-y-10">
-          <div className="mono-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-hairline">
-            {STUDIO_PRINCIPLES.map((p) => (
-              <div key={p.index} className="space-y-2.5">
-                <span className="font-mono-data text-[11px] text-brand-red-safe">{p.index}</span>
-                <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-primary">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-secondary leading-relaxed">{p.copy}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================
-          6. OUR PROCESS — FOUR STEPS TO GETTING STARTED (Pages 3–4)
-      ================================================================== */}
-      <ProcessRollerSection />
 
       {/* =================================================================
           7. FINAL CTA — WANT RESULTS THAT MATTER? (Page 4)

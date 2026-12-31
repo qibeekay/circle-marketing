@@ -142,7 +142,7 @@ export function ScatteredStatement() {
     <section
       ref={sectionRef}
       aria-label="Why Circle HQ Marketing"
-      className="relative min-h-[100svh] w-full bg-canvas flex flex-col justify-center overflow-hidden px-5 sm:px-8 md:px-12 lg:px-16 py-20 md:py-24"
+      className="relative min-h-[100svh] w-full bg-canvas flex flex-col justify-center overflow-hidden px-5 sm:px-8 md:px-12 lg:px-16 pt-28 md:pt-32 pb-20 md:pb-24"
     >
       {/* Subtle scroll cue that fades out as words assemble */}
       <p
@@ -156,7 +156,7 @@ export function ScatteredStatement() {
         {/* Monumental Scattered-to-Assembled Headline */}
         <h2
           aria-label={FULL_SENTENCE}
-          className="font-display font-bold tracking-[-0.045em] leading-[1.03] text-[clamp(2.05rem,5.2vw,5.15rem)] text-primary"
+          className="font-display font-bold tracking-[-0.045em] leading-[1.03] text-[clamp(1.95rem,4.75vw,4.75rem)] text-primary"
         >
           {STATEMENT_LINES.map((line, lineIdx) => (
             <span
