@@ -1,21 +1,21 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   BRAND_INFO,
   INDUSTRIES_SERVED,
   STUDIO_PRINCIPLES,
   STUDIO_ROLES,
-} from '@/data/siteConfig';
-import { PORTFOLIO_IMAGES } from '@/data/portfolioAssets';
-import { CircleLink } from '@/context/RouterContext';
-import { MotionImage } from '@/components/ui/MotionImage';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { AboutWireframeSculpture } from '@/components/visuals/AboutWireframeSculpture';
-import { HorizontalActsBand } from '@/components/sections/HorizontalActsBand';
-import { ClientLogosSection } from '@/components/sections/ClientLogosSection';
-import { smoothScrollTo } from '@/utils/smoothScroll';
+} from "@/data/siteConfig";
+import { PORTFOLIO_IMAGES } from "@/data/portfolioAssets";
+import { CircleLink } from "@/context/RouterContext";
+import { MotionImage } from "@/components/ui/MotionImage";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { AboutWireframeSculpture } from "@/components/visuals/AboutWireframeSculpture";
+import { HorizontalActsBand } from "@/components/sections/HorizontalActsBand";
+import { ClientLogosSection } from "@/components/sections/ClientLogosSection";
+import { smoothScrollTo } from "@/utils/smoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,63 +24,65 @@ export function AboutPage() {
 
   useEffect(() => {
     if (!rootRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      tl.from('.about-hero-meta', {
+      tl.from(".about-hero-meta", {
         y: 14,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
       })
         .from(
-          '.about-hero-word',
+          ".about-hero-word",
           {
             yPercent: 108,
             opacity: 0,
             duration: 0.92,
             stagger: 0.1,
           },
-          '-=0.45'
+          "-=0.45",
         )
         .from(
-          '.about-hero-wireframe',
+          ".about-hero-wireframe",
           {
             scale: 0.92,
             opacity: 0,
             duration: 1.15,
-            ease: 'power3.out',
+            ease: "power3.out",
           },
-          '-=0.85'
+          "-=0.85",
         )
         .from(
-          '.about-hero-bottom',
+          ".about-hero-bottom",
           {
             y: 22,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,
           },
-          '-=0.65'
+          "-=0.65",
         );
 
       gsap.fromTo(
-        '.about-plate-img',
+        ".about-plate-img",
         { scale: 1.07, yPercent: -3 },
         {
           scale: 1,
           yPercent: 4,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
-            trigger: '#about-studio-plate',
-            start: 'top bottom',
-            end: 'bottom top',
+            trigger: "#about-studio-plate",
+            start: "top bottom",
+            end: "bottom top",
             scrub: 0.6,
           },
-        }
+        },
       );
 
       ScrollTrigger.refresh();
@@ -90,7 +92,7 @@ export function AboutPage() {
   }, []);
 
   const handleScrollDown = () => {
-    smoothScrollTo('#about-studio-plate', { offset: -96 });
+    smoothScrollTo("#about-studio-plate", { offset: -96 });
   };
 
   return (
@@ -137,7 +139,11 @@ export function AboutPage() {
         <div className="relative z-10 max-w-[1520px] w-full mx-auto space-y-10 md:space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
             <p className="about-hero-bottom text-base sm:text-lg text-primary/85 leading-[1.55] max-w-[52ch] font-normal">
-              Good marketing takes more than good ideas. It takes strategy, creativity, execution and an understanding of the people you’re trying to reach. {BRAND_INFO.shortName} brings these elements together to help brands build their presence, communicate their value and connect with their audiences.
+              Good marketing takes more than good ideas. It takes strategy,
+              creativity, execution and an understanding of the people you’re
+              trying to reach. {BRAND_INFO.shortName} brings these elements
+              together to help brands build their presence, communicate their
+              value and connect with their audiences.
             </p>
 
             <div className="about-hero-bottom shrink-0 self-start sm:self-end">
@@ -186,7 +192,7 @@ export function AboutPage() {
       ================================================================== */}
       <section
         aria-label="Who We Are"
-        className="max-w-[1520px] mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
+        className="max-w-380 mx-auto px-6 md:px-12 py-20 md:py-28 border-t border-hairline"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 space-y-4">
@@ -194,21 +200,36 @@ export function AboutPage() {
               Who We Are
             </p>
             <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-primary text-balance">
-              Founded by Flora Nnamaka to help ambitious businesses grow<span className="text-[#FF0000]">.</span>
+              Founded by Flora Nnamaka to help ambitious businesses grow
+              <span className="text-[#FF0000]">.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-4 text-base sm:text-lg text-secondary leading-[1.68]">
               <p>
-                <strong className="text-primary font-semibold">{BRAND_INFO.legalName}</strong> is a marketing and business growth company founded by{' '}
-                <strong className="text-primary font-semibold">{BRAND_INFO.founder}</strong>, a marketer and strategist with over six years of experience helping businesses build their brands, strengthen their digital presence and acquire customers.
+                <strong className="text-primary font-semibold">
+                  {BRAND_INFO.legalName}
+                </strong>{" "}
+                is a marketing and business growth company founded by{" "}
+                <strong className="text-primary font-semibold">
+                  {BRAND_INFO.founder}
+                </strong>
+                , a marketer and strategist with over six years of experience
+                helping businesses build their brands, strengthen their digital
+                presence and acquire customers.
               </p>
               <p>
-                Our experience spans energy, technology, hospitality, beauty, real estate and importation. From developing strategies and creating content to managing social media, executing advertising campaigns, positioning brands and producing media, we bring together the skills required to help businesses grow.
+                Our experience spans energy, technology, hospitality, beauty,
+                real estate and importation. From developing strategies and
+                creating content to managing social media, executing advertising
+                campaigns, positioning brands and producing media, we bring
+                together the skills required to help businesses grow.
               </p>
               <p>
-                At Circle HQ, we combine strategic thinking, creativity, data-driven marketing and emerging technology to deliver practical solutions that deliver the results you desire.
+                At Circle HQ, we combine strategic thinking, creativity,
+                data-driven marketing and emerging technology to deliver
+                practical solutions that deliver the results you desire.
               </p>
             </div>
 
@@ -223,7 +244,9 @@ export function AboutPage() {
                 <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-primary">
                   25+
                 </p>
-                <p className="text-xs text-muted mt-1">Brands &amp; clients served</p>
+                <p className="text-xs text-muted mt-1">
+                  Brands &amp; clients served
+                </p>
               </div>
               <div>
                 <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-primary">
@@ -249,13 +272,17 @@ export function AboutPage() {
               Marketing that delivers on its promise.
             </h2>
             <p className="text-sm sm:text-base text-secondary leading-relaxed">
-              Every brand has a goal. Our job is to produce the results that achieve that goal.
+              Every brand has a goal. Our job is to produce the results that
+              achieve that goal.
             </p>
           </div>
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
             {STUDIO_PRINCIPLES.map((p) => (
-              <div key={p.index} className="space-y-3 border-t border-hairline pt-5">
+              <div
+                key={p.index}
+                className="space-y-3 border-t border-hairline pt-5"
+              >
                 <span className="font-mono-data text-xs text-brand-red-safe">
                   {p.index}
                 </span>
@@ -284,19 +311,25 @@ export function AboutPage() {
               Our Approach
             </p>
             <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-primary text-balance">
-              Well-rounded marketing, that delivers results<span className="text-[#FF0000]">.</span>
+              Well-rounded marketing, that delivers results
+              <span className="text-[#FF0000]">.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-secondary leading-[1.68]">
             <p>
-              We bring together marketing strategy, content development, advertising, production and event promotion.
+              We bring together marketing strategy, content development,
+              advertising, production and event promotion.
             </p>
             <p>
-              This allows us to approach projects with a broader understanding of what a brand needs, rather than treating every marketing activity as an isolated task.
+              This allows us to approach projects with a broader understanding
+              of what a brand needs, rather than treating every marketing
+              activity as an isolated task.
             </p>
             <p>
-              Whether you need ongoing marketing support, a specific campaign or production for a project, we can build an approach around your objectives.
+              Whether you need ongoing marketing support, a specific campaign or
+              production for a project, we can build an approach around your
+              objectives.
             </p>
           </div>
         </div>
@@ -316,7 +349,8 @@ export function AboutPage() {
                 How We Operate
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em]">
-                Four connected disciplines<span className="text-[#FF0000]">.</span>
+                Four connected disciplines
+                <span className="text-[#FF0000]">.</span>
               </h2>
             </div>
             <p className="text-xs font-mono-data text-muted">
@@ -358,10 +392,13 @@ export function AboutPage() {
               More Than One Industry · 01 — 0{INDUSTRIES_SERVED.length}
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02] text-primary text-balance">
-              Different industries. One standard of work<span className="text-[#FF0000]">.</span>
+              Different industries. One standard of work
+              <span className="text-[#FF0000]">.</span>
             </h2>
             <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-md">
-              We’ve worked with more than 25 clients across different sectors, adapting our strategy, voice and channel mix to the realities of each market.
+              We’ve worked with more than 25 clients across different sectors,
+              adapting our strategy, voice and channel mix to the realities of
+              each market.
             </p>
           </div>
 
@@ -370,7 +407,7 @@ export function AboutPage() {
               <div
                 key={ind}
                 className={`group py-5 px-4 border-b border-hairline flex items-baseline justify-between gap-3 transition-colors hover:bg-surface/70 ${
-                  idx % 3 !== 2 ? 'sm:border-r' : ''
+                  idx % 3 !== 2 ? "sm:border-r" : ""
                 }`}
               >
                 <div className="flex items-baseline gap-3 min-w-0">
@@ -436,10 +473,13 @@ export function AboutPage() {
               {BRAND_INFO.tagline}
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.02]">
-              Let’s build something worth remembering<span className="text-[#FF0000]">.</span>
+              Let’s build something worth remembering
+              <span className="text-[#FF0000]">.</span>
             </h2>
             <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-xl">
-              If you’re looking for a marketing partner who understands both the creative and strategic sides of marketing, we’d like to hear from you.
+              If you’re looking for a marketing partner who understands both the
+              creative and strategic sides of marketing, we’d like to hear from
+              you.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <CircleLink
